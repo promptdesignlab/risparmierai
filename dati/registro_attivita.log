@@ -584,3 +584,15 @@ Traceback (most recent call last):
     raise HTTPError(req.full_url, code, msg, hdrs, fp)
 urllib.error.HTTPError: HTTP Error 400: Bad Request
 
+2026-12-18 14:02:24  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-18 14:02:33  Raccolta finita: 4 novità in coda
+2026-12-18 14:02:38  Bozza inviata #352 'Suzu Transcribe'
+2026-12-18 14:02:48  Bozza inviata #353 'Radiq'
+2026-12-18 14:02:53  Bozza inviata #354 'Ichi Go'
+2026-12-18 14:03:00  Bozza inviata #355 'Gamabl'
+2026-12-18 14:03:05  Bozza inviata #356 'Spitball'
+2026-12-18 14:03:06  Scartata #357 'TinySearch': È un'API di ricerca web pensata per sviluppatori che costruiscono agenti, e dalla descrizione non si capisce un uso concreto per chi crea contenuti.
+2026-12-18 14:03:13  Bozza inviata #358 'KADS'
+2026-12-18 14:03:19  Bozza inviata #359 'Aura'
+2026-12-18 14:03:26  Bozza inviata #360 'Bombastra'
+2026-12-18 14:03:32  Bozza inviata #361 'Neural Canvas'
