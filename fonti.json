@@ -1,0 +1,73 @@
+[
+  {
+    "nome": "Product Hunt",
+    "url": "https://www.producthunt.com/feed",
+    "attiva": true,
+    "max_voci": 30,
+    "nota": "Lanci di nuovi tool: Claude tiene solo quelli utili ai creativi"
+  },
+  {
+    "nome": "Offerte Smartworld",
+    "url": "https://www.smartworld.it/offerte/feed",
+    "tipo": "offerte_amazon",
+    "attiva": true,
+    "max_voci": 10
+  },
+  {
+    "nome": "Offerte Macitynet",
+    "url": "https://www.macitynet.it/category/offerte/feed/",
+    "tipo": "offerte_amazon",
+    "attiva": true,
+    "max_voci": 10
+  },
+  {
+    "nome": "Offerte TuttoTech",
+    "url": "https://www.tuttotech.net/offerte/feed/",
+    "tipo": "offerte_amazon",
+    "attiva": true,
+    "max_voci": 10
+  },
+  {
+    "nome": "Offerte TecnoAndroid",
+    "url": "https://www.tecnoandroid.it/category/offerte/feed",
+    "tipo": "offerte_amazon",
+    "attiva": true,
+    "max_voci": 10
+  },
+  {
+    "nome": "AppSumo",
+    "url": "https://appsumo.com/browse/?ordering=most_recent",
+    "tipo": "appsumo",
+    "attiva": true,
+    "max_voci": 20,
+    "nota": "Lifetime deal su tool IA e SaaS, con prezzo e scadenza"
+  },
+  {
+    "nome": "Giveaway of the Day",
+    "url": "https://www.giveawayoftheday.com/feed/",
+    "attiva": true,
+    "max_voci": 3,
+    "nota": "Software a pagamento regalato per 24 ore"
+  },
+  {
+    "nome": "SharewareOnSale",
+    "url": "https://sharewareonsale.com/feed",
+    "attiva": true,
+    "max_voci": 10,
+    "nota": "Software scontato o gratis, spesso licenze a vita"
+  },
+  {
+    "nome": "9to5Toys App",
+    "url": "https://9to5toys.com/guides/apps/feed/",
+    "attiva": true,
+    "max_voci": 10,
+    "nota": "App iPhone, Android e Mac in offerta o gratis (in inglese)"
+  },
+  {
+    "nome": "Offerte TuttoAndroid",
+    "url": "https://www.tuttoandroid.net/offerte/feed/",
+    "tipo": "offerte_amazon",
+    "attiva": true,
+    "max_voci": 15
+  }
+]

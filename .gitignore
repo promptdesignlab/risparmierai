@@ -1,0 +1,5 @@
+impostazioni.env
+__pycache__/
+dati/servizio.log
+dati/*backup*
+*.command

@@ -1,0 +1,850 @@
+#!/usr/bin/env python3
+"""
+RisparmierAI — prototipo del motore del canale.
+
+Cosa fa, in un unico processo che resta acceso:
+  1. Ogni ora legge le fonti (feed in fonti.json) e mette le novità in coda, senza doppioni.
+     Le fonti "offerte_amazon" sono siti italiani di offerte: dal loro articolo ricava il
+     prodotto Amazon e costruisce il link con il nostro tag. Le bozze arrivano dalle 7 alle 22.
+  2. Claude Haiku scarta le offerte deboli e scrive il post per quelle buone.
+  3. Ti manda la bozza su Telegram con i tasti Pubblica / Riscrivi / Scarta.
+  4. Quando premi Pubblica, il post va sul canale.
+Puoi anche inoltrare al bot qualsiasi offerta (da una newsletter, da un sito):
+il bot scrive subito la bozza.
+
+Nessuna libreria da installare: usa solo Python standard.
+"""
+
+import csv
+import html
+import json
+import os
+import re
+import sqlite3
+import ssl
+import sys
+import time
+import traceback
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from pathlib import Path
+
+CARTELLA = Path(__file__).resolve().parent
+FILE_IMPOSTAZIONI = CARTELLA / "impostazioni.env"
+FILE_FONTI = CARTELLA / "fonti.json"
+FILE_REGISTRO = CARTELLA / "registro_link.csv"
+FILE_FISSE = CARTELLA / "fisse.json"
+FILE_DB = CARTELLA / "dati" / "risparmierai.db"
+FILE_LOG = CARTELLA / "dati" / "registro_attivita.log"
+
+UTENTE_AGENTE = "RisparmierAI/0.1 (+https://promptdesign.it)"
+
+
+# ---------------------------------------------------------------------------
+# Impostazioni e log
+# ---------------------------------------------------------------------------
+
+def carica_impostazioni():
+    imp = {}
+    if FILE_IMPOSTAZIONI.exists():
+        for riga in FILE_IMPOSTAZIONI.read_text(encoding="utf-8").splitlines():
+            riga = riga.strip()
+            if not riga or riga.startswith("#") or "=" not in riga:
+                continue
+            chiave, valore = riga.split("=", 1)
+            imp[chiave.strip()] = valore.strip().strip('"').strip("'")
+    # le variabili d'ambiente vincono sul file (utile per i test)
+    for k in list(imp) + ["TELEGRAM_BOT_TOKEN", "TELEGRAM_ADMIN_CHAT_ID",
+                          "TELEGRAM_CHANNEL_ID", "ANTHROPIC_API_KEY",
+                          "TELEGRAM_API", "ANTHROPIC_API", "MINUTI_TRA_RACCOLTE"]:
+        if os.environ.get(k):
+            imp[k] = os.environ[k]
+    imp.setdefault("MODELLO", "claude-haiku-5-5")
+    imp.setdefault("MINUTI_TRA_RACCOLTE", "60")
+    imp.setdefault("MAX_OFFERTE_PER_GIRO", "10")
+    imp.setdefault("TELEGRAM_API", "https://api.telegram.org")
+    imp.setdefault("ANTHROPIC_API", "https://api.anthropic.com")
+    return imp
+
+
+def log(msg):
+    riga = f"{datetime.now():%Y-%m-%d %H:%M:%S}  {msg}"
+    print(riga, flush=True)
+    try:
+        FILE_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with FILE_LOG.open("a", encoding="utf-8") as f:
+            f.write(riga + "\n")
+    except OSError:
+        pass
+
+
+def contesto_ssl():
+    try:
+        import certifi  # se c'è, usa i suoi certificati
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
+
+
+SSL = contesto_ssl()
+
+
+def http(metodo, url, dati=None, intestazioni=None, timeout=30):
+    intestazioni = dict(intestazioni or {})
+    intestazioni.setdefault("User-Agent", UTENTE_AGENTE)
+    corpo = None
+    if dati is not None:
+        corpo = json.dumps(dati).encode("utf-8")
+        intestazioni["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=corpo, headers=intestazioni, method=metodo)
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL) as r:
+        return r.read()
+
+
+# ---------------------------------------------------------------------------
+# Archivio (SQLite)
+# ---------------------------------------------------------------------------
+
+def apri_db():
+    FILE_DB.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(FILE_DB)
+    db.row_factory = sqlite3.Row
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS offerte (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            chiave      TEXT UNIQUE,
+            fonte       TEXT,
+            titolo      TEXT,
+            link        TEXT,
+            testo       TEXT,
+            stato       TEXT DEFAULT 'nuova',
+            motivo      TEXT,
+            post        TEXT,
+            msg_bozza   INTEGER,
+            creata      TEXT,
+            aggiornata  TEXT
+        )""")
+    db.execute("CREATE TABLE IF NOT EXISTS stato (chiave TEXT PRIMARY KEY, valore TEXT)")
+    db.commit()
+    return db
+
+
+def leggi_stato(db, chiave, default=None):
+    r = db.execute("SELECT valore FROM stato WHERE chiave=?", (chiave,)).fetchone()
+    return r["valore"] if r else default
+
+
+def scrivi_stato(db, chiave, valore):
+    db.execute("INSERT OR REPLACE INTO stato VALUES (?,?)", (chiave, str(valore)))
+    db.commit()
+
+
+def adesso():
+    return datetime.now().isoformat(timespec="seconds")
+
+
+def aggiungi_offerta(db, fonte, titolo, link, testo, chiave=None):
+    chiave = chiave or normalizza_link(link) or f"{fonte}:{titolo}"
+    try:
+        cur = db.execute(
+            "INSERT INTO offerte (chiave, fonte, titolo, link, testo, creata, aggiornata) "
+            "VALUES (?,?,?,?,?,?,?)",
+            (chiave, fonte, titolo, link, testo, adesso(), adesso()))
+        db.commit()
+        return cur.lastrowid
+    except sqlite3.IntegrityError:
+        return None  # già vista: niente doppioni
+
+
+def aggiorna(db, id_, **campi):
+    campi["aggiornata"] = adesso()
+    assegnazioni = ", ".join(f"{k}=?" for k in campi)
+    db.execute(f"UPDATE offerte SET {assegnazioni} WHERE id=?", (*campi.values(), id_))
+    db.commit()
+
+
+def normalizza_link(link):
+    if not link:
+        return ""
+    p = urllib.parse.urlsplit(link.strip())
+    # toglie i parametri di tracciamento più comuni, così lo stesso link non entra due volte
+    query = [(k, v) for k, v in urllib.parse.parse_qsl(p.query)
+             if not k.lower().startswith(("utm_", "ref", "fbclid", "gclid"))]
+    return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower().removeprefix("www."),
+                                    p.path.rstrip("/"), urllib.parse.urlencode(query), ""))
+
+
+# ---------------------------------------------------------------------------
+# Fonti
+# ---------------------------------------------------------------------------
+
+def testo_pulito(s, max_car=1500):
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = html.unescape(s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s[:max_car]
+
+
+def leggi_feed(url):
+    """Legge un feed RSS o Atom e restituisce [(titolo, link, testo, id)]."""
+    radice = ET.fromstring(http("GET", url, intestazioni={"User-Agent": "Mozilla/5.0 (Macintosh)", "Cache-Control": "no-cache"}, timeout=30))
+    voci = []
+    atom = "{http://www.w3.org/2005/Atom}"
+    for e in radice.iter(f"{atom}entry"):
+        link = ""
+        for l in e.findall(f"{atom}link"):
+            if l.get("rel", "alternate") == "alternate":
+                link = l.get("href", "")
+                break
+        voci.append((
+            (e.findtext(f"{atom}title") or "").strip(),
+            link,
+            testo_pulito(e.findtext(f"{atom}content") or e.findtext(f"{atom}summary")),
+            e.findtext(f"{atom}id") or link,
+        ))
+    for e in radice.iter("item"):
+        link = (e.findtext("link") or "").strip()
+        voci.append((
+            (e.findtext("title") or "").strip(),
+            link,
+            testo_pulito(e.findtext("description")),
+            e.findtext("guid") or link,
+        ))
+    return voci
+
+
+RE_ASIN = re.compile(r"amazon\.it/(?:[^\s\"'<>]*?/)?(?:dp|gp/product)/([A-Z0-9]{10})")
+RE_CORTO = re.compile(r"https?://amzn\.(?:to|eu)/[A-Za-z0-9]+")
+PAROLE_OFFERTA = ("offert", "scont", "prezzo", "minimo storico", "taglia", "€", "euro", "coupon", "black friday", "promo", "costa")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def risolvi_corto(url):
+    """amzn.to/xyz -> link amazon.it completo (legge solo il reindirizzamento)."""
+    opener = urllib.request.build_opener(_NoRedirect, urllib.request.HTTPSHandler(context=SSL))
+    try:
+        opener.open(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"}), timeout=15)
+    except urllib.error.HTTPError as e:
+        return e.headers.get("Location", "")
+    except Exception:
+        return ""
+    return ""
+
+
+RE_BANNER = re.compile(r'data-maz-asin="([A-Z0-9]{10})"[^>]*data-maz-context="banner"')
+RE_LINK = re.compile(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.S)
+RE_RIEPILOGO = re.compile(r"offerte amazon|offerte del giorno|migliori offerte|tutte le offerte|\d+ offerte|raccolta|selezione|valanga di sconti", re.I)
+# preselezione dei prodotti dei riepiloghi, prima di chiedere a Claude
+UTILI = re.compile(r"\b(mac ?book|mac mini|mac studio|imac|ipad|iphone|smartphone|airpods|cuffi|auricolar|microfon|webcam|monitor|ssd|hard disk|disco esterno|chiavetta|hub|dock|caricator|power ?bank|alimentator|tastier|mouse|trackpad|kindle|e-?reader|tablet|notebook|portatile|laptop|computer|fotocamer|videocamer|action cam|gopro|dji|osmo|insta360|gimbal|treppied|stabilizzator|ring light|illuminator|stampant|scanner|router|mesh|nas|zaino|borsa per (?:pc|portatile|notebook)|adattator|lampad|presa smart|prese smart|smart plug|libr|ebook|microsd|scheda di memoria|proiettor|apple pencil|pennino|speaker|soundbar|echo|logitech|sandisk|lexar|anker|ugreen|elgato|rode)", re.I)
+INUTILI = re.compile(r"\b(aspirapolver|lavapavimenti|friggitric|lego|giocattol|gioc|ps5|playstation|xbox|nintendo|smartwatch|watch|fitness|spazzolin|rasoi|depilator|frullator|caff|cucina|pentol|padell|lavatric|asciugatric|condizionator|stufa|televisor|smart tv|tv|profum|scarp|abbigliament|twinkly|natal|albero|robot|giardin|auto|videocitofon|sorveglianz|blink|cappa|sveglia|baby|cane|gatto)", re.I)
+MAX_DA_RIEPILOGO = 6
+
+
+def leggi_pagina(url):
+    return http("GET", url, intestazioni={"User-Agent": "Mozilla/5.0 (Macintosh)"}, timeout=30).decode("utf-8", "ignore")
+
+
+def conta_asin(pagina):
+    """Quante volte compare ogni prodotto Amazon (codice ASIN), senza i banner fissi del sito."""
+    banner = set(RE_BANNER.findall(pagina))
+    conta = {}
+    for m in RE_ASIN.finditer(pagina):
+        conta[m.group(1)] = conta.get(m.group(1), 0) + 1
+    tutti_corti = RE_CORTO.findall(pagina)
+    for corto in set(tutti_corti):
+        a = RE_ASIN.search(risolvi_corto(corto) or "")
+        if a:
+            conta[a.group(1)] = conta.get(a.group(1), 0) + tutti_corti.count(corto)
+    return {a: n for a, n in conta.items() if a not in banner}
+
+
+def asin_nella_pagina(url):
+    return conta_asin(leggi_pagina(url))
+
+
+def prodotti_riepilogo(pagina, asin):
+    """Per ogni prodotto di un riepilogo: nome (dal testo del link o dall'immagine) e sconto indicato."""
+    nomi = {}
+    for href, dentro in RE_LINK.findall(pagina):
+        m = RE_ASIN.search(href)
+        if not m or m.group(1) not in asin:
+            continue
+        candidati = [re.sub(r"<[^>]+>", " ", dentro)] + re.findall(r'alt="([^"]+)"', dentro)
+        for c in candidati:
+            c = " ".join(html.unescape(c).split())
+            if len(c) < 12 or "vedi su amazon" in c.lower() or re.fullmatch(r"[\d.,\s€%-]+(euro)?", c, re.I):
+                continue
+            if len(c) > len(nomi.get(m.group(1), "")):
+                nomi[m.group(1)] = c
+    prodotti = []
+    for a, nome in nomi.items():
+        i = pagina.find(a)
+        prima = re.findall(r"-(\d{1,2})\s?%", pagina[max(0, i - 600):i])
+        prodotti.append((a, nome[:200], int(prima[-1]) if prima else 0))
+    return prodotti
+
+
+def raccogli_amazon(db, f):
+    """Fonte di tipo offerte_amazon: articoli di siti di offerte da cui ricaviamo i prodotti Amazon."""
+    voci = leggi_feed(f["url"])[: int(f.get("max_voci", 20))]
+    da_leggere = [v for v in voci if not leggi_stato(db, f"visto:{f['nome']}:{v[3]}")]
+    if not da_leggere:
+        return 0
+    per_articolo, conta = [], {}
+    for titolo, link, testo, id_voce in da_leggere:
+        scrivi_stato(db, f"visto:{f['nome']}:{id_voce}", adesso())
+        if not any(p in (titolo + " " + testo).lower() for p in PAROLE_OFFERTA):
+            continue
+        try:
+            pagina = leggi_pagina(link)
+            asin = conta_asin(pagina)
+        except Exception as ex:
+            log(f"Articolo non leggibile ({f['nome']}): {ex}")
+            continue
+        per_articolo.append((titolo, link, testo, asin, pagina))
+        for a in asin:
+            conta[a] = conta.get(a, 0) + 1  # in quanti articoli compare
+    settimana = datetime.now().strftime("%G-%V")
+    nuove = 0
+
+    def metti_in_coda(a, titolo, testo):
+        if leggi_stato(db, f"asin:{a}:{settimana}"):
+            return 0  # stesso prodotto già arrivato questa settimana
+        scrivi_stato(db, f"asin:{a}:{settimana}", adesso())
+        return 1 if aggiungi_offerta(db, f["nome"], titolo, f"https://www.amazon.it/dp/{a}", testo,
+                                     chiave=f"amazon:{a}:{settimana}") else 0
+
+    for titolo, link, testo, asin, pagina in per_articolo:
+        # i prodotti che compaiono in tanti articoli diversi sono pubblicità fisse della pagina
+        buoni = {a: n for a, n in asin.items() if conta[a] < 3 or len(per_articolo) < 4}
+        if not buoni:
+            continue
+        if RE_RIEPILOGO.search(titolo) or len(buoni) >= 10:
+            # riepilogo con tanti prodotti: preselezione e un'offerta per prodotto
+            prodotti = [p for p in prodotti_riepilogo(pagina, buoni)
+                        if UTILI.search(p[1]) and not INUTILI.search(p[1])]
+            prodotti.sort(key=lambda p: -p[2])
+            presi = 0
+            for a, nome, sconto in prodotti:
+                if presi >= MAX_DA_RIEPILOGO:
+                    break
+                nota = (f"{nome}. Prodotto in offerta su Amazon, preso da un riepilogo di offerte del giorno"
+                        f"{f' (sconto indicato: {sconto}%)' if sconto else ''}. (Riepilogo: {link})")
+                presi += metti_in_coda(a, nome, nota)
+            nuove += presi
+            log(f"Riepilogo {f['nome']}: {len(buoni)} prodotti, {len(prodotti)} adatti, {presi} in coda")
+            continue
+        a, volte = max(buoni.items(), key=lambda x: x[1])
+        if volte < 2 and len(buoni) > 1:
+            continue  # nessun prodotto principale chiaro: probabilmente non è un'offerta Amazon
+        nuove += metti_in_coda(a, titolo, f"{testo} (Segnalato da {f['nome']}: {link})")
+    return nuove
+
+
+def raccogli_appsumo(db, f):
+    """Fonte AppSumo: legge i dati delle offerte dalla pagina (non c'è un feed RSS)."""
+    pagina = leggi_pagina(f["url"])
+    dati = json.loads(re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', pagina, re.S).group(1))
+    offerte = dati["props"]["pageProps"]["fallbackData"][0]["deals"]
+    nuove = 0
+    for d in offerte[: int(f.get("max_voci", 20))]:
+        if d.get("has_ended") or d.get("browse_deal_status") != "current":
+            continue
+        pezzi = [d.get("card_description") or ""]
+        piano = ((d.get("unique_plan_types") or [[""]])[0] or [""])[0] or "offerta"
+        if d.get("is_free"):
+            pezzi.append("Gratis su AppSumo.")
+        elif d.get("price"):
+            prezzo = f"{d['price']} $"
+            pezzi.append(f"Prezzo AppSumo: {prezzo} ({piano})"
+                         + (f", prezzo pieno {d['original_price']} $" if d.get("original_price") else "") + ".")
+        fine = ((d.get("dates") or {}).get("end_date") or "")[:10]
+        if fine:
+            pezzi.append(f"L'offerta scade il {fine}.")
+        link = "https://appsumo.com" + (d.get("get_absolute_url") or f"/products/{d.get('slug')}/")
+        if aggiungi_offerta(db, f["nome"], d.get("public_name", ""), link, " ".join(pezzi),
+                            chiave=f"appsumo:{d.get('slug')}"):
+            nuove += 1
+    return nuove
+
+
+GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
+TAGLI = [
+    "parti da un problema concreto di chi crea contenuti",
+    "racconta come lo usiamo noi in Prompt Design",
+    "metti al centro il risparmio o la prova gratuita",
+    "parti da un caso d'uso pratico e piccolo",
+]
+
+
+def offerte_fisse(db):
+    """Le offerte fisse della settimana: una bozza il giorno stabilito, dalle 9 in poi."""
+    if not FILE_FISSE.exists():
+        return 0
+    oggi = datetime.now()
+    if oggi.hour < 9:
+        return 0
+    nuove = 0
+    for f in json.loads(FILE_FISSE.read_text(encoding="utf-8")):
+        if f.get("giorno") != GIORNI[oggi.weekday()]:
+            continue
+        if f.get("scade") and oggi.strftime("%Y-%m-%d") > f["scade"]:
+            log(f"Offerta fissa {f['tool']} scaduta il {f['scade']}: aggiorna fisse.json")
+            continue
+        chiave = f"fissa:{f['tool']}:{oggi.strftime('%Y-%m-%d')}"
+        taglio = TAGLI[int(oggi.strftime("%V")) % len(TAGLI)]
+        testo = f"{f['fatti']} Taglio di questa settimana: {taglio}. Usa solo questi fatti."
+        if aggiungi_offerta(db, "Offerta fissa", f["tool"], f["link"], testo, chiave=chiave):
+            nuove += 1
+    return nuove
+
+
+def raccogli(db, imp):
+    nuove_fisse = offerte_fisse(db)
+    fonti = json.loads(FILE_FONTI.read_text(encoding="utf-8")) if FILE_FONTI.exists() else []
+    nuove = 0
+    for f in fonti:
+        if not f.get("attiva", True):
+            continue
+        try:
+            if f.get("tipo") == "offerte_amazon":
+                nuove += raccogli_amazon(db, f)
+                continue
+            if f.get("tipo") == "appsumo":
+                nuove += raccogli_appsumo(db, f)
+                continue
+            voci = leggi_feed(f["url"])
+        except Exception as ex:
+            log(f"Fonte non raggiungibile: {f.get('nome')} ({ex})")
+            continue
+        for titolo, link, testo, id_voce in voci[: int(f.get("max_voci", 30))]:
+            if aggiungi_offerta(db, f["nome"], titolo, link, testo, chiave=f"{f['nome']}:{id_voce}"):
+                nuove += 1
+    nuove += nuove_fisse
+    log(f"Raccolta finita: {nuove} novità in coda")
+    return nuove
+
+
+# ---------------------------------------------------------------------------
+# Registro dei link di affiliazione
+# ---------------------------------------------------------------------------
+
+def carica_registro():
+    """registro_link.csv: tool;dominio;link_affiliato;programma"""
+    registro = []
+    if FILE_REGISTRO.exists():
+        with FILE_REGISTRO.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter=";"):
+                if r.get("dominio"):
+                    registro.append(r)
+    return registro
+
+
+def trova_affiliazione(link, titolo, registro):
+    dominio = urllib.parse.urlsplit(link or "").netloc.lower().removeprefix("www.")
+    for r in registro:
+        d = r["dominio"].lower().strip()
+        if (dominio and (dominio == d or dominio.endswith("." + d))) or \
+           (r.get("tool") and r["tool"].lower() in (titolo or "").lower()):
+            return r
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Claude: filtro e scrittura
+# ---------------------------------------------------------------------------
+
+ISTRUZIONI = """Sei la redazione di RisparmierAI, il canale Telegram di Prompt Design
+che segnala offerte, sconti e novità gratuite su strumenti di intelligenza artificiale, software
+e tecnologia per chi crea contenuti e lavora con le parole, le immagini, i video e le automazioni.
+
+Tono di Prompt Design: italiano chiaro e caldo, ironia leggera, zero urla da televendita,
+niente "IMPERDIBILE!!!", niente emoji a raffica (massimo 2). Si parla a creativi e
+professionisti curiosi, non a cacciatori di coupon. Ogni post insegna qualcosa.
+
+Per ogni segnalazione decidi se pubblicarla. Scarta se:
+- non riguarda IA, creatività, produttività digitale o tech per creator;
+- è vaga, sospetta, solo per sviluppatori molto tecnici o già vista mille volte;
+- non c'è niente di concreto per chi legge (né sconto, né prova gratuita, né novità utile).
+
+Le novità da Product Hunt hanno spesso solo una riga di descrizione e nessun prezzo: va bene lo stesso
+se dalla descrizione si capisce cosa fa lo strumento e a un creativo può servire davvero.
+In quel caso pubblicale con categoria "novità", senza parlare di prezzi o sconti.
+Scarta solo se non si capisce cosa fa o se è per sviluppatori.
+
+Le offerte AppSumo sono licenze a vita (lifetime deal) su tool IA e SaaS: pubblicale solo se il tool serve
+a chi crea contenuti, scrive, fa marketing, video, immagini o automazioni; scarta quelle per sviluppatori,
+vendite B2B, lead generation e CRM per grandi team. Categoria "offerta". Spiega in una frase cosa vuol dire
+"a vita" (paghi una volta, niente abbonamento). Il prezzo è in dollari: riportalo nei campi prezzo così com'è
+(es. "59 $ a vita") e cita la scadenza se c'è.
+
+Giveaway of the Day regala per un giorno solo la licenza di un software a pagamento (di solito per Windows):
+pubblicalo se è utile a chi crea (foto, video, audio, PDF, produttività), categoria "gratis", e di' chiaramente
+che è gratis solo oggi e per quale sistema operativo.
+SharewareOnSale propone software scontati o gratis: stesse regole, categoria "offerta" o "gratis".
+9to5Toys App arriva in inglese e spesso raccoglie più app in un articolo: scegli UNA sola app, quella più utile
+a chi crea o lavora (non i giochi), e scrivi il post su quella; se sono solo giochi o app inutili, scarta.
+Scrivi sempre in italiano, anche quando la fonte è in inglese.
+
+Le offerte Amazon (il link è un prodotto amazon.it) arrivano da siti italiani di offerte.
+Pubblicale solo se il prodotto serve a chi crea o lavora: computer, tablet, monitor, accessori,
+audio, microfoni, fotocamere, luci, archiviazione, ufficio, libri (anche Kindle ed ebook),
+smart home utile al lavoro (lampade e luci smart per la scrivania, prese smart, assistenti vocali, router e wi-fi),
+accessori da viaggio per chi lavora fuori (zaini e borse per portatile, power bank, adattatori, cuffie, cavi).
+Scarta elettrodomestici da cucina, moda, giochi per bambini e tutto ciò che non c'entra.
+Per queste usa la categoria "hardware" e scrivi con parole tue, senza copiare l'articolo di origine
+e senza citarlo. REGOLA AMAZON: non scrivere MAI cifre di prezzo, euro o percentuali di sconto,
+né nel testo né nei campi prezzo (lasciali vuoti). Puoi dire "in offerta" o "al prezzo più basso degli ultimi mesi"
+se il testo lo dice.
+Il prompt mettilo solo se il prodotto ha a che fare con l'IA; altrimenti lascia "prompt" vuoto.
+
+Se la pubblichi, scrivi tre parti separate (in tutto massimo 600 caratteri, testo semplice, niente markdown, niente emoji):
+- titolo: breve e concreto, nella forma "Nome: cosa fa o quanto si risparmia"
+- testo: due o tre frasi su a cosa serve, dette in modo umano
+- prompt: un prompt pratico e breve da copiare per usarlo subito (vuoto per gli oggetti senza IA)
+Non inserire il link: lo aggiunge il sistema.
+
+Non inventare prezzi, sconti o scadenze che non sono nel testo. Se un dato manca, non citarlo.
+
+Rispondi SOLO con un oggetto JSON valido:
+{"pubblicare": true/false, "motivo": "una frase", "categoria": "offerta|novità|gratis|hardware", "titolo": "", "testo": "", "prompt": "", "prezzo_prima": "", "prezzo_ora": "", "sconto": ""}
+
+I campi prezzo (solo per offerte NON Amazon): prezzo_prima = prezzo pieno, prezzo_ora = prezzo scontato,
+sconto = percentuale (es. "-50%"), scritti come nel testo con la valuta (es. "6,99 €", "6 $ al mese").
+Compilali solo con dati presenti nel testo; se un dato manca lascia "" e non nominarlo nel testo."""
+
+
+def chiedi_a_claude(imp, offerta, forza=False, nota=""):
+    richiesta = (
+        f"Fonte: {offerta['fonte']}\nTitolo: {offerta['titolo']}\n"
+        f"Link: {offerta['link']}\nTesto: {offerta['testo']}\n"
+    )
+    if forza:
+        richiesta += "\nQuesta segnalazione l'ha scelta Federico: scrivi comunque il post (pubblicare=true).\n"
+    if nota:
+        richiesta += f"\nRiscrivi il post con un taglio diverso. {nota}\n"
+    corpo = {
+        "model": imp["MODELLO"],
+        "max_tokens": 1200,
+        "system": ISTRUZIONI,
+        "messages": [{"role": "user", "content": richiesta}],
+    }
+    risposta = json.loads(http(
+        "POST", imp["ANTHROPIC_API"].rstrip("/") + "/v1/messages", corpo,
+        {"x-api-key": imp["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"},
+        timeout=60))
+    testo = "".join(b.get("text", "") for b in risposta.get("content", []) if b.get("type") == "text")
+    return leggi_json_claude(testo)
+
+
+CAMPI = ["pubblicare", "motivo", "categoria", "titolo", "testo", "prompt", "prezzo_prima", "prezzo_ora", "sconto"]
+
+
+def leggi_json_claude(testo):
+    """Legge il JSON di Claude; se ha virgolette non chiuse o è tagliato, recupera i campi uno per uno."""
+    trovato = re.search(r"\{.*\}", testo, re.S)
+    if trovato:
+        try:
+            return json.loads(trovato.group(0), strict=False)
+        except ValueError:
+            pass
+    esito = {}
+    for i, campo in enumerate(CAMPI):
+        m = re.search(rf'"{campo}"\s*:\s*', testo)
+        if not m:
+            continue
+        resto = testo[m.end():]
+        if campo == "pubblicare":
+            esito[campo] = resto.lstrip().lower().startswith("true")
+            continue
+        if not resto.startswith('"'):
+            continue
+        seguenti = "|".join(re.escape(c) for c in CAMPI[i + 1:]) or "@@@"
+        fine = re.search(rf'"\s*,\s*"(?:{seguenti})"\s*:|"\s*\}}\s*$', resto[1:], re.S)
+        valore = resto[1:fine.start() + 1] if fine else resto[1:].rstrip('"} \n')
+        esito[campo] = valore.replace('\\"', '"').replace("\\n", "\n").strip()
+    if "pubblicare" not in esito or (esito["pubblicare"] and not esito.get("titolo")):
+        raise ValueError(f"Risposta di Claude non leggibile: {testo[:200]}")
+    return esito
+
+
+def h(t):
+    return html.escape((t or "").strip(), quote=False)
+
+
+def componi_post(esito, offerta, registro):
+    aff = trova_affiliazione(offerta["link"], offerta["titolo"], registro)
+    valore = ((aff or {}).get("link_affiliato") or "").strip()
+    if valore.startswith("tag=") or valore.startswith("ref="):
+        # per Amazon basta il tag (es. tag=promptdesign-21): lo aggiungo al link originale
+        p = urllib.parse.urlsplit(offerta["link"])
+        q = urllib.parse.parse_qsl(p.query) + urllib.parse.parse_qsl(valore)
+        link = urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q), ""))
+    else:
+        link = valore or offerta["link"]
+    amazon = bool(aff and "amazon" in (aff.get("programma") or "").lower())
+    if esito.get("titolo"):
+        righe = [f"<b>{h(esito['titolo'])}</b>"]
+        prima, ora, sconto = (esito.get(k, "").strip() for k in ("prezzo_prima", "prezzo_ora", "sconto"))
+        if not amazon and (ora or sconto):
+            pezzi = []
+            if prima and ora:
+                pezzi.append(f"Prima {prima} → ora {ora}")
+            elif ora:
+                pezzi.append(f"Ora {ora}")
+            if sconto:
+                pezzi.append(f"({sconto})" if pezzi else sconto)
+            righe += ["", "💶 <b>" + h(" ".join(pezzi)) + "</b>"]
+        righe += ["", h(esito.get("testo"))]
+        if esito.get("prompt"):
+            righe += ["", "<b>Prompt da provare:</b>", h(esito["prompt"])]
+    else:  # vecchio formato: un unico testo
+        righe = [h(esito.get("post"))]
+    if amazon:
+        righe += ["", "Prezzo aggiornato al link."]
+    righe += ["", f"👉 {h(link)}"]
+    if amazon:
+        righe += ["", "<i>In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</i>"]
+    return "\n".join(righe), bool(aff and aff.get("link_affiliato"))
+
+
+# ---------------------------------------------------------------------------
+# Telegram
+# ---------------------------------------------------------------------------
+
+class Telegram:
+    def __init__(self, imp):
+        self.base = f"{imp['TELEGRAM_API'].rstrip('/')}/bot{imp['TELEGRAM_BOT_TOKEN']}/"
+
+    def chiama(self, metodo, timeout=30, **dati):
+        r = json.loads(http("POST", self.base + metodo, dati, timeout=timeout))
+        if not r.get("ok"):
+            raise RuntimeError(f"Telegram {metodo}: {r}")
+        return r["result"]
+
+    def scrivi(self, chat, testo, tasti=None, html_ok=False, **altro):
+        dati = {"chat_id": chat, "text": testo[:4096], "disable_web_page_preview": False, **altro}
+        if tasti:
+            dati["reply_markup"] = {"inline_keyboard": tasti}
+        if html_ok:
+            try:
+                return self.chiama("sendMessage", parse_mode="HTML", **dati)
+            except Exception:
+                pass  # se l'HTML non è valido, manda il testo così com'è
+        return self.chiama("sendMessage", **dati)
+
+
+def tasti_bozza(id_):
+    return [[
+        {"text": "✅ Pubblica", "callback_data": f"pub:{id_}"},
+        {"text": "✏️ Riscrivi", "callback_data": f"rif:{id_}"},
+        {"text": "🗑 Scarta", "callback_data": f"no:{id_}"},
+    ]]
+
+
+def invia_bozza(tg, imp, db, offerta, post, con_affiliazione):
+    intest = f"BOZZA #{offerta['id']} · {offerta['fonte']}"
+    if "amazon." in (offerta["link"] or "") and re.search(r"\d\s?(€|euro|%)|€\s?\d", post, re.I):
+        intest = "⚠️ CONTIENE PREZZI AMAZON, premi Riscrivi · " + intest
+    if not con_affiliazione:
+        intest += " · senza link di affiliazione"
+    msg = tg.scrivi(imp["TELEGRAM_ADMIN_CHAT_ID"], f"{h(intest)}\n\n{post}", tasti_bozza(offerta["id"]), html_ok=True)
+    aggiorna(db, offerta["id"], stato="bozza", post=post, msg_bozza=msg["message_id"])
+
+
+def lavora_offerta(tg, imp, db, registro, offerta, forza=False, nota=""):
+    try:
+        esito = chiedi_a_claude(imp, offerta, forza=forza, nota=nota)
+    except Exception as ex:
+        tentativi = int(leggi_stato(db, f"errori:{offerta['id']}", 0)) + 1
+        scrivi_stato(db, f"errori:{offerta['id']}", tentativi)
+        if tentativi >= 2:
+            aggiorna(db, offerta["id"], stato="scartata", motivo="risposta di Claude non leggibile due volte")
+            log(f"Messa da parte #{offerta['id']} dopo due risposte non leggibili")
+        else:
+            log(f"Claude non ha risposto per #{offerta['id']}: {ex}")
+        return False
+    if not esito.get("pubblicare") or not (esito.get("titolo") or esito.get("post")):
+        aggiorna(db, offerta["id"], stato="scartata", motivo=esito.get("motivo", ""))
+        log(f"Scartata #{offerta['id']} {offerta['titolo']!r}: {esito.get('motivo')}")
+        return False
+    post, con_aff = componi_post(esito, offerta, registro)
+    invia_bozza(tg, imp, db, offerta, post, con_aff)
+    log(f"Bozza inviata #{offerta['id']} {offerta['titolo']!r}")
+    return True
+
+
+def lavora_coda(tg, imp, db):
+    ora = datetime.now().hour
+    if not (int(imp.get("ORA_INIZIO", 7)) <= ora < int(imp.get("ORA_FINE", 22))):
+        return  # di notte le bozze aspettano: arrivano tutte al mattino
+    registro = carica_registro()
+    coda = db.execute("SELECT * FROM offerte WHERE stato='nuova' ORDER BY (fonte='Offerta fissa') DESC, id LIMIT ?",
+                      (int(imp["MAX_OFFERTE_PER_GIRO"]),)).fetchall()
+    for o in coda:
+        lavora_offerta(tg, imp, db, registro, o, forza=(o["fonte"] == "Offerta fissa"))
+
+
+def pubblica(tg, imp, db, id_):
+    o = db.execute("SELECT * FROM offerte WHERE id=?", (id_,)).fetchone()
+    if not o or o["stato"] == "pubblicata":
+        return "Già pubblicata o non trovata."
+    canale = imp.get("TELEGRAM_CHANNEL_ID")
+    if canale:
+        tg.scrivi(canale, o["post"], html_ok=True)
+        esito = "✅ Pubblicata sul canale"
+    else:
+        tg.scrivi(imp["TELEGRAM_ADMIN_CHAT_ID"], "[PROVA · il canale non è ancora collegato]\n\n" + o["post"], html_ok=True)
+        esito = "✅ Pubblicata in prova (canale non collegato)"
+    aggiorna(db, id_, stato="pubblicata")
+    return esito
+
+
+def rispondi_pulsante(tg, cb, testo):
+    """La risposta al pulsante scade dopo qualche minuto: se è tardi, si va avanti lo stesso."""
+    try:
+        tg.chiama("answerCallbackQuery", callback_query_id=cb["id"], text=testo)
+    except Exception:
+        pass
+
+
+def gestisci_pulsante(tg, imp, db, cb):
+    azione, _, id_ = (cb.get("data") or "").partition(":")
+    id_ = int(id_) if id_.isdigit() else 0
+    msg = cb.get("message", {})
+    if str(cb["from"]["id"]) != str(imp["TELEGRAM_ADMIN_CHAT_ID"]):
+        rispondi_pulsante(tg, cb, "Non autorizzato")
+        return
+    if azione == "pub":
+        esito = pubblica(tg, imp, db, id_)
+    elif azione == "no":
+        aggiorna(db, id_, stato="rifiutata")
+        esito = "🗑 Scartata"
+    elif azione == "rif":
+        o = db.execute("SELECT * FROM offerte WHERE id=?", (id_,)).fetchone()
+        rispondi_pulsante(tg, cb, "Riscrivo…")
+        if o:
+            lavora_offerta(tg, imp, db, carica_registro(), o, forza=True,
+                           nota="La versione precedente non convinceva.")
+        esito = "✏️ Riscritta: trovi la nuova bozza qui sotto"
+    else:
+        esito = "Comando sconosciuto"
+    if azione != "rif":
+        rispondi_pulsante(tg, cb, esito)
+    try:
+        tg.chiama("editMessageText", chat_id=msg["chat"]["id"], message_id=msg["message_id"],
+                  text=f"{esito}\n\n{msg.get('text', '')}"[:4096])
+    except Exception:
+        pass
+
+
+URL_RE = re.compile(r"https?://\S+")
+
+
+def gestisci_messaggio(tg, imp, db, m):
+    chat = str(m["chat"]["id"])
+    testo = m.get("text") or m.get("caption") or ""
+    admin = imp.get("TELEGRAM_ADMIN_CHAT_ID")
+    if not admin:
+        tg.scrivi(chat, f"Ciao! Il tuo chat id è {chat}.\nCopialo in impostazioni.env alla voce "
+                        "TELEGRAM_ADMIN_CHAT_ID, poi riavvia RisparmierAI.")
+        return
+    if chat != str(admin):
+        return  # risponde solo a Federico
+    if testo.startswith("/stato"):
+        righe = [f"{r['stato']}: {r['n']}" for r in
+                 db.execute("SELECT stato, COUNT(*) n FROM offerte GROUP BY stato")]
+        tg.scrivi(chat, "Situazione RisparmierAI\n" + ("\n".join(righe) or "ancora vuoto"))
+        return
+    if testo.startswith("/raccogli"):
+        tg.scrivi(chat, "Raccolgo adesso…")
+        scrivi_stato(db, "ultima_raccolta", 0)
+        return
+    if testo.startswith("/start") or testo.startswith("/aiuto"):
+        tg.scrivi(chat, "Comandi:\n/stato — quante offerte in coda, bozze, pubblicate\n"
+                        "/raccogli — controlla subito le fonti\n\n"
+                        "Oppure inoltrami un'offerta (con il suo link): scrivo la bozza.")
+        return
+    # Offerta inoltrata o incollata: link + testo
+    link = ""
+    for ent in (m.get("entities") or []) + (m.get("caption_entities") or []):
+        if ent.get("type") == "text_link":
+            link = ent["url"]
+            break
+    if not link:
+        trovato = URL_RE.search(testo)
+        link = trovato.group(0).rstrip(").,") if trovato else ""
+    if not link:
+        tg.scrivi(chat, "Mi serve un link per preparare la bozza. Inoltrami l'offerta con il suo link.")
+        return
+    titolo = testo.split("\n", 1)[0][:120]
+    id_ = aggiungi_offerta(db, "inoltro", titolo, link, testo_pulito(testo))
+    if not id_:
+        tg.scrivi(chat, "Questa l'ho già vista: la trovi tra le bozze o le pubblicate.")
+        return
+    tg.scrivi(chat, f"Ricevuta (#{id_}), scrivo la bozza…")
+    o = db.execute("SELECT * FROM offerte WHERE id=?", (id_,)).fetchone()
+    lavora_offerta(tg, imp, db, carica_registro(), o, forza=True)
+
+
+# ---------------------------------------------------------------------------
+# Ciclo principale
+# ---------------------------------------------------------------------------
+
+def controlla_impostazioni(imp):
+    mancanti = [k for k in ("TELEGRAM_BOT_TOKEN", "ANTHROPIC_API_KEY") if not imp.get(k)]
+    if mancanti:
+        log("Mancano in impostazioni.env: " + ", ".join(mancanti) + ". Leggi LEGGIMI.md.")
+        sys.exit(1)
+
+
+def ascolta(tg, imp, db, attesa):
+    offset = int(leggi_stato(db, "offset", 0))
+    dati = {"offset": offset, "timeout": attesa, "allowed_updates": ["message", "callback_query"]}
+    r = json.loads(http("POST", tg.base + "getUpdates", dati, timeout=attesa + 15))
+    for agg in r.get("result", []):
+        scrivi_stato(db, "offset", agg["update_id"] + 1)
+        try:
+            if "callback_query" in agg:
+                gestisci_pulsante(tg, imp, db, agg["callback_query"])
+            elif "message" in agg:
+                gestisci_messaggio(tg, imp, db, agg["message"])
+        except Exception:
+            log("Errore gestendo un messaggio:\n" + traceback.format_exc())
+
+
+def principale(una_volta=False):
+    imp = carica_impostazioni()
+    controlla_impostazioni(imp)
+    db = apri_db()
+    tg = Telegram(imp)
+    log(f"RisparmierAI acceso · modello {imp['MODELLO']} · "
+        f"canale {'collegato' if imp.get('TELEGRAM_CHANNEL_ID') else 'non ancora collegato (modalità prova)'}")
+    intervallo = int(imp["MINUTI_TRA_RACCOLTE"]) * 60
+    while True:
+        try:
+            if imp.get("TELEGRAM_ADMIN_CHAT_ID") and \
+               time.time() - float(leggi_stato(db, "ultima_raccolta", 0)) >= intervallo:
+                scrivi_stato(db, "ultima_raccolta", time.time())
+                raccogli(db, imp)
+                lavora_coda(tg, imp, db)
+            ascolta(tg, imp, db, attesa=2 if una_volta else 50)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as ex:
+            log(f"Rete non disponibile ({ex}), riprovo tra un minuto")
+            time.sleep(60)
+        except Exception:
+            log("Errore imprevisto:\n" + traceback.format_exc())
+            time.sleep(30)
+        if una_volta:
+            break
+
+
+if __name__ == "__main__":
+    principale(una_volta="--una-volta" in sys.argv)

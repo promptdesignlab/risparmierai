@@ -1,0 +1,41 @@
+name: RisparmierAI
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # ogni ora, al minuto 7
+  workflow_dispatch:       # avvio a mano dal tab Actions
+
+concurrency:
+  group: risparmierai
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  giro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Europe/Rome
+      MINUTI_TRA_RACCOLTE: "45"
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+      TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Un giro del bot (pulsanti, raccolta, bozze)
+        run: python risparmierai.py --una-volta
+      - name: Salvo database e registro
+        if: always()
+        run: |
+          git config user.name "RisparmierAI bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add dati/risparmierai.db dati/registro_attivita.log
+          git diff --cached --quiet || git commit -m "Giro del $(date '+%d/%m %H:%M')"
+          git pull --rebase -X ours || true
+          git push

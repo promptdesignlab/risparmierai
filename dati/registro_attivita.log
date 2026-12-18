@@ -1,0 +1,586 @@
+2026-12-10 15:21:13  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-10 15:22:11  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-10 15:22:12  Raccolta finita: 30 novità in coda
+2026-12-10 15:22:14  Scartata #1 'Kilo Desktop': Strumento pensato per sviluppatori che usano agenti di coding, con una descrizione vaga e nessun dato su prezzo, prova gratuita o novità concreta per il nostro pubblico di creativi.
+2026-12-10 15:22:16  Scartata #2 'Smooth AI': La segnalazione è troppo vaga: il testo dice solo 'Real-time AI for global professionals' senza spiegare cosa fa, né offrire prezzo, sconto o prova gratuita.
+2026-12-10 15:22:19  Scartata #3 'AI Search Console by Writesonic': Il testo è troppo generico: si capisce l'idea (monitorare le citazioni del brand in ChatGPT) ma non ci sono prezzi, prove gratuite, funzioni concrete o novità verificabili da segnalare.
+2026-12-10 15:22:20  Scartata #4 'MiniMax Code': La segnalazione è vaga: non dice cosa fa concretamente né offre sconti, prove gratuite o novità utili per chi crea contenuti, e il tema è rivolto soprattutto agli sviluppatori.
+2026-12-10 15:22:22  Scartata #5 'Bond': La segnalazione è troppo vaga: 'AI manager for your work' non dice cosa fa lo strumento né offre sconti, prove gratuite o novità concrete su cui costruire un post utile.
+2026-12-10 15:22:26  Claude non ha risposto per #6: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Strumento di produttività per Mac con una funzione concreta e utile per chi lavora con i testi, anche se la segnalazione non dice nul
+2026-12-10 15:22:28  Scartata #7 'Crew Chief': Strumento rivolto a sviluppatori che usano Claude Code, con descrizione generica e senza dettagli su prezzo, prova gratuita o utilità per creator.
+2026-12-10 15:22:31  Scartata #8 'PocketRoll 35': La segnalazione è troppo vaga: dice solo che è una fotocamera ispirata alla pellicola 35mm nel browser, senza prezzo, prova gratuita o funzioni concrete da raccontare.
+2026-12-10 15:22:35  Claude non ha risposto per #9: Risposta di Claude non leggibile: 
+2026-12-10 15:22:37  Scartata #10 'TakTakBeam': Il testo è troppo vago: non si capisce come funzioni, né se sia gratuito, a pagamento o con una prova, e non ci sono dati concreti su prezzo o novità utile per chi crea contenuti.
+2026-12-10 15:23:44  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-10 15:24:03  Raccolta finita: 1 novità in coda
+2026-12-10 15:24:08  Bozza inviata #6 'Programmable Tooltip for Mac'
+2026-12-10 15:24:14  Bozza inviata #9 'Dicta'
+2026-12-10 15:24:15  Scartata #11 'SendMQ': È un'infrastruttura per sviluppatori (code di job e webhook) e dalla descrizione non si capisce nulla di utile per creativi o creator.
+2026-12-10 15:24:17  Scartata #12 'AI Race 2026': La descrizione è troppo vaga: non si capisce quale strumento sia né cosa un creativo possa farci, e sembra più un gioco o un sondaggio che un tool utile.
+2026-12-10 15:24:19  Scartata #13 'Spark': La descrizione "Visual library for Mac" è troppo generica: non si capisce con sufficiente chiarezza cosa faccia lo strumento né come possa servire a un creativo.
+2026-12-10 15:24:21  Scartata #14 'Laminary': La descrizione è troppo vaga per capire bene cosa fa e sembra rivolta a sviluppatori che lavorano con agenti di codice, quindi non è utile per creator e creativi.
+2026-12-10 15:24:23  Scartata #15 'Sky by SKYLARK': È un concierge IA per hotel di lusso, quindi rivolto a viaggiatori e strutture ricettive, non a creativi o professionisti della produttività; la descrizione è troppo generica per capire un'utilità concreta per il nostro pubblico.
+2026-12-10 15:24:30  Bozza inviata #16 'Nothing Ear (note)'
+2026-12-10 15:24:31  Scartata #17 'Recap': È uno strumento open-source per sviluppatori (session replay su un proprio database Supabase), senza un'utilità diretta per creator e creativi.
+2026-12-10 15:24:33  Scartata #18 'camelRun by camelAI': La descrizione è troppo generica: non si capisce quale problema risolve per un creator, e sembra un'infrastruttura per sviluppatori che costruiscono agenti IA.
+2026-12-10 15:27:32  Claude non ha risposto per #16: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Novità utile per chi lavora in riunioni e call: auricolari
+2026-12-10 15:27:46  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-10 15:28:09  Raccolta finita: 0 novità in coda
+2026-12-10 15:28:15  Bozza inviata #19 'Ownfeed 2.0'
+2026-12-10 15:28:17  Scartata #20 'Global Weather Data': È un servizio di dati meteo pensato soprattutto per sviluppatori via API, e dalla descrizione non si capisce un'utilità concreta per creativi o creator.
+2026-12-10 15:28:23  Bozza inviata #21 'Nawtara'
+2026-12-10 15:28:26  Scartata #22 'Mantle | Funding Round Calculator': È un calcolatore per modellare round di finanziamento per startup: utile a chi fa fundraising, ma non riguarda IA, creatività o produttività per creator.
+2026-12-10 15:28:28  Scartata #23 'Encore': È uno strumento di deploy per sviluppatori che portano agenti IA in produzione sul proprio cloud, quindi non è utile a creativi e professionisti dei contenuti.
+2026-12-10 15:28:31  Scartata #24 'Paranormal Activity Monitor': È un'utility tecnica per chi fa girare agenti IA in locale sul Mac e deve fermarne i processi, quindi interessa soprattutto sviluppatori e poco a un pubblico creativo.
+2026-12-10 15:28:32  Scartata #25 'Trunk Dynamic CI': Trunk Dynamic CI è uno strumento per sviluppatori che riduce i job nelle pipeline di integrazione continua: non è rilevante per creator, creativi e professionisti di contenuti.
+2026-12-10 15:28:39  Bozza inviata #26 'Ideogram 4.6 Dev'
+2026-12-10 15:28:45  Bozza inviata #27 'Dotmail by OpenAI'
+2026-12-10 15:28:48  Scartata #28 'Tavus PAL Portal': È un chiosco AI per ordini in presenza, pensato per attività commerciali come ristoranti e negozi, quindi non è uno strumento utile a creativi e professionisti.
+2026-12-10 16:28:16  Raccolta finita: 0 novità in coda
+2026-12-10 16:28:22  Bozza inviata #29 'Ink'
+2026-12-10 16:28:24  Scartata #30 'baton': È uno strumento pensato per chi scrive codice con Claude e vuole continuare quando finisce il limite di un abbonamento; dalla descrizione è rivolto agli sviluppatori, non ai creativi del canale.
+2026-12-10 16:28:27  Scartata #31 'Gemini Minis': La descrizione è troppo vaga (un generico 'modello agente per privacy e lavoro di squadra') per capire cosa fa davvero, e il nome Gemini Minis non corrisponde al link, quindi non è chiaro cosa sia.
+2026-12-10 17:28:23  Raccolta finita: 0 novità in coda
+2026-12-10 18:29:01  Raccolta finita: 0 novità in coda
+2026-12-10 19:29:39  Raccolta finita: 0 novità in coda
+2026-12-10 20:30:03  Raccolta finita: 0 novità in coda
+2026-12-10 21:30:34  Raccolta finita: 0 novità in coda
+2026-12-11 07:42:16  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-11 07:42:16  Raccolta finita: 0 novità in coda
+2026-12-11 08:42:33  Raccolta finita: 0 novità in coda
+2026-12-11 09:42:52  Raccolta finita: 22 novità in coda
+2026-12-11 09:42:55  Scartata #32 'Koyal TTS by Plivo': È un TTS pensato per voice agent telefonici e integrato nell'infrastruttura Plivo, quindi rivolto a sviluppatori e aziende, poco utile a un creator.
+2026-12-11 09:42:57  Scartata #33 'frugl': È uno strumento pensato per chi addestra modelli in ambito ML, quindi troppo tecnico e poco utile a creativi e professionisti dei contenuti.
+2026-12-11 09:43:02  Bozza inviata #34 'Pane'
+2026-12-11 09:43:08  Claude non ha risposto per #35: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Strumento IA chiaro e utile per genitori, insegnanti e creator che lavorano con i più giovani, anche se la descrizione non riporta prezzi.", "categoria": "novità", "tit
+2026-12-11 09:43:13  Bozza inviata #36 'Nico'
+2026-12-11 09:43:18  Bozza inviata #37 'OpenNetMeter'
+2026-12-11 09:43:23  Bozza inviata #38 'Claude Explore'
+2026-12-11 09:43:26  Scartata #39 'Altertable.ai': La descrizione è troppo generica: non si capisce bene cosa faccia lo strumento e sembra rivolto ai dati aziendali, non a creativi o professionisti dei contenuti.
+2026-12-11 09:43:32  Bozza inviata #40 'Texthyper'
+2026-12-11 09:43:35  Scartata #41 'Claude Duet': La descrizione è troppo generica ("un collega IA che individua ciò che richiede attenzione") e non chiarisce cosa faccia concretamente per chi crea contenuti; inoltre il nome non corrisponde al link, quindi non è chiaro cosa si stia segnalando.
+2026-12-11 10:43:28  Raccolta finita: 0 novità in coda
+2026-12-11 10:43:33  Bozza inviata #35 'Vibe Kids'
+2026-12-11 10:43:35  Scartata #42 'Qwen-SVG': La descrizione è troppo generica per capire cosa faccia lo strumento per un creativo, e il nome Qwen-SVG non corrisponde al link, che rimanda a un'altra pagina.
+2026-12-11 10:43:36  Scartata #43 'Solar Mini 4.5 by Upstage': È un modello pensato per sviluppatori che costruiscono agenti di coding e di gestione documenti, e dalla descrizione non emerge un uso concreto per chi crea contenuti.
+2026-12-11 10:43:43  Claude non ha risposto per #44: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Strumento utile per chi lavora ogni giorno con Claude e Cod
+2026-12-11 10:43:49  Bozza inviata #45 'SKYWALL'
+2026-12-11 10:43:54  Bozza inviata #46 'Brandfetch for ChatGPT'
+2026-12-11 10:43:57  Scartata #47 'Hronika': Lo strumento sembra destinato a chi sviluppa agenti IA e la descrizione di una riga non chiarisce come potrebbe servire a un creativo.
+2026-12-11 10:43:59  Scartata #48 'Exa 3.1': La descrizione parla di un'infrastruttura di ricerca per agenti IA, cioè uno strumento rivolto a sviluppatori, e non dice nulla di utilizzabile direttamente da un creator.
+2026-12-11 10:44:00  Scartata #49 'Upcycle': Trasforma una cyclette Bluetooth in un rullo smart per il ciclismo: è fitness e non riguarda IA, creatività o produttività per creator.
+2026-12-11 10:44:02  Scartata #50 'Sarastus': Strumento per gestire il jet lag con luce, pasti e sonno: utile, ma non riguarda IA, creatività, produttività digitale o tech per creator.
+2026-12-11 11:44:16  Raccolta finita: 3 novità in coda
+2026-12-11 11:44:19  Scartata #44 'TouchBar Layers': Mostra i limiti d'uso di Claude e Codex sulla Touch Bar, un hardware ormai di nicchia e pensato soprattutto per chi usa Codex per sviluppo: poco utile per la maggior parte dei creator.
+2026-12-11 11:44:20  Scartata #51 'Nitrobase': Strumento di self-hosting per sviluppatori (Supabase, n8n e app su VPS proprio), poco utile a chi crea contenuti e senza prezzi o prove gratuite da segnalare.
+2026-12-11 11:44:27  Bozza inviata #52 'Tacit Headphones'
+2026-12-11 11:44:29  Scartata #53 'Lumo Code': È un assistente di coding da terminale pensato per sviluppatori, quindi non è utile a chi crea contenuti, immagini, video o automazioni.
+2026-12-11 11:44:39  Claude non ha risposto per #54: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Nella descrizione si capisce chiaramente l'uso (interrogare CSV e database con l'aiuto dell'IA) e può servire a chi analizza dati di canale o vendite, anche se richiede
+2026-12-11 11:44:42  Scartata #55 'Clarify Signals': Strumento pensato per team commerciali (segnali d'acquisto nel CRM) e poco utile a creator, freelance creativi o professionisti di contenuti, quindi fuori dal target del canale.
+2026-12-11 11:44:45  Scartata #56 'Behavly': Strumento pensato per team di prodotto SaaS (analytics e email di lifecycle dei clienti), con una descrizione troppo generica per capire quale utilità possa avere per un creator.
+2026-12-11 12:44:23  Raccolta finita: 0 novità in coda
+2026-12-11 12:44:29  Bozza inviata #54 'Superintendent'
+2026-12-11 13:45:11  Raccolta finita: 0 novità in coda
+2026-12-11 14:45:43  Raccolta finita: 0 novità in coda
+2026-12-11 15:46:29  Raccolta finita: 0 novità in coda
+2026-12-11 16:46:52  Raccolta finita: 0 novità in coda
+2026-12-11 17:47:19  Raccolta finita: 0 novità in coda
+2026-12-11 18:47:46  Raccolta finita: 1 novità in coda
+2026-12-11 18:47:48  Scartata #57 'Claude Duet': La descrizione è troppo generica ("agente IA proattivo per il lavoro") e non chiarisce cosa fa davvero. Il link punta a una pagina chiamata "claude", che non corrisponde al nome "Claude Duet" e rischia di confondersi con il prodotto di Anthropic.
+2026-12-11 19:48:09  Raccolta finita: 0 novità in coda
+2026-12-12 08:20:08  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-12 08:20:09  Raccolta finita: 0 novità in coda
+2026-12-12 09:20:23  Raccolta finita: 25 novità in coda
+2026-12-12 09:20:25  Scartata #58 'GPT-6.3 Astra': La segnalazione è vaga e non verificabile: il link rimanda alla pagina generica di OpenAI, il nome del modello non corrisponde a nulla di confermato e la descrizione non dice cosa fa concretamente per chi crea contenuti.
+2026-12-12 09:20:30  Bozza inviata #59 'Hipshot'
+2026-12-12 09:20:38  Bozza inviata #60 'Floodlight'
+2026-12-12 09:20:41  Scartata #61 'Tabifai': Tabifai è pensato per costruire e riparare web scraper, quindi un uso tecnico da sviluppatori o analisti di dati, poco utile a chi crea contenuti.
+2026-12-12 09:20:43  Scartata #62 'Echoes': La descrizione parla di chiamate con la propria voce in lingue diverse, ma non chiarisce un uso creativo o professionale concreto e solleva dubbi di impersonificazione, quindi non è una segnalazione adatta al canale.
+2026-12-12 09:20:49  Claude non ha risposto per #63: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Descrizione chiara di cosa fa e utile per chi lavora su Mac e ha un Tesla, anche se la platea è ristretta.", "categoria": "novità", "titolo": "ScreenRide for Tesla: lo 
+2026-12-12 09:20:55  Bozza inviata #64 'Pocket Clear'
+2026-12-12 09:21:01  Bozza inviata #65 'Roma'
+2026-12-12 09:21:06  Bozza inviata #66 'Weaver'
+2026-12-12 09:21:12  Bozza inviata #67 'SnapDraw 2.0'
+2026-12-12 10:20:41  Raccolta finita: 2 novità in coda
+2026-12-12 10:20:45  Scartata #63 'ScreenRide for Tesla': Strumento molto di nicchia, legato a un uso in auto che ha poco a che fare con il lavoro creativo quotidiano e con qualche implicazione di sicurezza alla guida.
+2026-12-12 10:20:52  Claude non ha risposto per #68: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Novità utile per creator con archivi video, descrizione chiara anche senza prezzi.", "categoria": "novità", "titolo": "Tappla: i tuoi video diventano un'app per la TV",
+2026-12-12 10:20:55  Bozza inviata #69 'Tickabee'
+2026-12-12 10:20:56  Scartata #70 'Zetdva': Non riguarda IA, creatività, produttività digitale o tech per creator: è un'app fitness che mostra le zone di frequenza cardiaca sulla schermata di blocco dell'iPhone.
+2026-12-12 10:20:58  Scartata #71 'Amazon Trainium3SR': È un sistema hardware AWS per l'inferenza su cloud, pensato per infrastrutture e sviluppatori, senza un'utilità diretta per chi crea contenuti.
+2026-12-12 10:21:04  Bozza inviata #72 'PdfMaker'
+2026-12-12 10:21:05  Scartata #73 'Athletica': È un'app di allenamento e recupero per atleti, non uno strumento di IA, creatività o produttività per creator, e la descrizione è troppo generica per capire cosa fa davvero.
+2026-12-12 10:21:10  Bozza inviata #74 'Veinote'
+2026-12-12 10:21:12  Scartata #75 'BugSnap': È un widget per la segnalazione di bug nei siti web, pensato per sviluppatori e team QA, quindi poco utile a chi crea contenuti.
+2026-12-12 10:21:17  Bozza inviata #76 'Wenya'
+2026-12-12 11:20:42  Raccolta finita: 0 novità in coda
+2026-12-12 11:20:46  Bozza inviata #68 'Tappla'
+2026-12-12 11:20:52  Claude non ha risposto per #77: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "La descrizione è poca ma chiara: un display ambientale nello slot SD del MacBook Pro, quindi si capisce cosa fa e può interessare chi lavora al Mac.", "categoria": "nov
+2026-12-12 11:20:58  Bozza inviata #78 'horin'
+2026-12-12 11:21:00  Scartata #79 'Plooi': Strumento per gestire server via SSH, SFTP e SQL, rivolto a sviluppatori e sistemisti; per i creativi che lavorano con parole, immagini e video è troppo tecnico e poco utile.
+2026-12-12 11:21:06  Bozza inviata #80 'ScreenFit'
+2026-12-12 11:21:10  Bozza inviata #81 'Sonura 1.0'
+2026-12-12 11:21:12  Scartata #82 'KanaSensei': È un'app per imparare giapponese (kana e kanji JLPT), fuori dal perimetro di IA, creatività, produttività digitale e tech per creator.
+2026-12-12 11:21:14  Scartata #83 'POKO': La descrizione "Your pet cat with superpowers" non chiarisce cosa fa lo strumento né se abbia a che fare con IA o produttività per creativi, quindi non si capisce a cosa possa servire.
+2026-12-12 11:21:18  Bozza inviata #84 'SoloRiff'
+2026-12-12 12:20:52  Raccolta finita: 0 novità in coda
+2026-12-12 12:20:56  Scartata #77 'SidePulse': Dalla descrizione si capisce solo che è un piccolo display nello slot SD del MacBook Pro, ma non si sa cosa mostri né a cosa serva concretamente a chi crea contenuti.
+2026-12-12 13:21:20  Raccolta finita: 0 novità in coda
+2026-12-12 14:21:38  Raccolta finita: 0 novità in coda
+2026-12-12 15:21:54  Raccolta finita: 0 novità in coda
+2026-12-12 16:22:20  Raccolta finita: 0 novità in coda
+2026-12-12 17:22:41  Raccolta finita: 0 novità in coda
+2026-12-12 18:23:11  Raccolta finita: 0 novità in coda
+2026-12-12 19:23:48  Raccolta finita: 0 novità in coda
+2026-12-12 20:24:04  Raccolta finita: 0 novità in coda
+2026-12-12 21:24:24  Raccolta finita: 0 novità in coda
+2026-12-12 22:24:50  Raccolta finita: 0 novità in coda
+2026-12-12 22:44:20  Errore imprevisto:
+Traceback (most recent call last):
+  File "/Users/federicofavot/Lavoro/COWORK/RisparmierAI/risparmierai.py", line 546, in principale
+    ascolta(tg, imp, db, attesa=2 if una_volta else 50)
+  File "/Users/federicofavot/Lavoro/COWORK/RisparmierAI/risparmierai.py", line 519, in ascolta
+    r = json.loads(http("POST", tg.base + "getUpdates", dati, timeout=attesa + 15))
+  File "/Users/federicofavot/Lavoro/COWORK/RisparmierAI/risparmierai.py", line 100, in http
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1350, in do_open
+    r = h.getresponse()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1349, in getresponse
+    response.begin()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 316, in begin
+    version, status, reason = self._read_status()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 277, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 704, in readinto
+    return self._sock.recv_into(b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1270, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1128, in read
+    return self._sslobj.read(len, buffer)
+socket.timeout: The read operation timed out
+
+2026-12-12 23:24:54  Raccolta finita: 0 novità in coda
+2026-12-13 00:25:18  Raccolta finita: 0 novità in coda
+2026-12-13 01:25:41  Raccolta finita: 0 novità in coda
+2026-12-13 02:26:02  Raccolta finita: 0 novità in coda
+2026-12-13 03:26:17  Raccolta finita: 0 novità in coda
+2026-12-13 04:26:31  Raccolta finita: 0 novità in coda
+2026-12-13 05:26:58  Raccolta finita: 0 novità in coda
+2026-12-13 06:27:32  Raccolta finita: 0 novità in coda
+2026-12-13 07:27:50  Raccolta finita: 0 novità in coda
+2026-12-13 08:28:07  Raccolta finita: 0 novità in coda
+2026-12-13 09:28:22  Raccolta finita: 30 novità in coda
+2026-12-13 09:28:25  Scartata #85 'Google MedGemma 2': È un modello di IA per la salute pensato per il settore medico e per sviluppatori, senza un uso concreto per chi crea contenuti, e il link non porta a una pagina specifica dello strumento.
+2026-12-13 09:28:30  Bozza inviata #86 'DocsAlot Support Widget'
+2026-12-13 09:28:34  Bozza inviata #87 'LittlePost'
+2026-12-13 09:28:40  Bozza inviata #88 'Collections'
+2026-12-13 09:28:45  Bozza inviata #89 'Kite'
+2026-12-13 09:28:46  Scartata #90 'BrewPing': Strumento rivolto agli sviluppatori che controllano agenti di coding in LAN: non è utile a chi crea contenuti, immagini, video o automazioni.
+2026-12-13 09:28:50  Bozza inviata #91 'Quite Handy'
+2026-12-13 09:28:52  Scartata #92 'Joynubi': È una personalizzazione estetica della barra e del desktop di Windows: la descrizione non dice niente di utile per chi crea contenuti o lavora con IA, immagini, video o automazioni.
+2026-12-13 09:28:56  Bozza inviata #93 'LocalBrief'
+2026-12-13 09:29:02  Bozza inviata #94 'Sitepeel'
+2026-12-13 10:28:53  Raccolta finita: 5 novità in coda
+2026-12-13 10:29:00  Claude non ha risposto per #95: Risposta di Claude non leggibile: 
+2026-12-13 10:29:04  Bozza inviata #96 'yPrompt'
+2026-12-13 10:29:10  Claude non ha risposto per #97: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Strumento per Mac chiaro e utile per chi lavora su più computer, anche se la descrizione è breve e non ci sono dettagli su prezzo o funzioni.", "categoria": "novità", "
+2026-12-13 10:29:14  Bozza inviata #98 'ArtifactKit'
+2026-12-13 10:29:21  Claude non ha risposto per #99: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "La descrizione dice chiaramente che serve a inviare file direttamente ad altre persone, utile per chi scambia materiali di lavo
+2026-12-13 10:29:26  Claude non ha risposto per #100: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Novità di Product Hunt utile a freelance e piccoli studi per gestire clienti, descrizione chiara e non destinata a sviluppatori.", "categoria": "novità", "titolo": "Cab
+2026-12-13 10:29:28  Scartata #101 'Metroskop': È una curiosità di visualizzazione della metropolitana di Praga, senza un'utilità concreta per creator, IA o produttività digitale.
+2026-12-13 10:29:34  Bozza inviata #102 'Agent+ by Tarrasmart'
+2026-12-13 10:29:36  Scartata #103 'kotodayori': È uno strumento di routing per webhook pensato per sviluppatori, quindi non è utile a creator e professionisti della creatività.
+2026-12-13 10:29:42  Bozza inviata #104 'WorkTada'
+2026-12-13 11:29:27  Raccolta finita: 0 novità in coda
+2026-12-13 11:29:29  Scartata #95 'Magnitude': La descrizione è chiara, ma il tool parla di VRAM e modelli in locale: è uno strumento tecnico, poco utile a un creativo senza competenze di sviluppo.
+2026-12-13 11:29:34  Bozza inviata #97 'Wormhole'
+2026-12-13 11:29:39  Bozza inviata #99 'VORP'
+2026-12-13 11:29:44  Bozza inviata #100 'CabinCRM'
+2026-12-13 11:29:47  Scartata #105 'Trash Day': La descrizione è troppo vaga: non si capisce se pulisce il cestino, i file temporanei o altro, né perché dovrebbe interessare a chi crea contenuti.
+2026-12-13 11:29:52  Bozza inviata #106 'Rigvane'
+2026-12-13 11:29:59  Claude non ha risposto per #107: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Strumento chiaro e utile per chi gestisce newsletter o liste di contatti, anche se la descrizione è di una riga.", "categoria": "novità", "titolo": "ScrubiMail: control
+2026-12-13 11:30:02  Bozza inviata #108 'Matter Mail'
+2026-12-13 11:30:04  Scartata #109 'Aucert': Aucert è uno strumento di test automatico per app mobile pensato per sviluppatori e team QA, quindi non è utile a chi crea contenuti.
+2026-12-13 11:30:06  Scartata #110 'SoftSync': La descrizione è troppo generica ("all-in-one AI CRM for growth") e non chiarisce cosa fa concretamente né perché possa servire a un creativo, più che a un team commerciale.
+2026-12-13 12:29:51  Raccolta finita: 0 novità in coda
+2026-12-13 12:29:56  Bozza inviata #107 'ScrubiMail'
+2026-12-13 12:30:01  Bozza inviata #111 'Nimbra'
+2026-12-13 12:30:06  Bozza inviata #112 'Gemini Transcribe 1 & Live 1'
+2026-12-13 12:30:12  Claude non ha risposto per #113: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Strumento di mastering audio con IA utile a musicisti, podcaster e voice creator, con una descrizione chiara di cosa fa.", "categoria": "novità", "titolo": "Free AI Mas
+2026-12-13 12:30:19  Bozza inviata #114 'PATCH SHELF'
+2026-12-13 12:30:25  Bozza inviata #115 'LockView'
+2026-12-13 12:30:31  Bozza inviata #116 'SideGlass'
+2026-12-13 12:30:32  Scartata #117 'Termphin': È uno strumento per sviluppatori e amministratori di sistema (sessioni SSH persistenti), senza un'utilità concreta per chi crea contenuti.
+2026-12-13 12:30:37  Bozza inviata #118 'Treehouse'
+2026-12-13 12:30:38  Scartata #119 'Bloop: Gentle Weight Tracker': È un'app di monitoraggio del peso e del benessere personale, fuori dal perimetro del canale (IA, creatività, produttività digitale e tech per creator).
+2026-12-13 13:30:03  Raccolta finita: 0 novità in coda
+2026-12-13 13:30:08  Claude non ha risposto per #113: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Strumento utile per musicisti, podcaster e creator audio, descritto in modo abbastanza chiaro da capire cosa fa; non ci sono prezzi da citare, quindi lo segnalo come no
+2026-12-13 14:30:30  Raccolta finita: 0 novità in coda
+2026-12-13 14:30:37  Claude non ha risposto per #113: Risposta di Claude non leggibile: 
+2026-12-13 15:30:56  Raccolta finita: 0 novità in coda
+2026-12-13 15:31:02  Bozza inviata #113 'Free AI Mastering'
+2026-12-13 16:31:22  Raccolta finita: 0 novità in coda
+2026-12-13 17:31:51  Raccolta finita: 0 novità in coda
+2026-12-13 18:32:10  Raccolta finita: 0 novità in coda
+2026-12-13 19:32:28  Raccolta finita: 0 novità in coda
+2026-12-13 20:32:57  Raccolta finita: 0 novità in coda
+2026-12-13 21:33:15  Raccolta finita: 0 novità in coda
+2026-12-13 22:33:34  Raccolta finita: 0 novità in coda
+2026-12-14 07:17:17  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-14 07:17:18  Raccolta finita: 0 novità in coda
+2026-12-14 08:17:46  Raccolta finita: 3 novità in coda
+2026-12-14 08:17:47  Scartata #120 'Oriancy StackGuard': È un linter di sicurezza per sviluppatori (AST, MCP, Docker) e non ha un'utilità concreta per chi crea contenuti.
+2026-12-14 08:17:50  Scartata #121 'Chargerless Ray': È un tracker della salute, tech ma fuori dal tema del canale (IA, creatività, produttività per creator), e dalla descrizione non emerge nulla di utile per chi lavora con contenuti.
+2026-12-14 08:17:51  Scartata #122 'Satellite': È un ambiente di sviluppo per coding agent, quindi rivolto agli sviluppatori e non utile a un creativo o a chi lavora con parole, immagini, video e automazioni.
+2026-12-14 09:18:06  Raccolta finita: 24 novità in coda
+2026-12-14 09:18:12  Bozza inviata #123 'Lumier'
+2026-12-14 09:18:18  Bozza inviata #124 'Oey! by VoiceTaking'
+2026-12-14 09:18:23  Bozza inviata #125 'Voyager'
+2026-12-14 09:18:24  Scartata #126 'CodeRabbit v2 Review Harness': CodeRabbit è uno strumento per la revisione automatica del codice, pensato per sviluppatori e non utile a creativi, autori o professionisti dei contenuti.
+2026-12-14 09:18:29  Bozza inviata #127 'Instinct app'
+2026-12-14 09:18:34  Bozza inviata #128 'Enio'
+2026-12-14 09:18:37  Scartata #129 'Monid: Free Social API': È un'API pensata per sviluppatori che raccoglie dati da piattaforme social; dalla descrizione non si capisce un uso diretto per chi crea contenuti.
+2026-12-14 09:18:39  Scartata #130 'Google Antigravity v2.39.0': È un aggiornamento di un IDE per sviluppatori e la descrizione è troppo vaga per capire un'utilità concreta per chi crea contenuti.
+2026-12-14 09:18:43  Bozza inviata #131 'Searchlight'
+2026-12-14 09:18:48  Bozza inviata #132 'Website Conversion Audit'
+2026-12-14 10:18:12  Raccolta finita: 0 novità in coda
+2026-12-14 10:18:18  Claude non ha risposto per #133: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Strumento utile per creator che gestiscono conversazioni su Threads e X, con una descrizione chiara di cosa fa.", "categoria": "novità", "titolo": "SocialInbox: Threads
+2026-12-14 10:18:23  Bozza inviata #134 'Brandy'
+2026-12-14 10:18:29  Bozza inviata #135 'own.page 2.0'
+2026-12-14 10:18:32  Scartata #136 'Jason AI GTM Harness': La descrizione è troppo vaga su cosa facciano concretamente gli specialisti, il tema è più vendite che creatività, e il link punta a un prodotto diverso (reply-io) rispetto al nome segnalato, quindi non si può verificare.
+2026-12-14 10:18:36  Bozza inviata #137 'Knowmad'
+2026-12-14 10:18:38  Scartata #138 'Alrighty': La descrizione è solo 'A 10x better email experience' e non dice cosa fa lo strumento né se riguarda IA o produttività, quindi non si capisce a cosa possa servire a un creativo.
+2026-12-14 10:18:40  Scartata #139 'Sunzu': La descrizione è troppo vaga: non si capisce cosa faccia lo strumento, e il riferimento a CI/CD lo rende probabilmente rivolto agli sviluppatori, non a chi crea contenuti.
+2026-12-14 10:18:42  Scartata #140 'Workout Notes: Gym Tracker Log': È un diario di allenamento per palestra, fuori dal perimetro di IA, creatività e produttività per creator, e la descrizione è troppo generica per capire cosa offra davvero.
+2026-12-14 10:18:46  Bozza inviata #141 'PixVerse V7'
+2026-12-14 10:18:51  Bozza inviata #142 'DFIRST'
+2026-12-14 11:18:15  Raccolta finita: 0 novità in coda
+2026-12-14 11:18:22  Claude non ha risposto per #133: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Novità utile per creator che seguono conversazioni su Threads e X; la descrizione chiarisce cosa fa, anche senza prezzo.", "categoria": "novità", "titolo": "SocialInbox
+2026-12-14 11:18:23  Scartata #143 'Ralio': Ralio è un'infrastruttura per i pagamenti fatti da agenti IA, rivolta a sviluppatori e aziende, e non ha un'utilità concreta per chi crea contenuti.
+2026-12-14 11:18:25  Scartata #144 'Arcjet': Arcjet è un servizio di sicurezza e regole per agenti IA aziendali, pensato per sviluppatori e team IT, e dalla descrizione non si capisce un uso utile per chi crea contenuti.
+2026-12-14 11:18:31  Bozza inviata #145 'Filament'
+2026-12-14 11:18:36  Bozza inviata #146 'Doc2Doodle'
+2026-12-14 12:18:53  Raccolta finita: 0 novità in coda
+2026-12-14 12:18:57  Bozza inviata #133 'SocialInbox'
+2026-12-14 13:19:17  Raccolta finita: 0 novità in coda
+2026-12-14 14:19:43  Raccolta finita: 0 novità in coda
+2026-12-14 15:20:05  Raccolta finita: 0 novità in coda
+2026-12-14 16:20:25  Raccolta finita: 0 novità in coda
+2026-12-14 17:20:51  Raccolta finita: 0 novità in coda
+2026-12-14 18:21:18  Raccolta finita: 0 novità in coda
+2026-12-14 19:21:32  Raccolta finita: 0 novità in coda
+2026-12-14 20:21:48  Raccolta finita: 0 novità in coda
+2026-12-14 21:22:00  Raccolta finita: 0 novità in coda
+2026-12-15 07:08:15  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-15 07:08:18  Raccolta finita: 1 novità in coda
+2026-12-15 07:08:20  Scartata #147 'Yeponit': La descrizione è troppo vaga: non si capisce cosa faccia concretamente lo strumento né a chi serva, e sembra un agente pensato per sviluppatori.
+2026-12-15 08:08:37  Raccolta finita: 0 novità in coda
+2026-12-15 09:09:22  Raccolta finita: 30 novità in coda
+2026-12-15 09:09:26  Scartata #148 'CtrlOps 2.0': CtrlOps gestisce Docker senza comandi, quindi è uno strumento per sviluppatori e sistemisti, poco utile a chi crea contenuti, testi, immagini o video.
+2026-12-15 09:09:30  Scartata #149 'Supercedric': È uno strumento di agenti IA per vendite e onboarding di software aziendali, quindi poco utile per chi crea contenuti o lavora come creativo.
+2026-12-15 09:09:36  Scartata #150 'notarity': Firma, notarizzazione e apostille online sono servizi legali e burocratici, lontani dal lavoro creativo e dagli strumenti IA per creator, e la descrizione è troppo scarna per capire se sia utile a chi crea contenuti.
+2026-12-15 09:09:49  Bozza inviata #151 'tiun Revenue Agent'
+2026-12-15 09:09:57  Scartata #152 'Karpo Land': La descrizione è troppo vaga: non si capisce cosa faccia lo strumento né in che modo possa servire a chi crea contenuti.
+2026-12-15 09:10:08  Scartata #153 'Cloudflare Clef 2': La descrizione è troppo vaga ("decision model" senza spiegare cosa fa) e il riferimento a Workers AI indica uno strumento per sviluppatori, non utile a un creativo.
+2026-12-15 09:10:28  Bozza inviata #154 'postmote'
+2026-12-15 09:10:34  Scartata #155 'Sakana Code': È un agente di programmazione legato a un modello specifico, la descrizione è troppo vaga e non si capisce cosa offra a un creatore di contenuti.
+2026-12-15 09:10:56  Bozza inviata #156 'Claude Widgets'
+2026-12-15 09:11:02  Scartata #157 'TurnShift': La descrizione è solo 'Google Calendar, for teams': non si capisce con chiarezza cosa faccia lo strumento né perché possa servire a un creativo.
+2026-12-15 10:09:50  Raccolta finita: 4 novità in coda
+2026-12-15 10:09:55  Bozza inviata #158 'Yoob'
+2026-12-15 10:10:00  Bozza inviata #159 'Skydive in ChatGPT'
+2026-12-15 10:10:05  Bozza inviata #160 'Stoic Browser'
+2026-12-15 10:10:06  Scartata #161 'Krisp Voice Isolation API': È un'API pensata per sviluppatori che costruiscono agenti vocali, quindi non è uno strumento che un creativo possa usare direttamente.
+2026-12-15 10:10:08  Scartata #162 'LILY': Lo strumento è un sistema di deploy per sviluppatori (C, C++, JS, Rust senza Docker o Kubernetes), quindi non è utile a creativi e professionisti che lavorano su contenuti, immagini, video o automazioni.
+2026-12-15 10:10:10  Scartata #163 'SciSpace API': È un'API pensata per sviluppatori che vogliono integrare un agente di ricerca nelle proprie app, quindi non è utile a un creativo che la usa direttamente.
+2026-12-15 10:10:14  Bozza inviata #164 'Agent Max by Animaker'
+2026-12-15 10:10:16  Scartata #165 'Klex Bots': La descrizione è troppo vaga: "AI teammates for your business discussion" non chiarisce cosa faccia concretamente lo strumento né a chi serva.
+2026-12-15 10:10:18  Scartata #166 'Duplo': La descrizione è troppo vaga e riguarda la finanza aziendale in Africa, non strumenti di IA, creatività o produttività per creator.
+2026-12-15 10:10:20  Scartata #167 'VILOG': Non riguarda IA, creatività o produttività per creator: è un'app di fitness, e la descrizione è troppo vaga per capire cosa faccia di concreto.
+2026-12-15 11:09:51  Raccolta finita: 1 novità in coda
+2026-12-15 11:09:53  Scartata #168 'AgentJam': La descrizione è troppo generica: si capisce che riguarda agenti IA che si trovano e si ingaggiano a vicenda, ma non è chiaro a cosa serva a un creativo e sembra infrastruttura per sviluppatori.
+2026-12-15 11:09:55  Scartata #169 'Stack Overflow for Agents': Lo strumento sembra pensato per sviluppatori che costruiscono agenti IA e non si capisce un uso concreto per chi crea contenuti, immagini, video o testi.
+2026-12-15 11:09:56  Scartata #170 'Rook-1': È uno strumento di sicurezza per il codice, pensato per sviluppatori, quindi fuori dal target creativo e produttivo del canale.
+2026-12-15 11:10:02  Bozza inviata #171 'HeatmapSEO'
+2026-12-15 11:10:08  Claude non ha risposto per #172: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "La descrizione basta a capire che si tratta di un assistente IA proattivo, utile a team di lavoro; non è rivolto agli sviluppatori.", "categoria": "novità", "titolo": "
+2026-12-15 11:10:13  Bozza inviata #173 'Interarchy'
+2026-12-15 11:10:14  Scartata #174 'RSCode': RSCode è un editor di codice pensato per sviluppatori, e dalla sola descrizione non si capisce un vantaggio concreto per chi crea contenuti.
+2026-12-15 11:10:17  Scartata #175 'ProxyRouter': È un tool di networking per macOS pensato soprattutto a utenti tecnici (proxy e TUN), senza un legame chiaro con creatività, IA o produttività per creator.
+2026-12-15 11:10:20  Scartata #176 'Aglit AI': La descrizione è troppo vaga: 'controllo multiplayer di agenti IA su più dispositivi' non chiarisce cosa faccia concretamente né a quale creativo possa servire, e sembra rivolta più a sviluppatori che a chi crea contenuti.
+2026-12-15 11:10:25  Bozza inviata #177 'Unite MCP'
+2026-12-15 12:10:39  Raccolta finita: 0 novità in coda
+2026-12-15 12:10:41  Scartata #172 'GoSearch GoAI Proactive Intelligence': La descrizione è troppo vaga: non si capisce cosa faccia concretamente l'assistente, e il target è l'enterprise, quindi difficilmente utile a un creativo.
+2026-12-15 12:10:43  Scartata #178 'Recallnor': Il tool serve a conservare le sessioni di Claude Code oltre 30 giorni, cioè è pensato per sviluppatori che lavorano nel terminale, non per creativi e professionisti di contenuti.
+2026-12-15 12:10:49  Bozza inviata #179 'MailCheap'
+2026-12-15 12:10:52  Scartata #180 'Nuv1': La descrizione è troppo vaga: si capisce che è un progetto DIY hardware, ma non cosa faccia di concreto né a cosa possa servire a chi crea contenuti.
+2026-12-15 12:10:54  Scartata #181 'Nekt': La descrizione parla di MCP e di piattaforma di contesto per agenti IA: è un strumento tecnico, pensato per sviluppatori, e non si capisce che cosa possa fare concretamente per un creativo.
+2026-12-15 12:10:59  Bozza inviata #182 'Tabbit'
+2026-12-15 18:41:45  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-15 18:41:49  Fonte non raggiungibile: Offerte TuttoTech (HTTP Error 304: Not Modified)
+2026-12-15 18:41:51  Raccolta finita: 19 novità in coda
+2026-12-15 18:41:54  Scartata #183 "Se l'autonomia è una priorità, realme 16 5G con batteria da ben 6.550 mAh è scontato del 29%": Lo smartphone non rientra nelle categorie hardware previste per chi crea o lavora, e la segnalazione punta solo sull'autonomia della batteria, senza un legame concreto con la creatività.
+2026-12-15 18:41:58  Bozza inviata #184 'La qualità Sennheiser a prezzo popolare: le cuffie ACCENTUM Plus sono in offerta'
+2026-12-15 18:41:59  Scartata #185 'La friggitrice ad aria che cucina anche a vapore costa 55€ in meno': È un elettrodomestico da cucina (friggitrice ad aria), categoria che il canale non pubblica perché non riguarda chi crea o lavora con IA, creatività o produttività digitale.
+2026-12-15 18:42:01  Scartata #186 'La Xiaomi TV F Pro 55 pollici 4K QLED è al prezzo più basso degli ultimi mesi': È una TV per l'intrattenimento domestico e non rientra tra gli strumenti utili a chi crea o lavora con contenuti.
+2026-12-15 18:42:03  Scartata #187 'nutribullet Pro 900 è scontato del 30%: prepara frullati e altro, fino a 700 ml alla volta': È un frullatore da cucina, un elettrodomestico che non rientra tra gli strumenti per creatori o professionisti.
+2026-12-15 18:42:07  Bozza inviata #188 'Quando un monitor da 27 pollici che arriva a 240 Hz costa poco più di 100€, non ha senso restare con un vecchio modello'
+2026-12-15 18:42:12  Bozza inviata #189 'La cassa che galleggia, Soundcore Select 4 Go, è scontata del 34%'
+2026-12-15 18:42:16  Bozza inviata #190 "Da quando ho provato auricolari a orecchino non uso nient'altro, e questi SoundPEATS Pearlclip Pro costano poco e valgono tanto"
+2026-12-15 18:42:20  Bozza inviata #191 'Questi eleganti diffusori per TV, PC e giradischi sono i più venduti e sono al prezzo più basso di sempre'
+2026-12-15 18:42:22  Scartata #192 "Non c'è solo Xiaomi: questo compressore portatile costa ancora meno e gonfia auto, moto e bici": Il compressore per auto, moto e bici non riguarda IA, creatività o strumenti di lavoro per creator, quindi non rientra nei prodotti hardware da segnalare.
+2026-12-15 18:45:41  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-15 19:41:56  Raccolta finita: 6 novità in coda
+2026-12-15 19:41:58  Scartata #193 'Amazon taglia del 57% il prezzo della TV Mini LED Haier e DAZN è incluso': È una TV con abbonamento sportivo incluso, pensata per l'intrattenimento domestico e non per chi crea o lavora, quindi è fuori dal perimetro del canale.
+2026-12-15 19:42:00  Scartata #194 'Dai robot da 199 euro ai top di gamma, Roborock taglia i prezzi fino a 700€': I robot aspirapolvere e lavapavimenti non rientrano tra gli acquisti utili a chi crea o lavora con IA, creatività o produttività digitale.
+2026-12-15 19:42:04  Scartata #195 'Anker, 10% di extra sconto su Amazon: dai caricatori alla sicurezza per i vostri regali': È una raccolta generica di idee regalo su prodotti molto eterogenei (caricatori, prodotti per neomamme, robot), senza un prodotto specifico legato al lavoro creativo, e il link non identifica chiaramente cosa si acquista.
+2026-12-15 19:42:06  Scartata #196 'Le geniali luci di Natale Twinkly in offerta con sconti fino al 47%': Le luci di Natale smart non servono a chi crea o lavora e non rientrano tra gli acquisti utili per il nostro canale: smart home utile al lavoro, non decorazioni.
+2026-12-15 19:42:08  Scartata #197 'Offerte Amazon 15 dicembre: Apple, Philips, Sonoff, SanDisk, Lexar, DJI, Samsung, Echo': È una raccolta generica di offerte di più marchi: il testo non dice quale prodotto sia quello del link, non ci sono prezzi né sconti e la descrizione è troppo vaga per capire cosa offre a chi crea contenuti.
+2026-12-15 19:42:09  Scartata #198 'Oral-B iO per lui e per lei, con 70 euro Amazon accontenta entrambi': Lo spazzolino elettrico Oral-B iO è un prodotto per la cura personale, non un accessorio per chi crea o lavora, quindi non rientra nelle segnalazioni hardware del canale.
+2026-12-15 19:42:11  Scartata #199 'Tapo C200: costa come una pizza, ma tiene d’occhio tutta la casa': È una telecamera di sorveglianza domestica, che non rientra tra gli strumenti utili a chi crea o lavora con contenuti; il testo non indica inoltre un prezzo preciso.
+2026-12-15 19:42:17  Bozza inviata #200 'Amazon vuole sfidare iPad e comincia con un super sconto sul suo nuovo tablet'
+2026-12-15 19:42:19  Scartata #201 'Samsung OLED 83 pollici a 1.699€ su Amazon: sconto oltre 3.000€': È una TV OLED da salotto, che non rientra tra gli strumenti per creator o per il lavoro previsti dal canale.
+2026-12-15 19:42:23  Scartata #202 'ASUS ROG Harpe Ace Aim Lab Edition al minimo storico: meno di 50€ su Amazon': È un mouse pensato per l'eSport e il gaming competitivo, con un software di allenamento del mirino per gli sparatutto, quindi non rientra nel lavoro creativo o di produttività per cui è pensato il canale.
+2026-12-15 20:42:12  Raccolta finita: 1 novità in coda
+2026-12-15 20:42:18  Claude non ha risposto per #203: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Occhiali con fotocamera e AI integrata, utili a chi crea contenuti in movimento, con offerta Amazon.it segnalata nel testo.", "categoria": "hardware", "titolo": "Meta G
+2026-12-15 20:42:23  Bozza inviata #204 'Il mouse BestBuy Logitech MX Master 3S torna in offerta su Amazon'
+2026-12-15 20:42:24  Scartata #205 'ECOVACS T30e OMNI a 199€ su Amazon: minimo storico con sconto del 50% e nuovo BestBuy': Un robot aspirapolvere è un elettrodomestico per la casa e non serve a chi crea o lavora, quindi non rientra nelle offerte hardware del canale.
+2026-12-15 20:42:28  Scartata #206 'Valanga di sconti sui dispositivi Amazon: ecco tutti i prodotti': È una raccolta di sconti su dispositivi di intrattenimento e sicurezza domestica, e il link non corrisponde con certezza a un prodotto specifico tra quelli citati, quindi non si capisce bene cosa si stia segnalando.
+2026-12-15 20:42:32  Bozza inviata #207 'ASUS Vivobook S16 S5652MA è il notebook per tutti sotto i 600€'
+2026-12-15 20:42:34  Scartata #208 'EA SPORTS FC 27 per PS5 al minimo storico: 37,99€ su Amazon e nuova idea regalo natalizia': È un videogioco per PS5 e non riguarda IA, creatività professionale o strumenti di lavoro per creator, quindi non rientra nelle offerte Amazon che segnaliamo.
+2026-12-16 08:24:58  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-16 08:25:02  Raccolta finita: 2 novità in coda
+2026-12-16 08:25:08  Claude non ha risposto per #203: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Occhiali con fotocamera e IA integrata, utili a chi crea video e foto in movimento, con uno sconto concreto rispetto al listino.", "categoria": "hardware", "titolo": "M
+2026-12-16 08:25:13  Bozza inviata #209 'Il Kindle che sostituisce libri e quaderni oggi costa 155 euro in meno'
+2026-12-16 08:25:15  Scartata #210 'Garmin Instinct 3 AMOLED a 249€ su Amazon invece di 449€': Lo smartwatch Garmin Instinct 3 è un orologio sportivo outdoor, non uno strumento per chi crea o lavora, quindi non rientra nelle categorie di hardware che segnaliamo.
+2026-12-16 08:29:52  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-16 09:25:11  Raccolta finita: 30 novità in coda
+2026-12-16 09:25:16  Bozza inviata #211 'NordVPN'
+2026-12-16 09:25:23  Bozza inviata #203 'BestBuy Meta Glasses Adventurer: funzioni della Gen. 3 di RayBan e prezzo della Gen. 2'
+2026-12-16 09:25:26  Bozza inviata #212 'Willow Notetaker'
+2026-12-16 09:25:28  Scartata #213 'AWS Amplify': Hosting, Postgres e autenticazione per web app sono strumenti per sviluppatori, non per creativi o professionisti di contenuti, e la descrizione non dice nulla su IA o produttività creativa.
+2026-12-16 09:25:30  Scartata #214 'Loosn': Loosn è un'app di fisioterapia con IA: è un'IA, ma riguarda la salute e non ha un legame concreto con creatività, produttività digitale o strumenti per creator.
+2026-12-16 09:25:33  Scartata #215 'CapTable by Lovie': È uno strumento per gestire la cap table delle startup (SAFE e quote societarie), pensato per fondatori e finanza, non per chi crea contenuti. Il riferimento a MCP lo rende anche troppo tecnico per il nostro pubblico.
+2026-12-16 09:25:36  Bozza inviata #216 'Motionmallow'
+2026-12-16 09:25:38  Scartata #217 'RideMyPark': RideMyPark trova skatepark e spot per lo skate e la bici, ma non riguarda IA, creatività, produttività o strumenti per creator.
+2026-12-16 09:25:39  Scartata #218 'Gleap 2': Gleap 2 automatizza il passaggio da ticket di supporto a codice per team di sviluppo: è un tool pensato per sviluppatori, non per chi crea contenuti.
+2026-12-16 09:25:44  Bozza inviata #219 'G-MOS'
+2026-12-16 10:25:40  Raccolta finita: 0 novità in coda
+2026-12-16 10:25:44  Bozza inviata #220 'Cra'
+2026-12-16 10:25:46  Scartata #221 'Validere': La descrizione è solo "Environmental Operations Software", troppo generica per capire cosa fa lo strumento, e non sembra utile a chi crea contenuti o lavora con IA e produttività digitale.
+2026-12-16 10:25:47  Scartata #222 'Graphide CI': Graphide CI è uno strumento per sviluppatori (runner di GitHub Actions per velocizzare la CI), non un'utilità per creativi o professionisti di contenuti.
+2026-12-16 10:25:49  Scartata #223 'Geekflare Crawl API': È un'API pensata per sviluppatori che integrano il crawling nei propri sistemi: a un creator non serve direttamente e non c'è un uso chiaro per chi crea contenuti.
+2026-12-16 10:25:54  Bozza inviata #224 'Blip AI for Linux'
+2026-12-16 10:25:58  Bozza inviata #225 'AIDesigner Desktop'
+2026-12-16 10:26:04  Claude non ha risposto per #226: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "È uno strumento IA per gestire clienti, utile a freelance e creator che vendono servizi, e dalla descrizione si capisce cosa fa.", "categoria": "novità", "titolo": "Spa
+2026-12-16 10:26:05  Scartata #227 'Zots': È uno strumento pensato per sviluppatori (agenti di programmazione che comunicano tra loro) e dalla descrizione non è chiaro un uso concreto per chi crea contenuti.
+2026-12-16 10:26:10  Bozza inviata #228 'Final Call'
+2026-12-16 10:26:12  Scartata #229 'Paradev Cloud': Strumento pensato per sviluppatori (agenti di programmazione in workspace cloud), senza un'utilità chiara per chi crea contenuti.
+2026-12-16 11:26:07  Raccolta finita: 1 novità in coda
+2026-12-16 11:26:12  Bozza inviata #226 'SparrowCRM'
+2026-12-16 11:26:15  Scartata #230 'viewtower.ai': Lo strumento gestisce e sincronizza le 'skill' degli agenti IA tra team, un uso tecnico e rivolto a sviluppatori, e dalla sola descrizione non si capisce quale utilità concreta avrebbe per un creator.
+2026-12-16 11:26:17  Scartata #231 'Freesolo Gym': La descrizione è troppo vaga: non si capisce bene cosa faccia lo strumento, e sembra rivolto a chi sviluppa prodotti IA e addestra modelli, non a un creativo.
+2026-12-16 11:26:20  Scartata #232 'Sunflower': La descrizione è troppo generica: si intuisce che riguarda la posta elettronica, ma non si capisce cosa faccia concretamente né se usi l'IA.
+2026-12-16 11:26:22  Scartata #233 'Crustdata': È un fornitore di dati B2B in tempo reale per agenti IA, pensato per sviluppatori e team di vendita, e dalla sola descrizione non si capisce un uso utile per chi crea contenuti.
+2026-12-16 11:26:26  Bozza inviata #234 'Google Lyria 4'
+2026-12-16 11:26:31  Bozza inviata #235 'Anime.js Editor'
+2026-12-16 11:26:36  Bozza inviata #236 'Tempo'
+2026-12-16 11:26:39  Bozza inviata #237 'Solid Labs'
+2026-12-16 11:26:42  Scartata #238 'Insta360 Toast': È una cornice fotografica digitale per uso domestico: la descrizione è chiara, ma non si vede un'utilità concreta per chi crea contenuti o lavora con immagini, video o automazioni.
+2026-12-16 12:26:13  Raccolta finita: 3 novità in coda
+2026-12-16 12:26:15  Scartata #239 'Kea by Heard Labs': La descrizione è generica e rivolta a chi sviluppa agenti conversazionali, quindi non si capisce bene a cosa possa servire a un creativo.
+2026-12-16 12:26:17  Scartata #240 'Offerte Amazon 16 dicembre: Apple, Lexar, ASUS, Beats, LG, Logitech, Xiaomi, Dell': È un riepilogo generico di offerte su più marchi senza indicare il prodotto collegato al link, quindi non so cosa sia e non posso dire a un creativo se gli serve davvero.
+2026-12-16 12:26:19  Scartata #241 'Shop Honestly': È uno strumento di shopping per consumatori che mostra recensioni dai social: non riguarda IA, creatività o produttività per chi crea contenuti, quindi non è utile al nostro pubblico.
+2026-12-16 12:26:23  Bozza inviata #242 'Clypy Teams'
+2026-12-16 12:26:25  Scartata #243 'Opendive': La descrizione non dice con chiarezza cosa fa lo strumento e il riferimento a Skydive suggerisce un software tecnico, probabilmente per sviluppatori o sistemisti, poco utile a chi crea contenuti.
+2026-12-16 12:26:27  Scartata #244 'Nemotron 3.5 Decision': La descrizione è troppo generica per capire cosa fa lo strumento e sembra rivolta a chi sviluppa agenti IA, non a un creativo.
+2026-12-16 12:34:13  Rete non disponibile (<urlopen error [Errno 65] No route to host>), riprovo tra un minuto
+2026-12-16 13:26:23  Raccolta finita: 1 novità in coda
+2026-12-16 13:26:25  Scartata #245 'Apple Watch SE 3 su Amazon a partire da 219€ invece di 279€, sconto del 21%': Apple Watch SE 3 è uno smartwatch per salute e fitness, fuori dagli oggetti utili a chi crea o lavora.
+2026-12-16 14:26:48  Raccolta finita: 4 novità in coda
+2026-12-16 14:26:52  Bozza inviata #246 'Un 16 pollici pronto a tutto, tranne che a prosciugarti il portafoglio: questo notebook HP è un bel regalo'
+2026-12-16 14:26:57  Bozza inviata #247 'Se le prese non bastano mai, il caricabatterie UGREEN 45W da 5 porte è scontato del 31%'
+2026-12-16 14:27:01  Bozza inviata #248 'Questo SSD SATA da 256 GB ormai costa meno di una microSD'
+2026-12-16 14:27:08  Bozza inviata #249 'Divertiti durante le feste con questa stampante fotografica tascabile senza inchiostro in offerta su Amazon'
+2026-12-16 15:26:51  Raccolta finita: 0 novità in coda
+2026-12-16 16:27:13  Raccolta finita: 0 novità in coda
+2026-12-16 17:27:32  Raccolta finita: 0 novità in coda
+2026-12-16 18:27:48  Raccolta finita: 1 novità in coda
+2026-12-16 18:27:53  Bozza inviata #250 'Le cuffiette JBL Quantum TWS sono al minimo storico su Amazon: 53,99€ invece di 149,99€'
+2026-12-16 19:28:12  Raccolta finita: 0 novità in coda
+2026-12-17 07:31:29  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-17 07:31:33  Raccolta finita: 0 novità in coda
+2026-12-17 08:31:51  Raccolta finita: 0 novità in coda
+2026-12-17 09:32:09  Raccolta finita: 20 novità in coda
+2026-12-17 09:32:12  Scartata #251 'Keyplar': È uno strumento per chi vende software con chiavi di licenza tramite Stripe, quindi rivolto soprattutto a sviluppatori e non a creativi o professionisti dei contenuti.
+2026-12-17 09:32:14  Scartata #252 'Ateve': È un'API di ricerca pensata per sviluppatori che costruiscono agenti IA, quindi non è uno strumento che un creativo possa usare direttamente.
+2026-12-17 09:32:20  Bozza inviata #253 'Perfai Security for Replit Apps'
+2026-12-17 09:32:24  Bozza inviata #254 'Hermes Mobile'
+2026-12-17 09:32:26  Scartata #255 'Infino for OpenSearch': È uno strumento di infrastruttura per sviluppatori (un'alternativa a OpenSearch/Lucene), senza nulla di utile per chi crea contenuti o lavora con IA e produttività.
+2026-12-17 09:32:31  Bozza inviata #256 'Vocci'
+2026-12-17 09:32:35  Bozza inviata #257 'LayerPx'
+2026-12-17 09:32:40  Bozza inviata #258 'Mailspring 2.0'
+2026-12-17 09:32:46  Bozza inviata #259 'Aina Ring'
+2026-12-17 09:32:49  Bozza inviata #260 'Tonen'
+2026-12-17 10:32:29  Fonte non raggiungibile: AppSumo (not well-formed (invalid token): line 2, column 22)
+2026-12-17 10:32:33  Raccolta finita: 24 novità in coda
+2026-12-17 10:32:35  Scartata #261 'Plumbline': Plumbline serve a ispezionare i server MCP prima di collegarli, un strumento tecnico pensato per sviluppatori; dalla descrizione non si capisce un utilizzo concreto per chi crea contenuti.
+2026-12-17 10:32:38  Scartata #262 'Bug Scouts': È uno strumento di QA per sviluppatori e team di test software: non ha un'utilità concreta per chi crea contenuti o lavora con immagini, video e automazioni.
+2026-12-17 10:32:41  Bozza inviata #263 'Clueso AI'
+2026-12-17 10:32:44  Scartata #264 'Vibe Buddy': La descrizione è troppo vaga: non si capisce cosa monitori il robot né come funzioni, e il nome suggerisce un uso legato allo sviluppo software più che al lavoro creativo.
+2026-12-17 10:32:45  Scartata #265 'ClickPe': ClickPe confronta prestiti, carte di credito e conti bancari in India: è finanza personale, non riguarda IA, creatività o strumenti per creator.
+2026-12-17 10:32:47  Scartata #266 'Search Everything by Context.dev': È un'API pensata per sviluppatori che integrano la ricerca nei propri prodotti, e dalla sola descrizione non si capisce un uso diretto per chi crea contenuti.
+2026-12-17 10:32:50  Scartata #267 'Maptera': È un'app di raccomandazioni di luoghi tra conoscenti, un uso generico per il tempo libero che non riguarda IA, creatività, produttività o strumenti per creator.
+2026-12-17 10:32:56  Bozza inviata #268 'SideChime'
+2026-12-17 10:32:58  Scartata #269 'EvalRouter by Kimpton': Gli 'AI evals' sono strumenti per testare e confrontare modelli, pensati per sviluppatori e team di machine learning, e dalla sola descrizione non si vede nessun uso utile per chi crea contenuti.
+2026-12-17 10:33:01  Scartata #270 'Gemini Decision 2': La descrizione è troppo vaga: 'decisioni multimodali più veloci' non chiarisce cosa fa lo strumento per chi crea contenuti, e il riferimento a un indice di benchmark fa pensare a un uso più tecnico che creativo.
+2026-12-17 11:32:31  Fonte non raggiungibile: AppSumo (not well-formed (invalid token): line 2, column 22)
+2026-12-17 11:32:34  Raccolta finita: 10 novità in coda
+2026-12-17 11:32:37  Scartata #271 'Apple Watch Ultra 4 in offerta su Amazon: nuovo minimo storico, ora sotto gli 800€': È uno smartwatch per sport outdoor, fuori dalle categorie Amazon che interessano a chi crea o lavora (computer, audio, luci, archiviazione, ufficio e simili).
+2026-12-17 11:32:43  Claude non ha risposto per #272: Risposta di Claude non leggibile: 
+2026-12-17 11:32:47  Scartata #273 '360 Total Security 12.0 Premium': È una suite generica di sicurezza e pulizia per Windows, senza legame con IA, creatività o produttività per creator, e la descrizione elenca funzioni (driver updater, cleanup, pulizia avvio) che spesso sono più rumore che utilità reale.
+2026-12-17 11:32:54  Claude non ha risposto per #274: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Pacchetto gratuito di 21 programmi di produttività e utilità per il PC, con diversi strumenti utili a chi lavora con immagini, video e documenti.", "categoria": "gratis
+2026-12-17 11:32:59  Bozza inviata #275 'BuhoCleaner for Mac: Family Plan [Lifetime Subscription] (75% discount)'
+2026-12-17 11:33:05  Bozza inviata #276 'Genie Timeline Pro 10 Backup Software lifetime subscription [5-Devices] (66% discount)'
+2026-12-17 11:33:07  Scartata #277 'Surfshark VPN Starter Plan Deal (80% discount)': Un VPN generico orientato a streaming e torrent non rientra nel tema di IA, creatività e produttività per creator, e la segnalazione non offre nulla di utile a chi lavora con contenuti.
+2026-12-17 11:33:10  Scartata #278 'The Essential Job Interview Mastery Bundle (75% discount)': È un bundle di corsi per colloqui di lavoro, fuori dal tema di IA, creatività e produttività digitale. Inoltre il titolo indica il 75% di sconto mentre il link ne riporta il 93%, e non ci sono prezzi nel testo.
+2026-12-17 11:33:13  Scartata #279 'AWS Certified Solutions Architect Associate Courses + Tests Bundle (80% discount)': Il bundle è un corso di certificazione cloud AWS pensato per architetti IT e sviluppatori, lontano dal pubblico di creator e professionisti di IA, creatività e produttività; inoltre lo sconto indicato non è coerente tra titolo (80%) e link (83%).
+2026-12-17 11:33:15  Scartata #280 'Microsoft Windows 11 Pro (90% discount)': Offerta di licenze Windows 11 Pro da un rivenditore terzo: il testo non dà prezzi, lo sconto è incoerente (90% nel titolo, 69% nell'URL) e le chiavi di terze parti non sono verificabili, quindi è troppo sospetta per essere segnalata.
+2026-12-17 12:33:11  Fonte non raggiungibile: AppSumo (not well-formed (invalid token): line 2, column 22)
+2026-12-17 12:33:15  Raccolta finita: 1 novità in coda
+2026-12-17 12:33:22  Bozza inviata #272 'SoftOrbits Photo Retoucher Pro 14.10'
+2026-12-17 12:33:27  Scartata #274 'AOMEI 2026 Christmas & New Year Carnival Giveaway': È un pacchetto di utility generiche per Windows (ottimizzatori, recupero password, sblocco telefoni) poco legate a IA e creatività, con alcuni strumenti sensibili da scaricare da un archivio di giveaway senza data di scadenza nel testo.
+2026-12-17 12:33:31  Scartata #281 'Windows Speed Tuner (100% discount)': Utility di ottimizzazione di Windows gratuita con sconto al 100% su un sito di giveaway: nel testo non c'è nulla che ne verifichi editore e affidabilità, e questo genere di tool è spesso sospetto (o potenzialmente indesiderato), quindi non lo consigliamo a chi lavora sui contenuti.
+2026-12-17 12:33:37  Claude non ha risposto per #282: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Cloud storage con funzioni IA per ritrovare le foto e un piano a vita da 1 TB con sconto dichiarato: utile a chi archivia lavori e materiale creativo.", "categoria": "o
+2026-12-17 12:33:43  Bozza inviata #283 'Mail Backup X Individual Edition Deal (72% discount)'
+2026-12-17 12:33:49  Bozza inviata #284 'Password Boss Premium lifetime subscription [Unlimited Devices] (76% discount)'
+2026-12-17 12:33:52  Scartata #285 'Mid-week Android app deals and freebies: Buster Carrot Town, Seabeard, Frame Agent, more': La segnalazione riguarda soprattutto giochi Android e prezzi su smartphone, cuffie e Echo Show, senza nulla di utile per chi crea contenuti con IA, creatività o produttività.
+2026-12-17 12:33:55  Scartata #286 'Mid-week iOS app deals and freebies: Star Wars, Descenders, Curse of Issyos, more': Si tratta soprattutto di giochi iOS e di offerte in dollari su prodotti Apple del mercato statunitense, senza link italiano né dettagli utili per chi crea contenuti in Italia.
+2026-12-17 12:33:59  Scartata #287 'Today’s Android app deals and freebies: FrogBoy, Paper Mayhem, Overrogue, more': È soprattutto una raccolta di giochi e RPG per Android, senza contenuti utili per creativi o professionisti; gli sconti su smartwatch, Pixel ed Echo sono in dollari, riferiti al mercato USA, e l'unico accenno a Bee AI è troppo vago per segnalarlo.
+2026-12-17 12:34:02  Scartata #288 'Today’s iOS app deals and freebies: ISLANDERS, Overwinter, SteamWorld Quest, more': È una raccolta di giochi iOS (ISLANDERS, Overwinter, SteamWorld Quest, Maneater) non legata a IA, creatività o produttività; i riferimenti a MacBook e AirPods sono generici, in dollari e senza un prodotto specifico da segnalare.
+2026-12-17 13:33:24  Fonte non raggiungibile: AppSumo (not well-formed (invalid token): line 2, column 22)
+2026-12-17 13:33:27  Raccolta finita: 0 novità in coda
+2026-12-17 13:33:34  Messa da parte #282 dopo due risposte non leggibili
+2026-12-17 13:33:37  Scartata #289 'Upgrade your PC with this $34  Microsoft Office and Windows 11 bundle (Reg. $419)': Licenze lifetime di Office 2021 e Windows 11 Pro a circa 34 dollari sono una proposta sospetta: di solito si tratta di chiavi non ufficiali o di rivenditori poco affidabili, e non è un consiglio da dare a chi lavora sul serio.
+2026-12-17 13:33:41  Scartata #290 'Get Microsoft Visio Pro for life at $39 ($580 value)': Il testo non dice chi vende la licenza né se è una copia ufficiale, e per una chiave a vita di Visio a pochi dollari il rischio di licenza non legittima è alto; inoltre Visio è un software per diagrammi poco legato al lavoro creativo.
+2026-12-17 13:33:42  Scartata #291 'Monday’s Android app deals and freebies: Balatro, SENTINEL 519, Branch Line, more': Si tratta di un riepilogo di giochi e app ricreativi per Android più un'offerta su smartwatch, che non riguarda IA, creatività o produttività per creator, e non include dati concreti utili a chi lavora con contenuti.
+2026-12-17 13:33:45  Scartata #292 'Monday’s iOS app deals and freebies: Monster’s Expedition, Balatro, LEGO Bricktales, more': È una raccolta di giochi iOS e accessori generici (AirPods, Apple Watch, adattatore per auto) senza un legame concreto con IA, creatività o produttività per creator, e il testo non dà dettagli utili su un singolo strumento.
+2026-12-17 13:33:51  Claude non ha risposto per #293: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Suite da ufficio per creator e professionisti con prezzo e scadenza concreti, ma il venditore non è indicato, quindi la nota di cautela è necessaria.", "categoria": "of
+2026-12-17 13:33:54  Scartata #294 'Friday’s Android app deals and freebies: Poker Ya Joker, Ticket to Ride, Necromancer, more': È un riepilogo di giochi Android e offerte generiche su smartphone, smartwatch e tablet, senza nulla di IA o utile a chi crea contenuti, e il testo è troncato e vago.
+2026-12-17 13:33:55  Scartata #295 'Metergraph Fine Tuned Models': Lo strumento serve a fare fine-tuning di modelli open-weight sulle tracce di produzione, un'operazione da sviluppatori e team ML, non utile a chi crea contenuti.
+2026-12-17 13:34:01  Bozza inviata #296 'Madiroom Studio'
+2026-12-17 13:34:07  Bozza inviata #297 'Caramel-2'
+2026-12-17 14:33:44  Fonte non raggiungibile: AppSumo (not well-formed (invalid token): line 2, column 22)
+2026-12-17 14:33:47  Raccolta finita: 0 novità in coda
+2026-12-17 14:33:53  Messa da parte #293 dopo due risposte non leggibili
+2026-12-17 14:33:55  Scartata #298 'InferCloud': La descrizione è troppo vaga e parla di provisioning e connessione di inferenza IA locale, un tema che sembra rivolto a sviluppatori e non chiarisce cosa ottiene un creativo.
+2026-12-17 14:33:59  Bozza inviata #299 'Asa: Calendar'
+2026-12-17 14:34:04  Bozza inviata #300 'OneStats'
+2026-12-17 14:34:07  Scartata #301 'Google Maps Driving Simulator': È un giocattolo da browser senza un uso concreto per chi crea contenuti o lavora con IA, creatività o produttività digitale.
+2026-12-17 14:34:12  Bozza inviata #302 'Gemini Live 1 & Gemini Live Duplex 1'
+2026-12-17 14:34:14  Scartata #303 'ZPLAYER': È un client musicale per Spotify con un'estetica ispirata allo Zune: non riguarda IA, creazione di contenuti né produttività, quindi non è utile a chi lavora con parole, immagini, video o automazioni.
+2026-12-17 14:34:17  Bozza inviata #304 'Bezelcut'
+2026-12-17 14:34:22  Bozza inviata #305 'Xiaomi G24i 2026 a 84,15€: monitor gaming 200Hz a prezzaccio'
+2026-12-17 15:33:59  Fonte non raggiungibile: AppSumo (not well-formed (invalid token): line 2, column 22)
+2026-12-17 15:34:04  Raccolta finita: 1 novità in coda
+2026-12-17 15:34:10  Claude non ha risposto per #306: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Software di clonazione e backup per Windows, utile a chi lavora con file e progetti, con uno sconto del 100% indicato nel titolo.", "categoria": "gratis", "titolo": "Do
+2026-12-17 16:34:00  Fonte non raggiungibile: AppSumo (not well-formed (invalid token): line 2, column 22)
+2026-12-17 16:34:04  Raccolta finita: 1 novità in coda
+2026-12-17 16:34:10  Messa da parte #306 dopo due risposte non leggibili
+2026-12-17 16:34:15  Scartata #307 'Today’s iOS app deals and freebies: Samorost 3, LEGO Bricktales, Cosmic Express, more': La segnalazione è per lo più una raccolta di giochi iOS con prezzi in dollari e senza dettagli concreti; l'unica app per creator (Cubasis 3) non ha prezzo né offerta specificata, e gli sconti su AirPods e Apple Watch arrivano da un sito statunitense, non da un'offerta verificabile per il pubblico italiano.
+2026-12-17 17:34:45  Fonte non raggiungibile: AppSumo (not well-formed (invalid token): line 2, column 22)
+2026-12-17 17:34:48  Raccolta finita: 1 novità in coda
+2026-12-17 17:34:52  Bozza inviata #308 'ASUS Vivobook 15 a 579€ su Amazon, sconto del 36% sul prezzo di listino'
+2026-12-17 17:40:27  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-17 18:35:06  Raccolta finita: 21 novità in coda
+2026-12-17 18:35:09  Scartata #309 'Apple Watch Ultra 4 a solo 799 euro, Amazon batte il Black Friday': Apple Watch Ultra 4 è uno smartwatch sportivo e outdoor, non uno strumento pensato per chi crea contenuti o lavora, e non ha un legame con l'IA.
+2026-12-17 18:35:15  Claude non ha risposto per #310: Risposta di Claude non leggibile: 
+2026-12-17 18:35:17  Scartata #311 'Webclaw': È un'API di web scraping pensata per sviluppatori che costruiscono agenti IA, non uno strumento per chi crea contenuti, scrive o fa marketing.
+2026-12-17 18:35:19  Scartata #312 'LeadOcean': È uno strumento di lead generation e dati B2B per team commerciali, un'area che RisparmierAI scarta, e non è pensato per chi crea contenuti.
+2026-12-17 18:35:21  Scartata #313 'Rerun — AI Coworkers': La descrizione è troppo vaga: non si capisce quali attività svolgerebbero questi 'coworker' IA né se servono davvero a chi crea contenuti.
+2026-12-17 18:35:28  Claude non ha risposto per #314: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Strumento utile a chi crea contenuti social, con lifetime deal chiaro e scadenza indicata.", "categoria": "offerta", "titolo": "AdaptlyPost: pianifica e pubblica su 14 
+2026-12-17 18:35:29  Scartata #315 'AutomateNexus CRM': È un CRM per piccole aziende e agenzie con focus su vendite e follow-up commerciali (B2B), non uno strumento per chi crea contenuti, scrive, fa marketing creativo, video, immagini o automazioni.
+2026-12-17 18:35:32  Scartata #316 'DM Champ': È un agente di vendita automatico per chiudere affari via messaggi, un tool orientato a vendite e lead generation più che a chi crea contenuti, quindi fuori target.
+2026-12-17 18:35:33  Scartata #317 'A-Leads': A-Leads è uno strumento di lead generation B2B e gestione contatti, un'area esclusa dalla linea del canale.
+2026-12-17 18:35:39  Claude non ha risposto per #318: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Piattaforma utile a chi vende corsi e gestisce community, offerta lifetime su AppSumo con prezzo dichiarato.", "categoria": "offerta", "titolo": "MyCoachingSoftware: ve
+2026-12-18 07:39:58  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-18 07:40:12  Raccolta finita: 6 novità in coda
+2026-12-18 07:40:19  Messa da parte #310 dopo due risposte non leggibili
+2026-12-18 07:40:25  Bozza inviata #314 'AdaptlyPost'
+2026-12-18 07:40:33  Bozza inviata #318 'MyCoachingSoftware'
+2026-12-18 07:40:42  Bozza inviata #319 'Get MCP Ads'
+2026-12-18 07:40:45  Scartata #320 'brainer.ceo': Lo strumento promette di costruire un prodotto e venderlo in automatico, quindi è pensato per avviare un'attività e per vendite e lead generation, non per chi crea contenuti, scrive o fa marketing creativo.
+2026-12-18 07:40:51  Bozza inviata #321 'BreezeDoc'
+2026-12-18 07:40:57  Bozza inviata #322 'Talanoa'
+2026-12-18 07:41:02  Bozza inviata #323 'MagicCanvas'
+2026-12-18 07:41:04  Scartata #324 'Reoon Email Verifier': Reoon Email Verifier serve soprattutto a pulire liste di indirizzi per campagne di lead generation e vendita, quindi rientra tra gli strumenti B2B esclusi.
+2026-12-18 07:41:09  Bozza inviata #325 'Rival Ads'
+2026-12-18 08:40:42  Raccolta finita: 1 novità in coda
+2026-12-18 08:40:43  Scartata #326 'Decloak - Web security intelligence': Decloak è uno strumento di sicurezza web e pentesting pensato per sviluppatori e team tecnici, non per chi crea contenuti, scrive o fa marketing.
+2026-12-18 08:40:48  Bozza inviata #327 'Ranktide'
+2026-12-18 08:40:53  Claude non ha risposto per #328: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Lifetime deal su uno strumento SEO e di contenuti utile a chi scrive e fa marketing, con prezzo e scadenza dichiarati.", "categoria": "offerta", "titolo": "Nuwtonic SEO
+2026-12-18 08:40:57  Scartata #329 'WPGraft': WPGraft serve soprattutto a web designer e agenzie che lavorano su WordPress e Webflow, e la promessa di clonare qualsiasi sito solleva dubbi di copyright che lo rendono poco adatto a chi crea contenuti.
+2026-12-18 08:40:59  Scartata #330 'Samsung HW-Q800H/XC, soundbar Dolby Atmos wireless, scontata del 57% su Amazon': È una soundbar per l'home cinema di casa, non uno strumento per chi crea o lavora con contenuti, quindi non rientra nella linea del canale.
+2026-12-18 08:41:05  Bozza inviata #331 'Inrō'
+2026-12-18 08:41:10  Claude non ha risposto per #332: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Editor video con IA per Reels e Shorts, utile a chi crea contenuti, con licenza a vita a prezzo scontato dichiarato.", "categoria": "offerta", "titolo": "CaptionBolt: e
+2026-12-18 08:41:13  Scartata #333 'FuseBase': La descrizione parla soprattutto di collaborazione di team e con i clienti, quindi di un tool B2B, e non dice chiaramente a chi crea contenuti o lavora con immagini, video, testi o automazioni. Troppo vago per una segnalazione utile.
+2026-12-18 08:41:17  Scartata #334 'Lifetime Windows 11 Pro license and Office Pro Plus are $44 with no subscription ($449 value)': Il bundle arriva da un rivenditore non verificato e propone licenze Windows e Office a vita a un prezzo molto basso, il che fa pensare a chiavi non originali: non possiamo garantire che siano valide e legittime.
+2026-12-18 08:41:19  Scartata #335 'Today’s Android app deals and freebies: Final Fantasy, Secret of Mana, Kingdom Rush 6, and loads more': L'articolo elenca solo giochi (Final Fantasy, Secret of Mana, Kingdom Rush 6 e simili) e l'Echo Show non è un'app: non c'è nessuna app utile a chi crea o lavora da segnalare.
+2026-12-18 09:40:49  Raccolta finita: 36 novità in coda
+2026-12-18 09:40:55  Claude non ha risposto per #337: Risposta di Claude non leggibile: 
+2026-12-18 09:41:00  Bozza inviata #328 'Nuwtonic SEO'
+2026-12-18 09:41:06  Bozza inviata #332 'CaptionBolt'
+2026-12-18 09:41:12  Bozza inviata #336 'Apple AirTag 2 4-pack su Amazon a 89€ invece di 119€'
+2026-12-18 09:41:14  Scartata #338 'Revolte 2.0': La descrizione parla di una 'software factory' che produce software: è uno strumento per sviluppatori e, con una sola riga, non si capisce abbastanza cosa faccia per chi crea contenuti.
+2026-12-18 09:41:16  Scartata #339 'FindMeProfit': La descrizione è troppo vaga e lo strumento sembra rivolto a chi rivende oggetti ai mercatini, non a creator, né riguarda IA o produttività digitale.
+2026-12-18 09:41:18  Scartata #340 'Copostr': La descrizione è vaga e contraddittoria: non si capisce bene cosa faccia davvero lo strumento e il modello citato (GPT-6.3 Astra) non è verificabile, quindi non posso presentarlo in modo affidabile ai lettori.
+2026-12-18 09:41:24  Bozza inviata #341 'Vaultite'
+2026-12-18 09:41:30  Claude non ha risposto per #342: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Novità utile per chi lavora online: agenti IA per avviare e gestire un'attività digitale, anche se la descrizione è essenziale.", "categoria": "novità", "titolo": "Nano
+2026-12-18 09:41:35  Bozza inviata #343 'Inflow AI'
+2026-12-18 13:12:36  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-18 13:12:38  Riepilogo Offerte Macitynet: 156 prodotti, 56 adatti, 6 in coda
+2026-12-18 13:12:39  Riepilogo Offerte TuttoTech: 12 prodotti, 4 adatti, 3 in coda
+2026-12-18 13:12:39  Riepilogo Offerte TuttoTech: 12 prodotti, 3 adatti, 0 in coda
+2026-12-18 13:12:51  Raccolta finita: 32 novità in coda
+2026-12-18 13:12:58  Bozza inviata #337 'Kajabi'
+2026-12-18 13:13:03  Bozza inviata #342 'NanoCorp'
+2026-12-18 13:13:05  Scartata #344 'Gemini Titanium': È un modello di difesa informatica con accesso riservato a soggetti selezionati, quindi non serve a chi crea contenuti o lavora con parole, immagini, video o automazioni.
+2026-12-18 13:13:09  Bozza inviata #345 'FeatureTape'
+2026-12-18 13:13:13  Bozza inviata #346 'Wandeo'
+2026-12-18 13:13:18  Bozza inviata #347 'MouseOS'
+2026-12-18 13:13:20  Scartata #348 'Revternal': La descrizione è vaga e riguarda la lead generation B2B per le vendite, che non è un uso pratico per chi crea contenuti.
+2026-12-18 13:13:25  Bozza inviata #349 'Hintora'
+2026-12-18 13:13:29  Bozza inviata #350 'Snap by Brila'
+2026-12-18 13:13:36  Bozza inviata #351 'Proto-Mind'
+2026-12-18 13:13:42  Errore gestendo un messaggio:
+Traceback (most recent call last):
+  File "/Users/federicofavot/Lavoro/COWORK/RisparmierAI/risparmierai.py", line 808, in ascolta
+    gestisci_pulsante(tg, imp, db, agg["callback_query"])
+  File "/Users/federicofavot/Lavoro/COWORK/RisparmierAI/risparmierai.py", line 732, in gestisci_pulsante
+    tg.chiama("answerCallbackQuery", callback_query_id=cb["id"], text=esito)
+  File "/Users/federicofavot/Lavoro/COWORK/RisparmierAI/risparmierai.py", line 627, in chiama
+    r = json.loads(http("POST", self.base + metodo, dati, timeout=timeout))
+  File "/Users/federicofavot/Lavoro/COWORK/RisparmierAI/risparmierai.py", line 103, in http
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 523, in open
+    response = meth(req, response)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 632, in http_response
+    response = self.parent.error(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 561, in error
+    return self._call_chain(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 641, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+
