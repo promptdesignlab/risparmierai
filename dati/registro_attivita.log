@@ -616,3 +616,17 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-18 22:54:11  Raccolta finita: 2 novità in coda
 2026-12-19 02:13:45  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-19 02:13:54  Raccolta finita: 4 novità in coda
+2026-12-19 08:48:21  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-19 08:48:24  Riepilogo Offerte TuttoTech: 12 prodotti, 3 adatti, 0 in coda
+2026-12-19 08:48:31  Riepilogo Offerte TuttoAndroid: 10 prodotti, 0 adatti, 0 in coda
+2026-12-19 08:48:31  Raccolta finita: 3 novità in coda
+2026-12-19 08:48:39  Bozza inviata #368 'Degoo Premium: Lifetime 1TB Backup Plan (62% discount)'
+2026-12-19 08:48:45  Bozza inviata #370 '10 TB Degoo Premium Lifetime Backup Plan Deal (90% discount)'
+2026-12-19 08:48:49  Scartata #372 'The Machine Learning for Absolute Beginners E-Degree Program (90% discount)': Il corso è orientato alla programmazione in Python e alle librerie per il calcolo scientifico (NumPy, SciPy, Pandas, Matplotlib), quindi è pensato per chi vuole sviluppare modelli di machine learning, non per creator. La descrizione è troncata e vaga, e il termine 'e-degree' suggerisce un valore formativo non verificabile.
+2026-12-19 08:48:51  Scartata #373 'Fredrin': La descrizione è troppo vaga: "multiplayer software factory" non chiarisce cosa fa lo strumento né a chi serve, e sembra rivolto a chi sviluppa software.
+2026-12-19 08:48:53  Scartata #374 'Termexo Server': È un terminale da telefono per gestire agenti su server, uno strumento pensato per sviluppatori e sistemisti, senza un'utilità chiara per chi crea contenuti.
+2026-12-19 08:48:59  Bozza inviata #375 'Clipwing'
+2026-12-19 08:49:02  Scartata #376 'Hebbian RUA': La descrizione dice cosa fa (controllare robot con l'IA), ma il tema è robotica e sviluppo, poco utile a chi crea contenuti, scrive o lavora con immagini, video e automazioni.
+2026-12-19 08:49:04  Scartata #377 'Sprocket': È un agente IA per progettare prodotti hardware, uno strumento per ingegneri e makers, e dalla sola riga di descrizione non si capisce quanto possa servire a chi crea contenuti, scrive o lavora con immagini e video.
+2026-12-19 08:49:07  Scartata #378 'Yakatale': È un servizio per personalizzare le icone delle card di Yoto, il lettore audio per bambini: non riguarda IA, creatività professionale o produttività per chi crea contenuti.
+2026-12-19 08:49:08  Scartata #379 'Purrsuit': È un gioco per accarezzare gatti in 3D e non riguarda IA, creatività professionale, produttività o tech per creator.
