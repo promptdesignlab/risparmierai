@@ -630,3 +630,20 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-19 08:49:04  Scartata #377 'Sprocket': È un agente IA per progettare prodotti hardware, uno strumento per ingegneri e makers, e dalla sola riga di descrizione non si capisce quanto possa servire a chi crea contenuti, scrive o lavora con immagini e video.
 2026-12-19 08:49:07  Scartata #378 'Yakatale': È un servizio per personalizzare le icone delle card di Yoto, il lettore audio per bambini: non riguarda IA, creatività professionale o produttività per chi crea contenuti.
 2026-12-19 08:49:08  Scartata #379 'Purrsuit': È un gioco per accarezzare gatti in 3D e non riguarda IA, creatività professionale, produttività o tech per creator.
+2026-12-19 15:03:27  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-19 15:03:28  Riepilogo Offerte Macitynet: 21 prodotti, 13 adatti, 6 in coda
+2026-12-19 15:03:30  Riepilogo Offerte TuttoTech: 12 prodotti, 3 adatti, 0 in coda
+2026-12-19 15:03:30  Riepilogo Offerte TuttoTech: 12 prodotti, 3 adatti, 0 in coda
+2026-12-19 15:03:36  Riepilogo Offerte TuttoAndroid: 11 prodotti, 0 adatti, 0 in coda
+2026-12-19 15:03:36  Riepilogo Offerte TuttoAndroid: 11 prodotti, 0 adatti, 0 in coda
+2026-12-19 15:03:36  Raccolta finita: 25 novità in coda
+2026-12-19 15:03:43  Bozza inviata #380 'Raycast Agents'
+2026-12-19 15:03:44  Scartata #381 'Drift: One Life': La descrizione parla di un gioco (vivere una vita dall'interno del corpo umano) e non dice nulla di IA, creatività o strumenti utili a chi lavora con contenuti.
+2026-12-19 15:03:49  Bozza inviata #382 'Murshid Browser'
+2026-12-19 15:03:52  Scartata #383 'stepinside': Il tool trasforma annunci immobiliari in tour 3D, quindi è rivolto soprattutto al settore immobiliare e non è chiaro che usi IA né che serva a chi crea contenuti.
+2026-12-19 15:03:55  Scartata #384 'Space World ’96': È una ricostruzione nostalgica dell'expo Nintendo del 1996, più un'esperienza di intrattenimento che uno strumento utile a chi crea contenuti o lavora con IA e produttività.
+2026-12-19 15:03:56  Scartata #385 'Open Racer Sim': È un gioco di guida nel browser, senza legame con IA, creatività o produttività, e la descrizione non dice nulla di utile a chi crea contenuti.
+2026-12-19 15:03:59  Scartata #386 'StackBlaze': È una piattaforma di deploy per sviluppatori (app, database e IA senza DevOps), quindi non è rivolta a chi crea contenuti e la descrizione non dice a un creativo a cosa possa servire davvero.
+2026-12-19 15:04:00  Scartata #387 'MAO': È un'app desktop per programmare con più agenti IA, pensata per sviluppatori, quindi non è utile a chi crea contenuti.
+2026-12-19 15:04:07  Bozza inviata #388 'tinytoken'
+2026-12-19 15:04:09  Scartata #389 'Dex Orchestration': La descrizione è troppo vaga e sembra rivolta a sviluppatori e team dati (analytics in produzione per agenti): non si capisce cosa faccia per chi crea contenuti.
