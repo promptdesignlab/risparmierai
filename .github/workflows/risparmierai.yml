@@ -11,22 +11,23 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   giro:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     env:
       TZ: Europe/Rome
-      MINUTI_TRA_RACCOLTE: "45"
+      MINUTI_TRA_RACCOLTE: "60"
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
       TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
     steps:
       - uses: actions/checkout@v4
-      - name: Un giro del bot (pulsanti, raccolta, bozze)
-        run: python3 risparmierai.py --una-volta
+      - name: Bot in ascolto per 28 minuti (pulsanti subito, raccolta ogni ora)
+        run: python3 risparmierai.py --minuti 28
       - name: Salvo database e registro
         if: always()
         run: |
@@ -36,3 +37,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Giro del $(date '+%d/%m %H:%M')"
           git pull --rebase -X theirs || true
           git push
+      - name: Avvio subito il giro successivo
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run risparmierai.yml --ref main || true

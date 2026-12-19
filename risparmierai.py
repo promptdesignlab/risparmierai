@@ -823,7 +823,8 @@ def ascolta(tg, imp, db, attesa):
             log("Errore gestendo un messaggio:\n" + traceback.format_exc())
 
 
-def principale(una_volta=False):
+def principale(una_volta=False, minuti=0):
+    fine = time.time() + minuti * 60 if minuti else 0
     imp = carica_impostazioni()
     controlla_impostazioni(imp)
     db = apri_db()
@@ -845,9 +846,10 @@ def principale(una_volta=False):
         except Exception:
             log("Errore imprevisto:\n" + traceback.format_exc())
             time.sleep(30)
-        if una_volta:
+        if una_volta or (fine and time.time() >= fine):
             break
 
 
 if __name__ == "__main__":
-    principale(una_volta="--una-volta" in sys.argv)
+    minuti = int(sys.argv[sys.argv.index("--minuti") + 1]) if "--minuti" in sys.argv else 0
+    principale(una_volta="--una-volta" in sys.argv, minuti=minuti)
