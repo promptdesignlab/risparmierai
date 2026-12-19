@@ -647,3 +647,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-19 15:04:00  Scartata #387 'MAO': È un'app desktop per programmare con più agenti IA, pensata per sviluppatori, quindi non è utile a chi crea contenuti.
 2026-12-19 15:04:07  Bozza inviata #388 'tinytoken'
 2026-12-19 15:04:09  Scartata #389 'Dex Orchestration': La descrizione è troppo vaga e sembra rivolta a sviluppatori e team dati (analytics in produzione per agenti): non si capisce cosa faccia per chi crea contenuti.
+2026-12-19 15:07:49  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
