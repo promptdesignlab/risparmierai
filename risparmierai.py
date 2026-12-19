@@ -718,6 +718,7 @@ def rispondi_pulsante(tg, cb, testo):
 def gestisci_pulsante(tg, imp, db, cb):
     azione, _, id_ = (cb.get("data") or "").partition(":")
     id_ = int(id_) if id_.isdigit() else 0
+    log(f"Pulsante {azione} su #{id_}")
     msg = cb.get("message", {})
     if str(cb["from"]["id"]) != str(imp["TELEGRAM_ADMIN_CHAT_ID"]):
         rispondi_pulsante(tg, cb, "Non autorizzato")
@@ -809,6 +810,8 @@ def ascolta(tg, imp, db, attesa):
     offset = int(leggi_stato(db, "offset", 0))
     dati = {"offset": offset, "timeout": attesa, "allowed_updates": ["message", "callback_query"]}
     r = json.loads(http("POST", tg.base + "getUpdates", dati, timeout=attesa + 15))
+    if r.get("result"):
+        log(f"Telegram: {len(r['result'])} messaggi o pulsanti da gestire")
     for agg in r.get("result", []):
         scrivi_stato(db, "offset", agg["update_id"] + 1)
         try:
