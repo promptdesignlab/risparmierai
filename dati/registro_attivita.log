@@ -674,3 +674,16 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-19 19:31:40  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-19 19:46:10  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-19 19:46:10  Pulsante pub su #397
+2026-12-19 19:59:57  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-19 20:21:56  Riepilogo Offerte TuttoAndroid: 11 prodotti, 0 adatti, 0 in coda
+2026-12-19 20:21:56  Raccolta finita: 0 novità in coda
+2026-12-19 20:22:00  Bozza inviata #400 'Coolmuster PDF Creator Pro 2.7.3'
+2026-12-19 20:22:03  Scartata #401 'Google TV Haier H6 QLED 43″ a 289€ invece di 499€: sconto del 42% su Amazon e 3 mesi di DAZN': È una smart TV da salotto con DAZN in regalo, una categoria che non rientra tra gli acquisti utili a chi crea o lavora, e non è tra quelle previste per le offerte Amazon.
+2026-12-19 20:22:06  Scartata #402 'Motorola Edge 60 Neo in sconto a 279,99€ su Amazon invece di 399,99€': È uno smartphone, una categoria che non rientra tra i prodotti Amazon previsti per chi crea o lavora (computer, tablet, monitor, audio, fotocamere, archiviazione e simili), e il testo non descrive un uso legato al lavoro creativo.
+2026-12-19 20:22:09  Scartata #403 'Google Pixel Watch 4 LTE al minimo storico su Amazon: sconto del 48%': Lo smartwatch è un oggetto personale e non rientra nelle categorie pensate per chi crea o lavora (computer, audio, fotocamere, archiviazione, ufficio, smart home da lavoro e simili).
+2026-12-19 20:22:12  Scartata #404 'OPPO Reno16 F 5G a 399,99€ su Amazon: minimo storico per il prezzo': È uno smartphone da consumo, categoria che non rientra tra i prodotti Amazon ammessi per chi crea o lavora (computer, tablet, monitor, audio, fotocamere, archiviazione e simili), e la segnalazione non ha altri elementi utili oltre al prezzo.
+2026-12-19 20:22:14  Scartata #405 'Cubicles': La descrizione è troppo generica: non si capisce cosa fa concretamente la piattaforma e il target 'builders' potrebbe riguardare solo sviluppatori.
+2026-12-19 20:22:16  Scartata #406 'OpenQodex': È uno strumento di code review per sviluppatori, fuori dal target di creativi e professionisti dei contenuti.
+2026-12-19 20:22:19  Scartata #407 'Nabbra': È un'app di accessibilità per persone con ipoacusia, fuori dal target di creator e professionisti di RisparmierAI, e dalla descrizione non si capisce se usa l'IA né cosa possa servire a chi crea contenuti.
+2026-12-19 20:22:20  Scartata #408 'Heedeo': Heedeo serve a chi gestisce software SaaS per fermare gli abusi delle prove gratuite, quindi è uno strumento per sviluppatori e aziende, non per chi crea contenuti.
+2026-12-19 20:22:22  Scartata #409 'Swytchcode Agent Policies': Lo strumento gestisce come gli agenti IA accedono alle API, un tema da sviluppatori e team tecnici, senza un'utilità concreta per chi crea contenuti.
