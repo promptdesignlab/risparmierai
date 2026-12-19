@@ -687,3 +687,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-19 20:22:19  Scartata #407 'Nabbra': È un'app di accessibilità per persone con ipoacusia, fuori dal target di creator e professionisti di RisparmierAI, e dalla descrizione non si capisce se usa l'IA né cosa possa servire a chi crea contenuti.
 2026-12-19 20:22:20  Scartata #408 'Heedeo': Heedeo serve a chi gestisce software SaaS per fermare gli abusi delle prove gratuite, quindi è uno strumento per sviluppatori e aziende, non per chi crea contenuti.
 2026-12-19 20:22:22  Scartata #409 'Swytchcode Agent Policies': Lo strumento gestisce come gli agenti IA accedono alle API, un tema da sviluppatori e team tecnici, senza un'utilità concreta per chi crea contenuti.
+2026-12-19 20:28:37  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
