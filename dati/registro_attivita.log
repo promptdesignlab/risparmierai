@@ -648,3 +648,18 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-19 15:04:07  Bozza inviata #388 'tinytoken'
 2026-12-19 15:04:09  Scartata #389 'Dex Orchestration': La descrizione è troppo vaga e sembra rivolta a sviluppatori e team dati (analytics in produzione per agenti): non si capisce cosa faccia per chi crea contenuti.
 2026-12-19 15:07:49  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-19 19:21:11  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-19 19:21:12  Riepilogo Offerte Macitynet: 166 prodotti, 58 adatti, 6 in coda
+2026-12-19 19:21:16  Riepilogo Offerte TuttoTech: 12 prodotti, 4 adatti, 1 in coda
+2026-12-19 19:21:22  Riepilogo Offerte TuttoAndroid: 11 prodotti, 0 adatti, 0 in coda
+2026-12-19 19:21:22  Raccolta finita: 10 novità in coda
+2026-12-19 19:21:28  Bozza inviata #390 'Echo Dot (Ultimo modello) | Altoparlante intelligente Wi-Fi e Bluetooth, suono più potente e…'
+2026-12-19 19:21:34  Bozza inviata #391 'Nuovo Amazon Alexa Tablet 8, 4 GB di RAM, 64 GB, tablet compatto da 8,7″ con display brillante,…'
+2026-12-19 19:21:39  Bozza inviata #392 'Logitech G G735 Cuffie Gaming Wireless - Bianco | Illuminazione RGB LIGHTSYNC, LIGHTSPEED,…'
+2026-12-19 19:21:45  Bozza inviata #393 'Amazon Echo Show 8 (ultimo modello) - Schermo HD da 8,7" con colori vibranti, audio spaziale,…'
+2026-12-19 19:21:48  Bozza inviata #394 'Logitech Lift per Mac Mouse Ergonomico Verticale Senza Fili | Bluetooth, Silenzioso, Rotella…'
+2026-12-19 19:21:53  Bozza inviata #395 'Beats Solo Buds Auricolari wireless - Grigio tempesta | Auricolari e custodia magnetici,…'
+2026-12-19 19:21:57  Bozza inviata #396 'Acquista Logitech MX Keys S su Amazon a 58,79€ invece di 119,99€'
+2026-12-19 19:22:02  Bozza inviata #397 "-20% Amazon Apple AirPods 5 119€ 149€ Vai all'offerta"
+2026-12-19 19:22:05  Scartata #398 "-9% Amazon iPhone 18 Pro Max 256 GB 1.499€ 1.639€ Vai all'offerta": Lo smartphone non rientra tra le categorie hardware ammesse per Amazon (computer, tablet, monitor, audio, fotocamere, archiviazione e simili), e senza prezzi né sconti da citare il post non avrebbe nulla di concreto da dire a chi crea.
+2026-12-19 19:22:08  Scartata #399 'SuperMailOS': È un gestore di email aziendali multi-dominio, uno strumento orientato alla gestione B2B, e dalla descrizione non si capisce un legame con chi crea contenuti, scrive, fa marketing o automazioni.
