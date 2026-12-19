@@ -1,0 +1,26 @@
+name: Diagnosi Telegram
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 - <<'P'
+          import os,json,urllib.request,sqlite3
+          b="https://api.telegram.org/bot"+os.environ["T"]+"/"
+          def c(m,d={}):
+              r=urllib.request.Request(b+m,json.dumps(d).encode(),{"Content-Type":"application/json"})
+              return json.load(urllib.request.urlopen(r,timeout=30))
+          w=c("getWebhookInfo")["result"]; print("webhook:", bool(w.get("url")), "pending:", w.get("pending_update_count"))
+          off=int(sqlite3.connect("dati/risparmierai.db").execute("select valore from stato where chiave='offset'").fetchone()[0])
+          print("offset db:", off)
+          u=c("getUpdates",{"offset":off,"timeout":0,"allowed_updates":["message","callback_query"]})
+          print("ok:",u.get("ok"),"aggiornamenti:",len(u.get("result",[])))
+          for x in u.get("result",[])[:20]:
+              k=[k for k in x if k!="update_id"]; print(x["update_id"],k,(x.get("callback_query") or {}).get("data"))
+          u2=c("getUpdates",{"offset":-5,"timeout":0})
+          print("ultimi:",[(x["update_id"],[k for k in x if k!="update_id"]) for x in u2.get("result",[])])
+          P
