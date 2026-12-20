@@ -885,3 +885,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-20 21:53:39  Rete non disponibile (<urlopen error _ssl.c:1063: The handshake operation timed out>), riprovo tra un minuto
 2026-12-20 21:58:21  Rete non disponibile (<urlopen error _ssl.c:1063: The handshake operation timed out>), riprovo tra un minuto
 2026-12-20 22:00:27  Rete non disponibile (<urlopen error _ssl.c:1063: The handshake operation timed out>), riprovo tra un minuto
+2026-12-20 22:09:27  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 22:28:32  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-20 22:28:32  Pulsante pub su #498
