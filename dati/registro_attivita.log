@@ -800,3 +800,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-20 11:26:51  Scartata #467 'Aureum': La descrizione è troppo vaga: "parlare con i satelliti" non spiega in modo chiaro cosa faccia lo strumento né perché possa servire a chi crea contenuti.
 2026-12-20 11:26:53  Scartata #468 'ZizkaDB': La descrizione è vaga (un database di compliance per agenti IA) e sembra rivolta a sviluppatori o team aziendali di conformità, senza un'utilità chiara per chi crea contenuti.
 2026-12-20 11:26:55  Scartata #469 'Hue': Hue serve a testare agenti IA in ambienti simulati di Gmail e Slack, quindi è uno strumento per sviluppatori che costruiscono agenti, non per chi crea contenuti.
+2026-12-20 11:51:30  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
