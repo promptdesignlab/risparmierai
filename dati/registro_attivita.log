@@ -759,3 +759,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-20 08:26:01  Scartata #438 'Helix GTM': La descrizione è troppo generica: "ogni task GTM come strumento IA" non dice in concreto cosa fa lo strumento, e il go-to-market è un tema di vendita B2B più che di creazione di contenuti.
 2026-12-20 08:26:02  Scartata #439 'Agentrail': Analytics, eval e gateway per agenti IA sono strumenti rivolti soprattutto a sviluppatori, e la descrizione non mostra un'utilità concreta per chi crea contenuti.
 2026-12-20 08:29:39  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 08:58:40  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 09:25:45  Raccolta finita: 27 novità in coda
+2026-12-20 09:25:48  Scartata #440 'NeedleVox': Lo strumento è pensato esplicitamente per il vibe coding, quindi si rivolge soprattutto a chi programma, e dalla descrizione non emerge un uso concreto per creator.
+2026-12-20 09:25:50  Scartata #441 'ABBYY FineParser': È uno strumento di parsing documentale self-hosted pensato per chi costruisce pipeline con LLM: la descrizione è per sviluppatori e non si capisce un uso concreto per creativi o professionisti di contenuti.
+2026-12-20 09:25:54  Scartata #442 'Once UI 3.x': La descrizione è troppo generica e sembra rivolta soprattutto a sviluppatori: non è chiaro cosa un creativo possa farci nel concreto.
+2026-12-20 09:26:00  Bozza inviata #443 'Botato'
+2026-12-20 09:26:05  Bozza inviata #444 'Apple Magic Mouse: Bluetooth, ricaricabile. Compatibile con Mac o iPad; Bianco, superficie Multi-Touch (USB-C)'
+2026-12-20 09:26:10  Bozza inviata #445 'Apple Pencil (USB-C): precisione al pixel, sensibilità all’inclinazione e la più bassa latenza del settore, per prendere appunti, disegnare e firmare documenti'
+2026-12-20 09:26:13  Scartata #446 'Apple AirTag in confezione da 4 \u200b\u200b\u200b\u200b\u200b\u200b(seconda generazione): utile per localizzare portachiavi, portafogli e molto altro; funziona emettendo un suono; si configura con un semplice tap da iPhone o iPad': L'AirTag è un localizzatore per oggetti personali come chiavi e portafogli, non uno strumento per chi crea o lavora, e non rientra nelle categorie hardware previste dal canale.
+2026-12-20 09:26:18  Bozza inviata #447 'Apple Pencil Pro: strumenti evoluti, precisione al pixel, sensibilità all’inclinazione e alla pressione, e una latenza bassissima all’avanguardia nel settore, per scrivere, disegnare e dipingere'
+2026-12-20 09:26:22  Bozza inviata #448 'Apple Magic Keyboard con Touch ID e tastierino numerico per Mac con chip Apple - Italiano - Tasti bianchi \u200b\u200b\u200b\u200b\u200b\u200b\u200b'
+2026-12-20 09:26:28  Bozza inviata #449 "Apple iPad Air 11'' (M4): display Liquid Retina, 128 GB, fotocamera frontale e posteriore da 12MP, Wi-Fi 7 con chip Apple N1 – Grigio siderale"
