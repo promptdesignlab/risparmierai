@@ -758,3 +758,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-20 08:25:58  Bozza inviata #437 'Ginnel'
 2026-12-20 08:26:01  Scartata #438 'Helix GTM': La descrizione è troppo generica: "ogni task GTM come strumento IA" non dice in concreto cosa fa lo strumento, e il go-to-market è un tema di vendita B2B più che di creazione di contenuti.
 2026-12-20 08:26:02  Scartata #439 'Agentrail': Analytics, eval e gateway per agenti IA sono strumenti rivolti soprattutto a sviluppatori, e la descrizione non mostra un'utilità concreta per chi crea contenuti.
+2026-12-20 08:29:39  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
