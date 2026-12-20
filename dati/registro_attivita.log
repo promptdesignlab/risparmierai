@@ -774,3 +774,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-20 09:27:35  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-20 09:44:25  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-20 09:56:34  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 10:25:20  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 10:26:16  Raccolta finita: 1 novità in coda
+2026-12-20 10:26:20  Bozza inviata #450 'Le cuffie Beats Solo 4 di Apple a 99,99€: prezzo Black Friday e arrivano per Natale'
+2026-12-20 10:26:22  Scartata #451 'Dialora': È un agente vocale IA pensato per qualificare lead e fissare appuntamenti per le aziende, cioè lead generation e vendite B2B, che non rientrano in quello che seguiamo per chi crea contenuti.
+2026-12-20 10:26:25  Scartata #452 'Leawo DVD Ripper 13.0.2.0': Il testo non indica il sistema operativo, come richiesto per le offerte Giveaway of the Day, e il software serve soprattutto a decriptare e convertire DVD commerciali, un uso poco utile per chi crea contenuti e con possibili problemi di copyright.
+2026-12-20 10:26:28  Scartata #453 'HostVerge Web Hosting lifetime subscription [Tier 4] (57% discount)': È un hosting web pensato soprattutto per agenzie ed e-commerce, quindi fuori dal target creativo, e il testo è troncato senza un prezzo concreto da segnalare.
+2026-12-20 10:26:30  Scartata #454 'The Learn to Create an iPhone App Bundle (66% discount)': È un corso per imparare a sviluppare app iOS con Swift, SwiftUI e Firebase, quindi rivolto a sviluppatori e non a creator; inoltre il titolo indica uno sconto del 66% mentre il link ne riporta un 97%, e non ci sono prezzi verificabili.
+2026-12-20 10:26:32  Scartata #455 'RENPHO, dal massaggio con caldo e freddo alla skincare: le offerte per Natale': Pistole massaggianti, bilance e dispositivi per la skincare non servono a chi crea o lavora con contenuti, quindi non rientrano nelle offerte Amazon che pubblichiamo.
+2026-12-20 10:26:33  Scartata #456 'La friggitrice ad aria che cucina quattro piatti insieme ora costa 169 euro': La friggitrice ad aria è un elettrodomestico da cucina, fuori dal perimetro di IA, creatività, produttività digitale e tech per creator.
+2026-12-20 10:26:39  Bozza inviata #457 'Amazon Echo Dot (5ª gen.), Blu notte | Altoparlante Bluetooth intelligente, Wi-Fi, Suono più…'
+2026-12-20 10:26:43  Bozza inviata #458 'Amazon Kindle Colorsoft 16 GB (modello 2024), con schermo a colori che dà vita a copertine e…'
+2026-12-20 10:26:48  Bozza inviata #459 'YICAIZI Lampada LED da Tavolo Senza Fili Lampade da Tavolo Batteria Ricaricabile con USB-C e Tappo…'
