@@ -801,3 +801,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-20 11:26:53  Scartata #468 'ZizkaDB': La descrizione è vaga (un database di compliance per agenti IA) e sembra rivolta a sviluppatori o team aziendali di conformità, senza un'utilità chiara per chi crea contenuti.
 2026-12-20 11:26:55  Scartata #469 'Hue': Hue serve a testare agenti IA in ambienti simulati di Gmail e Slack, quindi è uno strumento per sviluppatori che costruiscono agenti, non per chi crea contenuti.
 2026-12-20 11:51:30  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 12:20:15  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 12:27:03  Raccolta finita: 0 novità in coda
+2026-12-20 12:27:04  Scartata #470 'Circul': Calendario della raccolta rifiuti per città giapponesi: non riguarda IA, creatività né produttività digitale per chi crea contenuti.
+2026-12-20 12:27:10  Bozza inviata #471 'Tarry'
+2026-12-20 12:27:14  Bozza inviata #472 'Boop Diary'
+2026-12-20 12:27:16  Scartata #473 'Fish Audio Realtime1-Mini': È un modello vocale open-weight pensato per sviluppatori che costruiscono agenti vocali, e la descrizione è troppo tecnica per un creativo che lo userebbe direttamente.
+2026-12-20 12:27:18  Scartata #474 'NotchOne': La descrizione lo presenta soprattutto per i coding agent, quindi è pensato per sviluppatori, e il riferimento agli 'everyday tools' è troppo vago per capire cosa farebbe davvero per chi crea contenuti.
+2026-12-20 12:27:19  Scartata #475 'Perch': Perch mostra agenti di programmazione IA nella tacca del Mac: lo strumento è pensato per sviluppatori e non per chi crea contenuti.
+2026-12-20 12:27:21  Scartata #476 'Helmo': È uno strumento per sviluppatori che usano agenti di programmazione, quindi non è rilevante per chi crea contenuti.
+2026-12-20 12:27:25  Bozza inviata #477 'Morgen MCP'
+2026-12-20 12:27:30  Bozza inviata #478 'FolderKlick'
+2026-12-20 12:27:31  Scartata #479 'Upwind': È un runtime open source per sviluppatori che fanno deploy di Next.js su Cloudflare Workers, quindi è troppo tecnico per il pubblico creativo del canale.
