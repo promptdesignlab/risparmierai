@@ -745,3 +745,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-20 07:25:36  Bozza inviata #427 'Acti'
 2026-12-20 07:25:39  Scartata #428 'Emailit': Il cuore dell'offerta è un servizio di invio email tramite REST API e SMTP relay, pensato soprattutto per sviluppatori, e non è chiaro quanto serva a chi crea contenuti.
 2026-12-20 07:25:44  Bozza inviata #429 'SocialBu'
+2026-12-20 07:32:06  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
