@@ -746,3 +746,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-20 07:25:39  Scartata #428 'Emailit': Il cuore dell'offerta è un servizio di invio email tramite REST API e SMTP relay, pensato soprattutto per sviluppatori, e non è chiaro quanto serva a chi crea contenuti.
 2026-12-20 07:25:44  Bozza inviata #429 'SocialBu'
 2026-12-20 07:32:06  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 08:00:59  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 08:25:24  Raccolta finita: 0 novità in coda
+2026-12-20 08:25:28  Scartata #430 'polystatus.dev': È uno strumento per monitorare lo stato di un sito, quindi più adatto a sviluppatori e sistemisti che a chi crea contenuti, e il link punta a un prodotto (polylane) diverso dal titolo (polystatus.dev).
+2026-12-20 08:25:29  Scartata #431 'Perplexity for Engineering': È un agente di programmazione pensato per sviluppatori, quindi non interessa a chi crea contenuti, e la descrizione non dice altro.
+2026-12-20 08:25:34  Bozza inviata #432 'Wring 2.0'
+2026-12-20 08:25:40  Bozza inviata #433 'ElevenLabs Voice Changer v2'
+2026-12-20 08:25:42  Scartata #434 'DeepSeek-V4.1-Flash-1214': La descrizione parla di pesi aperti, contesto da un milione di token ed esecuzione parallela di strumenti: sono caratteristiche per sviluppatori e non è chiaro cosa cambi per chi crea contenuti.
+2026-12-20 08:25:47  Bozza inviata #435 'Muse Realtime Voice'
+2026-12-20 08:25:53  Bozza inviata #436 'HeyGen Identity Vault'
+2026-12-20 08:25:58  Bozza inviata #437 'Ginnel'
+2026-12-20 08:26:01  Scartata #438 'Helix GTM': La descrizione è troppo generica: "ogni task GTM come strumento IA" non dice in concreto cosa fa lo strumento, e il go-to-market è un tema di vendita B2B più che di creazione di contenuti.
+2026-12-20 08:26:02  Scartata #439 'Agentrail': Analytics, eval e gateway per agenti IA sono strumenti rivolti soprattutto a sviluppatori, e la descrizione non mostra un'utilità concreta per chi crea contenuti.
