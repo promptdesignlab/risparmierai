@@ -867,3 +867,7 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-20 18:05:00  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-20 18:30:16  Raccolta finita: 0 novità in coda
 2026-12-20 18:34:05  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 19:03:21  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-20 19:06:44  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-20 19:30:34  Raccolta finita: 1 novità in coda
+2026-12-20 19:30:39  Bozza inviata #496 '25 Christmas Fonts (100% discount)'
