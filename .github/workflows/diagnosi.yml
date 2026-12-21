@@ -13,6 +13,6 @@ jobs:
           db=r.apri_db()
           r.aggiungi_offerta=lambda db,fonte,t,l,x,chiave=None: print("OFFERTA |",t,"|",l,"|",x[:260]) or True
           f=[x for x in json.load(open('fonti.json')) if x['nome']=='TAAFT'][0]; f['dalle_ore']=0
-          m=r.MCP(f['url']); d=m.strumento("search_deals",{"limit":3}); print("DEALKEYS",list(d.keys()), json.dumps(d)[:800])
+          pass
           print("NUOVE", r.raccogli_taaft(db,f))
           P

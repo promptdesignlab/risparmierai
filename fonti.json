@@ -75,7 +75,6 @@
     "url": "https://theresanaiforthat.com/mcp/",
     "tipo": "taaft",
     "attiva": true,
-    "max_voci": 15,
     "dalle_ore": 8,
     "ricerche": [
       "video editing",
@@ -89,6 +88,8 @@
       "automation",
       "podcast"
     ],
-    "nota": "There's An AI For That via MCP: offerte con codice (search_deals) e tool nuovi, una volta al giorno"
+    "nota": "There's An AI For That via MCP: offerte con codice (search_deals) e tool nuovi, una volta al giorno",
+    "max_offerte": 8,
+    "max_novita": 7
   }
 ]

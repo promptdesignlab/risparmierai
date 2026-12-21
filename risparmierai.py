@@ -583,10 +583,11 @@ def raccogli_taaft(db, f):
                 trovati.append(("nuovo", t))
         except Exception as ex:
             log(f"TAAFT: ricerca '{q}' non riuscita ({ex})")
-    nuove, massimo = 0, int(f.get("max_voci", 15))
+    nuove, presi = 0, {"deal": 0, "nuovo": 0}
+    tetto = {"deal": int(f.get("max_offerte", 8)), "nuovo": int(f.get("max_novita", 7))}
     for genere, t in trovati:
-        if nuove >= massimo:
-            break
+        if presi[genere] >= tetto[genere]:
+            continue
         nome = t.get("name") or t.get("tool_name") or ""
         slug = t.get("slug") or t.get("tool_slug") or nome
         link = t.get("website_url") or t.get("url") or ""
@@ -600,6 +601,7 @@ def raccogli_taaft(db, f):
         osserva(db, f["nome"], nome, link, testo)
         if aggiungi_offerta(db, f["nome"], nome, link, testo, chiave=f"taaft:{slug}"):
             nuove += 1
+            presi[genere] += 1
     log(f"TAAFT: {len(trovati)} trovati, {nuove} nuovi in coda")
     return nuove
 
