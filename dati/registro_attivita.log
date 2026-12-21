@@ -953,3 +953,20 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-21 09:45:16  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-21 09:45:16  Pulsante pub su #509
 2026-12-21 10:10:58  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-21 10:39:56  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-21 10:45:08  Raccolta finita: 1 novità in coda
+2026-12-21 10:45:11  Scartata #519 'Elyx': La descrizione parla di design dentro il repository di codice, quindi lo strumento sembra pensato per sviluppatori e non è chiaro quanto possa servire a chi crea contenuti.
+2026-12-21 10:45:13  Scartata #520 'Tembo Bots': La descrizione parla di agenti IA che gestiscono QA e reperibilità (on-call), attività da team di sviluppo software, quindi non è uno strumento pensato per chi crea contenuti.
+2026-12-21 10:45:17  Bozza inviata #521 'Pitch MCP'
+2026-12-21 10:45:19  Scartata #522 'AgentWeb': La descrizione è troppo generica e tecnica ("action layer for agents") e non chiarisce a un creativo a cosa serva davvero, quindi sembra rivolta più agli sviluppatori.
+2026-12-21 10:45:24  Bozza inviata #523 'Koji'
+2026-12-21 10:45:29  Bozza inviata #524 'Descript Expand Frame & Erase'
+2026-12-21 10:45:30  Scartata #525 'CodeRabbit Secure': È uno strumento di sicurezza per il codice, pensato per sviluppatori, e dalla descrizione non si capisce nulla di utile a chi crea contenuti o lavora con testi, immagini, video o automazioni.
+2026-12-21 10:45:32  Scartata #526 'Foremerge': È uno strumento per sviluppatori che individua conflitti di codice tra modifiche parallele: non c'entra con creatività o produttività per creator, e dalla sola descrizione non emerge un'utilità per chi crea contenuti.
+2026-12-21 10:45:34  Scartata #527 'OpenWaka': La descrizione è troppo vaga: 'un dipendente IA per tutto il team' non dice quali compiti svolga, quindi non si capisce a cosa serva a un creator.
+2026-12-21 10:45:36  Scartata #528 'Gemini Helium': La descrizione è troppo generica: "IA più veloce per attività quotidiane e agenti paralleli" non chiarisce cosa fa lo strumento né a chi creatori potrebbe servire davvero.
+2026-12-21 10:46:34  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-21 10:46:34  Pulsante pub su #524
+2026-12-21 10:47:18  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-21 10:47:23  Bozza inviata #539 "TAAFT MCP: collega There's An AI For That a Claude o ChatGPT e chiedi direttamente nella chat quale strumento IA usare p"
+2026-12-21 11:04:15  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
