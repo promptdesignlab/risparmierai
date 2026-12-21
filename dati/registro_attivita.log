@@ -924,3 +924,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-21 07:44:01  Scartata #502 'EmbeddingGemma for Biomedicine': È un modello di embedding per il settore biomedico, pensato per sviluppatori e ricercatori, senza un'utilità concreta per chi crea contenuti o lavora con parole, immagini e video.
 2026-12-21 07:44:08  Bozza inviata #503 'Visby'
 2026-12-21 07:44:10  Scartata #504 'ZeroWork': Il tool è pensato soprattutto per scraping e generazione di lead, cioè attività B2B che le regole del canale escludono, anche se tocca i social media.
+2026-12-21 07:46:06  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-21 07:53:55  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-21 07:53:55  Pulsante pub su #501
