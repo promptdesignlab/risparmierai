@@ -1,26 +1,30 @@
-name: Diagnosi Telegram
+name: Diagnosi fonte
 on: workflow_dispatch
 jobs:
   d:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - env:
-          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: |
+      - run: |
           python3 - <<'P'
-          import os,json,urllib.request,sqlite3
-          b="https://api.telegram.org/bot"+os.environ["T"]+"/"
-          def c(m,d={}):
-              r=urllib.request.Request(b+m,json.dumps(d).encode(),{"Content-Type":"application/json"})
-              return json.load(urllib.request.urlopen(r,timeout=30))
-          w=c("getWebhookInfo")["result"]; print("webhook:", bool(w.get("url")), "pending:", w.get("pending_update_count"))
-          off=int(sqlite3.connect("dati/risparmierai.db").execute("select valore from stato where chiave='offset'").fetchone()[0])
-          print("offset db:", off)
-          u=c("getUpdates",{"offset":off,"timeout":0,"allowed_updates":["message","callback_query"]})
-          print("ok:",u.get("ok"),"aggiornamenti:",len(u.get("result",[])))
-          for x in u.get("result",[])[:20]:
-              k=[k for k in x if k!="update_id"]; print(x["update_id"],k,(x.get("callback_query") or {}).get("data"))
-          u2=c("getUpdates",{"offset":-5,"timeout":0})
-          print("ultimi:",[(x["update_id"],[k for k in x if k!="update_id"]) for x in u2.get("result",[])])
+          import json,urllib.request,re
+          UA={"User-Agent":"Mozilla/5.0 (Macintosh)"}
+          for u in ["https://theresanaiforthat.com/just-released/","https://theresanaiforthat.com/new/","https://theresanaiforthat.com/feed/","https://theresanaiforthat.com/rss/","https://theresanaiforthat.com/"]:
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=20); t=r.read().decode("utf-8","ignore")
+                  print("OK",r.status,u,len(t),re.findall(r'href="(/ai/[^"/]+/)"',t)[:5])
+              except Exception as e: print("ERR",u,e)
+          def mcp(metodo,params,sid=None,i=1):
+              h={"Content-Type":"application/json","Accept":"application/json, text/event-stream",**UA}
+              if sid: h["Mcp-Session-Id"]=sid
+              req=urllib.request.Request("https://theresanaiforthat.com/mcp/",json.dumps({"jsonrpc":"2.0","id":i,"method":metodo,"params":params}).encode(),h)
+              r=urllib.request.urlopen(req,timeout=30); body=r.read().decode(); 
+              return r.headers.get("Mcp-Session-Id"), body
+          try:
+              sid,b=mcp("initialize",{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"risparmierai","version":"1"}})
+              print("INIT",sid,b[:300])
+              h={"Content-Type":"application/json","Accept":"application/json, text/event-stream",**UA}
+              if sid: h["Mcp-Session-Id"]=sid
+              urllib.request.urlopen(urllib.request.Request("https://theresanaiforthat.com/mcp/",json.dumps({"jsonrpc":"2.0","method":"notifications/initialized"}).encode(),h),timeout=20)
+              _,b=mcp("tools/list",{},sid,2); print("TOOLS",b[:3000])
+          except Exception as e: print("MCP ERR",e)
           P
