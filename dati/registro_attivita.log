@@ -971,3 +971,17 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-21 10:47:23  Bozza inviata #539 "TAAFT MCP: collega There's An AI For That a Claude o ChatGPT e chiedi direttamente nella chat quale strumento IA usare p"
 2026-12-21 11:04:15  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-21 11:08:52  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-21 11:37:46  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-21 11:45:18  Riepilogo Offerte Macitynet: 193 prodotti, 63 adatti, 6 in coda
+2026-12-21 11:45:37  TAAFT: 70 trovati, 15 nuovi in coda
+2026-12-21 11:45:37  Raccolta finita: 23 novità in coda
+2026-12-21 11:45:43  Bozza inviata #529 'Readwise Books'
+2026-12-21 11:45:48  Bozza inviata #530 'Lomra'
+2026-12-21 11:45:49  Scartata #531 'Take Take Take': È un'app per giocare a scacchi e condividere i progressi: non riguarda IA, creatività o produttività, e non è utile a chi crea contenuti o lavora con parole, immagini, video o automazioni.
+2026-12-21 11:45:51  Scartata #532 'Supabase CLI v3': Supabase CLI è uno strumento per sviluppatori (database e backend, debug da terminale) e la descrizione non dice nulla di utile a chi crea contenuti.
+2026-12-21 11:45:55  Scartata #533 'G Cloud Mobile Backup Unlimited Storage Plan: 3-Year Subscription (74% discount)': L'offerta è un abbonamento triennale di backup per il telefono senza prezzo nel testo, e le informazioni sono contraddittorie: il titolo promette spazio illimitato mentre il link indica un piano da 1 TB. Non c'è abbastanza di concreto da raccontare a chi crea contenuti.
+2026-12-21 11:45:58  Scartata #534 'G Cloud Mobile Backup Unlimited Storage Plan: 3-Yr Subscription (53% discount)': Offerta poco chiara: il titolo parla di 3 anni con sconto del 53%, il link di 2 anni con sconto del 47%, e non ci sono prezzi. Il backup mobile con spazio 'illimitato' è inoltre un tema marginale per chi crea contenuti.
+2026-12-21 11:46:02  Scartata #535 'Lorien Cleaner: The Best Junk Cleaner for PC with Lifetime Access (33% discount)': È un pulitore generico per PC con descrizione puramente promozionale e senza dettagli concreti; il titolo e il link indicano sconti diversi (33% e 36%) e non c'è alcun prezzo, quindi l'offerta non è verificabile e il legame con il lavoro creativo è debole.
+2026-12-21 11:46:03  Scartata #536 'Troubleshooting Android Performance [Video] (75% discount)': Corso video per sviluppatori Android sulle prestazioni delle app: non riguarda creatori di contenuti, IA o produttività digitale.
+2026-12-21 11:46:06  Scartata #537 'Google Image SEO: Image Search & Higher Website Page Ranking (75% discount)': È un corso online sull'SEO delle immagini, non uno strumento software, e il testo è generico; inoltre lo sconto indicato nel titolo (75%) non corrisponde a quello del link (93%), quindi il dato non è affidabile.
+2026-12-21 11:46:12  Claude non ha risposto per #538: Risposta di Claude non leggibile: {"pubblicare": true, "motivo": "Software utile a chi
