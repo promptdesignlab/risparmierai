@@ -1046,3 +1046,7 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-21 17:47:56  Raccolta finita: 2 novità in coda
 2026-12-21 17:48:02  Bozza inviata #573 'ASUS Zenbook A16 con display OLED al minimo storico su Amazon: 881,8€ invece di 1499€'
 2026-12-21 17:48:07  Scartata #574 'Regali di Natale WiiM: quale scegliere per chi ama la musica, con codice sconto': È una guida ai regali musicali con dati concreti scarsi: il testo non dice quale prodotto è in offerta né cosa fa il codice TECHADCO, e uno streamer audio per l'ascolto domestico non è chiaramente uno strumento per chi crea o lavora.
+2026-12-21 17:51:45  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-21 17:52:28  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-21 17:52:28  Pulsante pub su #573
+2026-12-21 18:14:18  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
