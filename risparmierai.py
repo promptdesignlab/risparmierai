@@ -128,6 +128,16 @@ def apri_db():
             aggiornata  TEXT
         )""")
     db.execute("CREATE TABLE IF NOT EXISTS stato (chiave TEXT PRIMARY KEY, valore TEXT)")
+    # Lista personale: cose da tenere d'occhio per Federico (prototipo "RisparmierAI su misura")
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS osservati (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            richiesta TEXT, parole TEXT, attivo INTEGER DEFAULT 1, creata TEXT)""")
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS segnalazioni (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            osservato INTEGER, chiave TEXT UNIQUE, titolo TEXT, link TEXT, testo TEXT,
+            fonte TEXT, stato TEXT DEFAULT 'da_verificare', motivo TEXT, creata TEXT)""")
     db.commit()
     return db
 
@@ -309,6 +319,7 @@ def raccogli_amazon(db, f):
             log(f"Articolo non leggibile ({f['nome']}): {ex}")
             continue
         per_articolo.append((titolo, link, testo, asin, pagina))
+        osserva(db, f["nome"], titolo, link, testo)
         for a in asin:
             conta[a] = conta.get(a, 0) + 1  # in quanti articoli compare
     settimana = datetime.now().strftime("%G-%V")
@@ -326,6 +337,10 @@ def raccogli_amazon(db, f):
         buoni = {a: n for a, n in asin.items() if conta[a] < 3 or len(per_articolo) < 4}
         if not buoni:
             continue
+        if osservati_attivi(db) and (RE_RIEPILOGO.search(titolo) or len(buoni) >= 10):
+            for a_, nome_, sconto_ in prodotti_riepilogo(pagina, buoni):
+                osserva(db, f["nome"], nome_, f"https://www.amazon.it/dp/{a_}",
+                        f"{nome_}. In offerta su Amazon" + (f", sconto indicato {sconto_}%" if sconto_ else ""))
         if RE_RIEPILOGO.search(titolo) or len(buoni) >= 10:
             # riepilogo con tanti prodotti: preselezione e un'offerta per prodotto
             prodotti = [p for p in prodotti_riepilogo(pagina, buoni)
@@ -369,10 +384,115 @@ def raccogli_appsumo(db, f):
         if fine:
             pezzi.append(f"L'offerta scade il {fine}.")
         link = "https://appsumo.com" + (d.get("get_absolute_url") or f"/products/{d.get('slug')}/")
+        osserva(db, f["nome"], d.get("public_name", ""), link, " ".join(pezzi))
         if aggiungi_offerta(db, f["nome"], d.get("public_name", ""), link, " ".join(pezzi),
                             chiave=f"appsumo:{d.get('slug')}"):
             nuove += 1
     return nuove
+
+
+def leggi_json(testo):
+    trovato = re.search(r"\{.*\}", testo or "", re.S)
+    if not trovato:
+        raise ValueError(f"risposta non leggibile: {(testo or '')[:120]}")
+    return json.loads(trovato.group(0), strict=False)
+
+
+def chiedi_json(imp, sistema, richiesta, max_tokens=500):
+    corpo = {"model": imp["MODELLO"], "max_tokens": max_tokens, "system": sistema,
+             "messages": [{"role": "user", "content": richiesta}]}
+    risposta = json.loads(http(
+        "POST", imp["ANTHROPIC_API"].rstrip("/") + "/v1/messages", corpo,
+        {"x-api-key": imp["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"}, timeout=60))
+    return leggi_json("".join(b.get("text", "") for b in risposta.get("content", []) if b.get("type") == "text"))
+
+
+_osservati_cache = {"t": 0, "voci": []}
+
+
+def osservati_attivi(db):
+    if time.time() - _osservati_cache["t"] > 30:
+        _osservati_cache["voci"] = [(r["id"], r["richiesta"], json.loads(r["parole"] or "[]"))
+                                    for r in db.execute("SELECT * FROM osservati WHERE attivo=1")]
+        _osservati_cache["t"] = time.time()
+    return _osservati_cache["voci"]
+
+
+def osserva(db, fonte, titolo, link, testo):
+    """Primo filtro, veloce e gratis: l'offerta contiene una delle parole di una richiesta personale?"""
+    voci = osservati_attivi(db)
+    if not voci or not link:
+        return 0
+    tutto = f" {titolo} {testo} ".lower()
+    trovate = 0
+    for id_o, _, parole in voci:
+        if any(re.search(r"(?<![a-zà-ù])" + re.escape(p.lower()), tutto) for p in parole if p.strip()):
+            try:
+                db.execute("INSERT INTO segnalazioni (osservato, chiave, titolo, link, testo, fonte, creata) "
+                           "VALUES (?,?,?,?,?,?,?)",
+                           (id_o, f"{id_o}:{normalizza_link(link)}", titolo[:300], link, (testo or "")[:1500],
+                            fonte, adesso()))
+                trovate += 1
+            except sqlite3.IntegrityError:
+                pass
+    if trovate:
+        db.commit()
+    return trovate
+
+
+def aggiungi_osservato(imp, db, richiesta):
+    esito = chiedi_json(imp, (
+        "Aiuti a tenere d'occhio le offerte per una persona. Dalla sua richiesta ricava le parole "
+        "che, se compaiono nel titolo o nel testo di un'offerta italiana o inglese, la rendono un candidato. "
+        "Metti sinonimi, varianti, marche tipiche e la radice delle parole (es. 'trapan' per trapano/trapani). "
+        "Da 3 a 15 parole, minuscole, niente parole generiche come 'offerta' o 'sconto'. "
+        'Rispondi SOLO con JSON: {"parole": ["..."]}'), richiesta)
+    parole = [p.strip().lower() for p in esito.get("parole", []) if isinstance(p, str) and len(p.strip()) >= 3][:15]
+    cur = db.execute("INSERT INTO osservati (richiesta, parole, creata) VALUES (?,?,?)",
+                     (richiesta, json.dumps(parole, ensure_ascii=False), adesso()))
+    db.commit()
+    _osservati_cache["t"] = 0
+    # ripasso le offerte degli ultimi 3 giorni, così qualcosa può arrivare subito
+    limite = datetime.fromtimestamp(time.time() - 3 * 86400).isoformat(timespec="seconds")
+    for o in db.execute("SELECT * FROM offerte WHERE creata >= ?", (limite,)).fetchall():
+        osserva(db, o["fonte"], o["titolo"] or "", o["link"] or "", o["testo"] or "")
+    return cur.lastrowid, parole
+
+
+def lavora_segnalazioni(tg, imp, db):
+    """Secondo filtro con l'IA, poi messaggio privato a Federico. Link senza affiliazione: è per lui."""
+    ora = datetime.now().hour
+    if not (int(imp.get("ORA_INIZIO", 7)) <= ora < int(imp.get("ORA_FINE", 22))):
+        return
+    coda = db.execute(
+        "SELECT s.*, o.richiesta FROM segnalazioni s JOIN osservati o ON o.id = s.osservato "
+        "WHERE s.stato='da_verificare' AND o.attivo=1 ORDER BY s.id LIMIT 20").fetchall()
+    for s in coda:
+        try:
+            esito = chiedi_json(imp, (
+                "Controlli se un'offerta corrisponde davvero a quello che una persona sta cercando. "
+                "Sii severo: deve essere proprio il tipo di prodotto o servizio richiesto, e rispettare "
+                "eventuali limiti (prezzo massimo, marca, uso). Se il prezzo non si capisce dal testo e la "
+                "richiesta ha un limite di prezzo, va bene lo stesso ma dillo. "
+                'Rispondi SOLO con JSON: {"adatta": true/false, "perche": "una frase in italiano", '
+                '"prezzo": "il prezzo se è scritto nel testo, altrimenti vuoto"}'),
+                f"Richiesta: {s['richiesta']}\n\nOfferta: {s['titolo']}\nFonte: {s['fonte']}\n"
+                f"Link: {s['link']}\nTesto: {s['testo']}")
+        except Exception as ex:
+            log(f"Lista personale: controllo non riuscito per la segnalazione {s['id']} ({ex})")
+            continue
+        if not esito.get("adatta"):
+            db.execute("UPDATE segnalazioni SET stato='scartata', motivo=? WHERE id=?", (esito.get("perche", ""), s["id"]))
+            db.commit()
+            continue
+        righe = [f"🔎 <b>Per te</b> · {h(s['richiesta'])}", "", f"<b>{h(s['titolo'])}</b>", h(esito.get("perche"))]
+        if esito.get("prezzo"):
+            righe.append(f"💶 {h(esito['prezzo'])} (secondo la fonte, verifica al link)")
+        righe += ["", h(s["link"])]
+        tg.scrivi(imp["TELEGRAM_ADMIN_CHAT_ID"], "\n".join(righe), html_ok=True)
+        db.execute("UPDATE segnalazioni SET stato='inviata', motivo=? WHERE id=?", (esito.get("perche", ""), s["id"]))
+        db.commit()
+        log(f"Lista personale: inviata '{s['titolo'][:60]}' per «{s['richiesta']}»")
 
 
 GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
@@ -425,6 +545,7 @@ def raccogli(db, imp):
             log(f"Fonte non raggiungibile: {f.get('nome')} ({ex})")
             continue
         for titolo, link, testo, id_voce in voci[: int(f.get("max_voci", 30))]:
+            osserva(db, f["nome"], titolo, link, testo)
             if aggiungi_offerta(db, f["nome"], titolo, link, testo, chiave=f"{f['nome']}:{id_voce}"):
                 nuove += 1
     nuove += nuove_fisse
@@ -768,9 +889,37 @@ def gestisci_messaggio(tg, imp, db, m):
         tg.scrivi(chat, "Raccolgo adesso…")
         scrivi_stato(db, "ultima_raccolta", 0)
         return
+    if testo.startswith("/cerca"):
+        richiesta = testo[len("/cerca"):].strip()
+        if not richiesta:
+            tg.scrivi(chat, "Scrivi cosa tenere d'occhio, per esempio:\n/cerca un trapano avvitatore sotto i 100 euro")
+            return
+        id_o, parole = aggiungi_osservato(imp, db, richiesta)
+        trovate = db.execute("SELECT COUNT(*) FROM segnalazioni WHERE osservato=?", (id_o,)).fetchone()[0]
+        tg.scrivi(chat, f"Tengo d'occhio: {richiesta} (n. {id_o})\nParole che cerco: {', '.join(parole)}\n"
+                        + (f"Ho già {trovate} offerte recenti da controllare: ti scrivo se sono adatte."
+                           if trovate else "Ti scrivo appena trovo qualcosa di adatto."))
+        lavora_segnalazioni(tg, imp, db)
+        return
+    if testo.startswith("/lista"):
+        voci = db.execute("SELECT o.*, (SELECT COUNT(*) FROM segnalazioni s WHERE s.osservato=o.id "
+                          "AND s.stato='inviata') n FROM osservati o WHERE attivo=1").fetchall()
+        tg.scrivi(chat, "La tua lista:\n" + ("\n".join(f"{v['id']}. {v['richiesta']} ({v['n']} inviate)" for v in voci)
+                                            or "vuota. Aggiungi con /cerca") + "\n\nPer togliere: /togli numero")
+        return
+    if testo.startswith("/togli"):
+        n = testo[len("/togli"):].strip()
+        if n.isdigit() and db.execute("UPDATE osservati SET attivo=0 WHERE id=?", (int(n),)).rowcount:
+            db.commit()
+            _osservati_cache["t"] = 0
+            tg.scrivi(chat, f"Tolto il n. {n} dalla lista.")
+        else:
+            tg.scrivi(chat, "Non trovo quel numero. Guarda /lista")
+        return
     if testo.startswith("/start") or testo.startswith("/aiuto"):
         tg.scrivi(chat, "Comandi:\n/stato — quante offerte in coda, bozze, pubblicate\n"
-                        "/raccogli — controlla subito le fonti\n\n"
+                        "/raccogli — controlla subito le fonti\n"
+                        "/cerca cosa — tengo d'occhio un prodotto per te\n/lista — la tua lista\n/togli numero — togli dalla lista\n\n"
                         "Oppure inoltrami un'offerta (con il suo link): scrivo la bozza.")
         return
     # Offerta inoltrata o incollata: link + testo
@@ -839,6 +988,7 @@ def principale(una_volta=False, minuti=0):
                 scrivi_stato(db, "ultima_raccolta", time.time())
                 raccogli(db, imp)
                 lavora_coda(tg, imp, db)
+                lavora_segnalazioni(tg, imp, db)
             ascolta(tg, imp, db, attesa=2 if una_volta else 50)
         except (urllib.error.URLError, TimeoutError, ConnectionError) as ex:
             log(f"Rete non disponibile ({ex}), riprovo tra un minuto")
