@@ -495,6 +495,115 @@ def lavora_segnalazioni(tg, imp, db):
         log(f"Lista personale: inviata '{s['titolo'][:60]}' per «{s['richiesta']}»")
 
 
+class MCP:
+    """Client minimo per un server MCP via HTTP (JSON-RPC)."""
+    def __init__(self, url):
+        self.url, self.sid, self.n = url, None, 0
+        r = self._invia("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
+                                       "clientInfo": {"name": "risparmierai", "version": "1"}})
+        self._invia("notifications/initialized", None, notifica=True)
+
+    def _invia(self, metodo, params, notifica=False):
+        corpo = {"jsonrpc": "2.0", "method": metodo}
+        if params is not None:
+            corpo["params"] = params
+        if not notifica:
+            self.n += 1
+            corpo["id"] = self.n
+        h = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+             "User-Agent": "Mozilla/5.0 (Macintosh)"}
+        if self.sid:
+            h["Mcp-Session-Id"] = self.sid
+        req = urllib.request.Request(self.url, json.dumps(corpo).encode(), h, method="POST")
+        with urllib.request.urlopen(req, timeout=40, context=SSL) as r:
+            self.sid = r.headers.get("Mcp-Session-Id") or self.sid
+            testo = r.read().decode("utf-8", "ignore")
+        if notifica or not testo.strip():
+            return None
+        if "data:" in testo and not testo.lstrip().startswith("{"):
+            testo = "\n".join(l[5:].strip() for l in testo.splitlines() if l.startswith("data:"))
+        return json.loads(testo[testo.find("{"):])
+
+    def strumento(self, nome, argomenti):
+        r = self._invia("tools/call", {"name": nome, "arguments": argomenti})
+        res = (r or {}).get("result") or {}
+        if res.get("structuredContent"):
+            return res["structuredContent"]
+        for blocco in res.get("content", []):
+            if blocco.get("type") == "text":
+                try:
+                    return json.loads(blocco["text"])
+                except ValueError:
+                    pass
+        return {}
+
+
+def descrivi_deal(d):
+    if not isinstance(d, dict) or d.get("has_deal") is False:
+        return ""
+    pezzi = []
+    if d.get("discount_percent"):
+        pezzi.append(f"sconto del {d['discount_percent']:g}%")
+    if d.get("discount_amount"):
+        pezzi.append(f"sconto di {d['discount_amount']:g} $")
+    if d.get("credits_amount"):
+        pezzi.append(f"{d['credits_amount']:g} crediti in regalo")
+    if d.get("free_trial_days") or d.get("description_trial_days"):
+        pezzi.append(f"prova gratuita di {d.get('free_trial_days') or d.get('description_trial_days')} giorni")
+    if d.get("is_lifetime_plan"):
+        pezzi.append("piano a vita (paghi una volta)")
+    if d.get("code"):
+        pezzi.append(f"codice {d['code']}")
+    if d.get("applies_to"):
+        pezzi.append(f"vale per {d['applies_to']}")
+    if d.get("expires_at"):
+        pezzi.append(f"scade il {d['expires_at']}")
+    if d.get("terms"):
+        pezzi.append(f"condizioni: {d['terms']}")
+    return "Offerta TAAFT: " + ", ".join(pezzi) + "." if pezzi else ""
+
+
+def raccogli_taaft(db, f):
+    """TAAFT (There's An AI For That) via il suo server MCP: una volta al giorno offerte con codice e tool nuovi."""
+    oggi = datetime.now().strftime("%Y-%m-%d")
+    if leggi_stato(db, f"taaft:{f['nome']}") == oggi or datetime.now().hour < int(f.get("dalle_ore", 8)):
+        return 0
+    scrivi_stato(db, f"taaft:{f['nome']}", oggi)
+    mcp = MCP(f.get("url", "https://theresanaiforthat.com/mcp/"))
+    trovati = []
+    try:
+        risposta = mcp.strumento("search_deals", {"limit": 20})
+        for d in risposta.get("deals") or risposta.get("results") or risposta.get("tools") or []:
+            trovati.append(("deal", d))
+    except Exception as ex:
+        log(f"TAAFT: offerte non lette ({ex})")
+    for q in f.get("ricerche", []):
+        try:
+            for t in mcp.strumento("search_tools", {"query": q, "sort": "latest", "limit": 5}).get("tools", []):
+                trovati.append(("nuovo", t))
+        except Exception as ex:
+            log(f"TAAFT: ricerca '{q}' non riuscita ({ex})")
+    nuove, massimo = 0, int(f.get("max_voci", 15))
+    for genere, t in trovati:
+        if nuove >= massimo:
+            break
+        nome = t.get("name") or t.get("tool_name") or ""
+        slug = t.get("slug") or t.get("tool_slug") or nome
+        link = t.get("website_url") or t.get("url") or ""
+        if not nome or not link:
+            continue
+        deal = t.get("deal") if isinstance(t.get("deal"), dict) else (t if genere == "deal" else None)
+        testo = " ".join(x for x in [t.get("tagline") or t.get("description") or "",
+                                     f"Serve a: {t['task']}." if t.get("task") else "",
+                                     descrivi_deal(deal),
+                                     "Tool appena aggiunto al catalogo di There's An AI For That." if genere == "nuovo" else ""] if x)
+        osserva(db, f["nome"], nome, link, testo)
+        if aggiungi_offerta(db, f["nome"], nome, link, testo, chiave=f"taaft:{slug}"):
+            nuove += 1
+    log(f"TAAFT: {len(trovati)} trovati, {nuove} nuovi in coda")
+    return nuove
+
+
 GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
 TAGLI = [
     "parti da un problema concreto di chi crea contenuti",
@@ -536,6 +645,9 @@ def raccogli(db, imp):
         try:
             if f.get("tipo") == "offerte_amazon":
                 nuove += raccogli_amazon(db, f)
+                continue
+            if f.get("tipo") == "taaft":
+                nuove += raccogli_taaft(db, f)
                 continue
             if f.get("tipo") == "appsumo":
                 nuove += raccogli_appsumo(db, f)
@@ -613,6 +725,10 @@ SharewareOnSale propone software scontati o gratis: stesse regole, categoria "of
 9to5Toys App arriva in inglese e spesso raccoglie più app in un articolo: scegli UNA sola app, quella più utile
 a chi crea o lavora (non i giochi), e scrivi il post su quella; se sono solo giochi o app inutili, scarta.
 Scrivi sempre in italiano, anche quando la fonte è in inglese.
+
+TAAFT (There's An AI For That) porta due cose: offerte dei suoi partner con codice sconto, prova o crediti
+(categoria "offerta" o "gratis": riporta il codice nel testo così com'è, e la scadenza se c'è) e tool IA appena
+aggiunti al catalogo (categoria "novità", stesse regole di Product Hunt). Scrivi sempre in italiano.
 
 Le offerte Amazon (il link è un prodotto amazon.it) arrivano da siti italiani di offerte.
 Pubblicale solo se il prodotto serve a chi crea o lavora: computer, tablet, monitor, accessori,

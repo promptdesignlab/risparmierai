@@ -69,5 +69,26 @@
     "tipo": "offerte_amazon",
     "attiva": true,
     "max_voci": 15
+  },
+  {
+    "nome": "TAAFT",
+    "url": "https://theresanaiforthat.com/mcp/",
+    "tipo": "taaft",
+    "attiva": true,
+    "max_voci": 15,
+    "dalle_ore": 8,
+    "ricerche": [
+      "video editing",
+      "writing",
+      "image generation",
+      "voice and audio",
+      "presentations",
+      "design",
+      "social media content",
+      "productivity",
+      "automation",
+      "podcast"
+    ],
+    "nota": "There's An AI For That via MCP: offerte con codice (search_deals) e tool nuovi, una volta al giorno"
   }
 ]
