@@ -916,3 +916,11 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-21 06:19:51  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-21 06:43:29  Raccolta finita: 3 novità in coda
 2026-12-21 06:48:47  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-21 07:17:39  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-21 07:43:47  Raccolta finita: 0 novità in coda
+2026-12-21 07:43:51  Scartata #499 'Plutio': Plutio è un gestionale per freelance (CRM, preventivi, contratti, fatture e portale clienti) e non aiuta a creare contenuti, scrivere, fare marketing o automatizzare un lavoro creativo, quindi resta fuori dal target del canale.
+2026-12-21 07:43:53  Scartata #500 'Shadcn Studio': Shadcn Studio è una raccolta di componenti e template per sviluppatori React, non uno strumento per chi crea contenuti, scrive o fa marketing.
+2026-12-21 07:43:59  Bozza inviata #501 'SendFox'
+2026-12-21 07:44:01  Scartata #502 'EmbeddingGemma for Biomedicine': È un modello di embedding per il settore biomedico, pensato per sviluppatori e ricercatori, senza un'utilità concreta per chi crea contenuti o lavora con parole, immagini e video.
+2026-12-21 07:44:08  Bozza inviata #503 'Visby'
+2026-12-21 07:44:10  Scartata #504 'ZeroWork': Il tool è pensato soprattutto per scraping e generazione di lead, cioè attività B2B che le regole del canale escludono, anche se tocca i social media.
