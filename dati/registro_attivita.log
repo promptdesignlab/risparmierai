@@ -1050,3 +1050,9 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-21 17:52:28  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-21 17:52:28  Pulsante pub su #573
 2026-12-21 18:14:18  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-21 18:20:34  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-21 18:48:31  Raccolta finita: 4 novità in coda
+2026-12-21 18:48:33  Scartata #575 'Salute e sonno sotto controllo senza smartwatch, Oura Ring 5 al minimo storico': È un anello per il monitoraggio di sonno e salute, un prodotto che non rientra tra gli strumenti per chi crea o lavora previsti per le offerte Amazon.
+2026-12-21 18:48:35  Scartata #576 'Aetrix': È uno strumento di lead generation e outreach commerciale B2B, che le regole di RisparmierAI escludono.
+2026-12-21 18:48:42  Bozza inviata #577 'AI Automator (100% discount)'
+2026-12-21 18:48:45  Scartata #578 'CMF Watch 3 Pro su Amazon a 69€ è un acquisto imperdibile': È uno smartwatch pensato soprattutto per sport e fitness, una categoria che non rientra tra i prodotti per chi crea o lavora, e l'integrazione con ChatGPT non basta a renderlo uno strumento di lavoro.
