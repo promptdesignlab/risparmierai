@@ -1267,3 +1267,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-22 21:45:22  Pulsante pub su #673
 2026-12-22 21:59:52  Raccolta finita: 0 novità in coda
 2026-12-22 22:13:36  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 22:42:47  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 22:45:21  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-22 22:59:52  Raccolta finita: 0 novità in coda
