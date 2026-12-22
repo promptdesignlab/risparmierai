@@ -1131,3 +1131,18 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-22 09:55:24  Scartata #601 'Flowhow': La descrizione è troppo vaga: "context layer for how your company works" non chiarisce cosa faccia lo strumento né a chi serva.
 2026-12-22 09:55:29  Bozza inviata #602 'Claude Opus 5.6 and Sonnet 5.6'
 2026-12-22 10:13:23  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 10:42:15  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 10:54:50  Riepilogo Offerte Macitynet: 165 prodotti, 55 adatti, 6 in coda
+2026-12-22 10:54:56  Raccolta finita: 13 novità in coda
+2026-12-22 10:54:59  Scartata #603 'Muse Network by Meta': La descrizione parla di agenti IA che organizzano piani tra amici, un uso personale e sociale che non sembra utile a chi crea contenuti o lavora con strumenti digitali, e non si capisce bene cosa faccia davvero il prodotto.
+2026-12-22 10:55:01  Scartata #604 'String': Un marketplace dove agenti IA scambiano tra loro è un'infrastruttura pensata per sviluppatori e non ha un'utilità concreta per chi crea contenuti.
+2026-12-22 10:55:05  Bozza inviata #605 'Claude Opus 5.6'
+2026-12-22 10:55:08  Scartata #606 'tastelab': Lo strumento serve a scegliere schizzi di interfaccia per agenti di programmazione, quindi è rivolto principalmente a sviluppatori e non a chi crea contenuti.
+2026-12-22 10:55:10  Scartata #607 'Matty': La descrizione è troppo generica: non dice se Matty è legato all'IA o a strumenti utili a chi crea, e l'essere open source lo rende probabilmente pensato per un pubblico tecnico.
+2026-12-22 10:55:13  Scartata #608 'GPT-Ada': La descrizione è vaga e orientata a chip, codice e robot, quindi non è chiaro cosa farebbe per chi crea contenuti. Sembra uno strumento per sviluppatori e ingegneri, e non ci sono dettagli verificabili su accesso o uso.
+2026-12-22 10:55:18  Bozza inviata #609 'Eleven Lipsync'
+2026-12-22 10:55:23  Bozza inviata #610 'PitchPop'
+2026-12-22 10:55:26  Scartata #611 'Hinode': La descrizione parla di GPU cloud, un servizio di infrastruttura rivolto a sviluppatori e data scientist, e non dice nulla di utile a chi crea contenuti.
+2026-12-22 10:55:29  Bozza inviata #612 'Tidy Pane'
+2026-12-22 10:59:12  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-22 10:59:12  Pulsante pub su #609
