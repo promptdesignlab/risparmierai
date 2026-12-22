@@ -1174,3 +1174,16 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-22 12:56:33  Scartata #631 'FastestVPN Deal: A Lifetime For 10 Devices (93% discount)': Una VPN generica per la privacy su dieci dispositivi è tecnologia di consumo più che uno strumento per chi crea contenuti o lavora con IA, creatività o produttività, e il testo non riporta prezzi concreti.
 2026-12-22 12:56:35  Scartata #632 'iProVPN lifetime subscription (77% discount)': È un VPN generico per la privacy, non uno strumento pensato per chi crea contenuti, e nella segnalazione mancano prezzo e scadenza; inoltre lo sconto non è coerente (77% nel titolo, 93% nell'URL).
 2026-12-22 13:06:53  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 13:35:42  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 13:35:42  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-22 13:56:07  Raccolta finita: 0 novità in coda
+2026-12-22 13:56:14  Messa da parte #629 dopo due risposte non leggibili
+2026-12-22 13:56:15  Scartata #633 'Google Cloud Platform Administration (75% discount)': È un corso tecnico di amministrazione su Google Cloud rivolto a sistemisti e sviluppatori, non utile a chi crea contenuti. Inoltre il link punta a un'offerta con un nome diverso (una stazione meteo Arduino), quindi l'inserzione non è affidabile.
+2026-12-22 13:56:17  Scartata #634 'Google Cloud Platform Administration (75% discount)': È un corso su Google Cloud Platform per chi gestisce infrastrutture e deploy di applicazioni: tema tecnico da sviluppatori, lontano da IA, creatività e produttività per creator, e nel testo non ci sono prezzi verificabili.
+2026-12-22 13:56:25  Bozza inviata #635 'Utsumana'
+2026-12-22 13:56:27  Scartata #636 'SoterAI': È un firewall di sicurezza per sviluppatori (LLM, RAG, MCP tool e file .env), quindi non è utile a chi crea contenuti.
+2026-12-22 13:56:32  Bozza inviata #637 'monophone.app'
+2026-12-22 13:56:35  Scartata #638 'LFM3-DFlash2': È uno strumento tecnico per sviluppatori che fanno girare modelli linguistici in locale, con un beneficio poco visibile per chi crea contenuti.
+2026-12-22 13:56:43  Bozza inviata #639 'Suno Studio 2.1'
+2026-12-22 13:56:46  Bozza inviata #640 'Beats Solo Buds Auricolari wireless - Grigio tempesta | Auricolari e custodia magnetici,…'
+2026-12-22 13:56:51  Bozza inviata #641 'Beats Studio Buds + | Auricolari true wireless con cancellazione del rumore, compatibilità Apple e…'
