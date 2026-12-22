@@ -1147,3 +1147,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-22 10:59:12  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-22 10:59:12  Pulsante pub su #609
 2026-12-22 11:11:12  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 11:40:07  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 11:55:28  Raccolta finita: 5 novità in coda
+2026-12-22 11:55:33  Bozza inviata #613 'Call.md'
+2026-12-22 11:55:35  Scartata #614 'Rumio Assets': La descrizione è troppo tecnica e generica: non si capisce bene cosa faccia lo strumento per un creativo, e sembra rivolto a chi sviluppa simulazioni 3D.
+2026-12-22 11:55:36  Scartata #615 'Ample Computer': Lo strumento è un cloud pensato per gli agenti di programmazione: la descrizione è tecnica e rivolta a sviluppatori, senza un'utilità chiara per chi crea contenuti.
+2026-12-22 11:55:41  Bozza inviata #616 'Abralo'
+2026-12-22 11:55:44  Scartata #617 'Gainflow': La descrizione è troppo generica e sembra rivolta a chi costruisce agenti IA, quindi non è chiaro cosa cambi concretamente per chi crea contenuti.
+2026-12-22 11:55:50  Bozza inviata #618 'Tinct AI'
+2026-12-22 11:55:54  Bozza inviata #619 'Claude 3D Builds'
+2026-12-22 11:55:56  Scartata #620 'Shell': La descrizione è troppo generica ("software su misura per ogni azienda"), non si capisce cosa faccia lo strumento, e il nome "Shell" non corrisponde al link, che porta a Shopify. Non c'è nulla di utile per chi crea contenuti.
+2026-12-22 11:56:00  Bozza inviata #621 'rex-chat'
+2026-12-22 11:56:02  Scartata #622 'STACK': È un'infrastruttura per dare a degli agenti IA email, numero di telefono, computer cloud e wallet, quindi è rivolta soprattutto a sviluppatori e non è utile a chi crea contenuti.
