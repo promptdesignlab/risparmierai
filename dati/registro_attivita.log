@@ -1161,3 +1161,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-22 11:56:02  Scartata #622 'STACK': È un'infrastruttura per dare a degli agenti IA email, numero di telefono, computer cloud e wallet, quindi è rivolta soprattutto a sviluppatori e non è utile a chi crea contenuti.
 2026-12-22 12:09:07  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-22 12:25:58  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-22 12:38:11  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 12:56:00  Raccolta finita: 2 novità in coda
+2026-12-22 12:56:02  Scartata #623 'MotionUIKit': La descrizione è troppo vaga: non si capisce con chiarezza cosa faccia lo strumento né a chi serva, e sembra rivolto a design engineer e sviluppatori.
+2026-12-22 12:56:03  Scartata #624 'Recupra': Recupra serve a recuperare appuntamenti vuoti nelle cliniche, un uso B2B lontano da creatività, IA e produttività per creator.
+2026-12-22 12:56:08  Bozza inviata #625 'Kimi K3.2 Flash'
+2026-12-22 12:56:13  Bozza inviata #626 'Control: Remote Desktop'
+2026-12-22 12:56:18  Bozza inviata #627 'Logitech MX Master 3S, il mouse premium scende sotto i 70 euro'
+2026-12-22 12:56:20  Scartata #628 'UnHackMe 19.0': È un antimalware per Windows: utile in generale, ma non riguarda direttamente il lavoro creativo o la produttività di chi crea contenuti.
+2026-12-22 12:56:26  Claude non ha risposto per #629: Risposta di Claude non leggibile: 
+2026-12-22 12:56:29  Scartata #630 'AdGuard VPN Subscription Deal: 5 Years of Coverage (87% discount)': È una VPN di privacy generica, non uno strumento specifico per chi crea contenuti, e i dati sono contraddittori: il titolo dice sconto dell'87% e 5 anni, il link dice 72% e 1 anno, e nel testo non ci sono prezzi.
+2026-12-22 12:56:33  Scartata #631 'FastestVPN Deal: A Lifetime For 10 Devices (93% discount)': Una VPN generica per la privacy su dieci dispositivi è tecnologia di consumo più che uno strumento per chi crea contenuti o lavora con IA, creatività o produttività, e il testo non riporta prezzi concreti.
+2026-12-22 12:56:35  Scartata #632 'iProVPN lifetime subscription (77% discount)': È un VPN generico per la privacy, non uno strumento pensato per chi crea contenuti, e nella segnalazione mancano prezzo e scadenza; inoltre lo sconto non è coerente (77% nel titolo, 93% nell'URL).
