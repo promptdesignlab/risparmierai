@@ -1159,3 +1159,5 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-22 11:55:56  Scartata #620 'Shell': La descrizione è troppo generica ("software su misura per ogni azienda"), non si capisce cosa faccia lo strumento, e il nome "Shell" non corrisponde al link, che porta a Shopify. Non c'è nulla di utile per chi crea contenuti.
 2026-12-22 11:56:00  Bozza inviata #621 'rex-chat'
 2026-12-22 11:56:02  Scartata #622 'STACK': È un'infrastruttura per dare a degli agenti IA email, numero di telefono, computer cloud e wallet, quindi è rivolta soprattutto a sviluppatori e non è utile a chi crea contenuti.
+2026-12-22 12:09:07  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 12:25:58  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
