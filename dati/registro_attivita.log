@@ -1116,3 +1116,5 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-22 08:55:07  Scartata #590 'StartKit': StartKit è pensato per chi avvia una startup e costruisce prodotti, non per chi crea contenuti o lavora con parole, immagini, video e automazioni, quindi non rientra nel canale.
 2026-12-22 08:55:12  Bozza inviata #591 'KDP Folio'
 2026-12-22 08:55:17  Bozza inviata #592 'FoxLeaf'
+2026-12-22 09:15:43  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 09:19:56  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
