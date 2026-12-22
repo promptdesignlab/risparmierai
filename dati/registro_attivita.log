@@ -1118,3 +1118,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-22 08:55:17  Bozza inviata #592 'FoxLeaf'
 2026-12-22 09:15:43  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-22 09:19:56  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-22 09:44:43  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-22 09:54:53  Raccolta finita: 37 novità in coda
+2026-12-22 09:54:58  Bozza inviata #593 'Audibloom'
+2026-12-22 09:55:04  Bozza inviata #594 'fal'
+2026-12-22 09:55:08  Bozza inviata #595 'Seedeo AI Image Generator'
+2026-12-22 09:55:13  Bozza inviata #596 'Automateed'
+2026-12-22 09:55:18  Bozza inviata #597 'MojoMake - AI Image to Image Generator'
+2026-12-22 09:55:20  Scartata #598 'Prohostings': È un assistente IA per gestire case in affitto breve su Airbnb, un uso che non riguarda chi crea contenuti o lavora con parole, immagini, video e automazioni.
+2026-12-22 09:55:21  Scartata #599 'Straphanger': È un gioco quotidiano sulla metropolitana di New York, non uno strumento di IA, creatività o produttività per chi crea contenuti.
+2026-12-22 09:55:23  Scartata #600 'ox': Lo strumento trasforma una segnalazione di bug in una pull request, quindi è pensato per sviluppatori e non serve a chi crea contenuti.
+2026-12-22 09:55:24  Scartata #601 'Flowhow': La descrizione è troppo vaga: "context layer for how your company works" non chiarisce cosa faccia lo strumento né a chi serva.
+2026-12-22 09:55:29  Bozza inviata #602 'Claude Opus 5.6 and Sonnet 5.6'
