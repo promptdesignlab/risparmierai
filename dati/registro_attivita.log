@@ -1392,3 +1392,12 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-23 15:09:19  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-23 15:09:19  Pulsante pub su #726
 2026-12-23 15:32:16  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-23 16:01:16  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-23 16:03:48  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 16:06:38  Raccolta finita: 6 novità in coda
+2026-12-23 16:06:42  Bozza inviata #728 'edie'
+2026-12-23 16:06:44  Scartata #729 'GentleMail': La descrizione è di una riga e lo strumento sembra una piattaforma email open source da installare sul proprio account Cloudflare, quindi è pensata per chi sa configurare infrastrutture, non per un creativo che cerca un tool pronto all'uso.
+2026-12-23 16:06:46  Scartata #730 'Perplexity Search API': È un'API di ricerca pensata per sviluppatori che costruiscono agenti IA, quindi non è uno strumento utile a chi crea contenuti.
+2026-12-23 16:06:51  Bozza inviata #731 'Tabfall'
+2026-12-23 16:06:54  Bozza inviata #732 'Pubbles'
+2026-12-23 16:06:56  Scartata #733 'Mid-week iOS app deals and freebies: Disco Elysium, Trials of Mana, more': L'articolo elenca solo giochi per iOS (Disco Elysium, Trials of Mana, To the Moon, Old Man's Journey, Labyrinth City) e non c'è un'app utile a chi crea contenuti; le offerte hardware citate non sono il contenuto della segnalazione.
