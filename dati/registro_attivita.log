@@ -1341,3 +1341,9 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-23 10:04:21  Scartata #700 'Snugward': È uno strumento per sviluppatori che cerca chiavi API esposte sul Mac, non un'utilità per chi crea contenuti o lavora con testi, immagini e video.
 2026-12-23 10:04:22  Scartata #701 'Lelu': Lelu è pensato per chi sviluppa software con agenti di programmazione come Claude Code e Codex: la descrizione parla di guardrail per agenti di coding, quindi non serve a chi crea contenuti.
 2026-12-23 10:04:28  Bozza inviata #702 'Speechless'
+2026-12-23 10:14:50  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-23 10:24:05  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 10:26:21  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-23 10:26:21  Pulsante pub su #688
+2026-12-23 10:26:35  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-23 10:26:35  Pulsante pub su #702
