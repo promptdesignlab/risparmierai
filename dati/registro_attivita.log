@@ -1328,3 +1328,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-23 09:04:04  Scartata #692 'Bob': La descrizione è di una riga e non chiarisce a cosa serva davvero a chi crea: un motore 3D open-source pensato per essere guidato da agenti IA sembra rivolto soprattutto agli sviluppatori.
 2026-12-23 09:04:13  Bozza inviata #693 'Things MCP'
 2026-12-23 09:15:17  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 09:17:23  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
