@@ -1362,3 +1362,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-23 11:12:52  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-23 11:33:42  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-23 11:33:42  Pulsante pub su #712
+2026-12-23 11:41:49  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-23 12:04:41  Raccolta finita: 0 novità in coda
+2026-12-23 12:04:44  Scartata #713 'Pulse Browser': La descrizione è troppo generica (dice solo 'naviga con concentrazione' senza spiegare cosa fa davvero il browser) e il link punta a un prodotto diverso, RescueTime, quindi non è chiaro di cosa si tratti.
+2026-12-23 12:04:45  Scartata #714 'MockGo Jailbreak-Free iPhone GPS Location Spoofer Deal (49% discount)': Non riguarda IA, creatività o produttività: è un tool per falsificare la posizione GPS del telefono, con usi poco utili a chi crea contenuti e potenzialmente ambigui.
+2026-12-23 12:04:48  Scartata #715 'AdLock Ad Blocker lifetime subscription (94% discount)': AdLock è un blocco pubblicità generico per la navigazione di tutti i giorni, non uno strumento per creatori o per il lavoro creativo, e il dato dello sconto è incoerente (94% nel titolo, 60% nell'URL).
+2026-12-23 12:04:50  Scartata #716 'Familio Private Backup Platform lifetime subscription (55% discount)': È un servizio di backup e album di famiglia, non uno strumento per creatori o per la produttività professionale; inoltre il testo non indica prezzi e il titolo (55%) non coincide con l'URL (86%).
+2026-12-23 12:04:53  Scartata #717 'The Complete Raspberry Pi & Python Hacker Bundle (74% discount)': È un corso di programmazione con Python, Raspberry Pi e Arduino, rivolto a chi impara a programmare e non a creator; inoltre titolo e link indicano sconti diversi (74% e 97%) e nel testo non ci sono prezzi.
+2026-12-23 12:04:56  Scartata #718 'The All-In-One Raspberry Pi & Arduino Developer Bundle (83% discount)': È un pacchetto di corsi di programmazione su Raspberry Pi, Arduino, C++ e Linux, pensato più per sviluppatori e maker che per chi crea contenuti, e nel testo non ci sono prezzi né dettagli concreti.
+2026-12-23 12:05:01  Bozza inviata #719 'CopyShelf'
+2026-12-23 12:05:08  Bozza inviata #720 'Ashampoo COLOR #8'
+2026-12-23 12:05:10  Scartata #721 'Xiaomi TV FX Mini LED 75″ a 687,69€ su Amazon: sconto del 19%': È una TV da salotto con Fire TV e Game Boost, non un oggetto utile a chi crea o lavora come monitor, audio, luci o archiviazione.
+2026-12-23 12:05:14  Bozza inviata #722 'Caricabatterie Samsung 15W a 8,99€ su Amazon, super prezzo con cavo USB-C incluso'
