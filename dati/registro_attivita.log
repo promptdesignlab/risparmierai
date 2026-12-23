@@ -1329,3 +1329,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-23 09:04:13  Bozza inviata #693 'Things MCP'
 2026-12-23 09:15:17  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-23 09:17:23  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-23 09:46:08  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-23 10:04:00  Raccolta finita: 2 novità in coda
+2026-12-23 10:04:06  Bozza inviata #688 'NordVPN'
+2026-12-23 10:04:08  Scartata #694 'Axiom MCP': Dalla sola descrizione si capisce che è uno strumento di osservabilità di dati di macchina per sviluppatori e team operativi, quindi non è utile a chi crea contenuti.
+2026-12-23 10:04:12  Bozza inviata #695 'Playyy'
+2026-12-23 10:04:14  Scartata #696 'Browser use Permission Layer for agents': La descrizione è di una riga e lascia intuire solo un livello di permessi per agenti che usano il browser: è un'infrastruttura per sviluppatori, non uno strumento utile a chi crea contenuti.
+2026-12-23 10:04:16  Scartata #697 'Muse Glimmer 1.5': La descrizione parla di un modello per coding locale e agenti, quindi è pensato soprattutto per sviluppatori, e il link punta a una pagina di Meta AI che non corrisponde al titolo.
+2026-12-23 10:04:18  Scartata #698 'Statefold': È un servizio per far girare agenti di coding come Claude Code e Codex nel cloud, quindi pensato per sviluppatori e non utile a chi crea contenuti.
+2026-12-23 10:04:19  Scartata #699 'TraceX': TraceX è uno strumento di debug pensato per sviluppatori, quindi non è utile a chi crea contenuti o lavora con parole, immagini, video e automazioni.
+2026-12-23 10:04:21  Scartata #700 'Snugward': È uno strumento per sviluppatori che cerca chiavi API esposte sul Mac, non un'utilità per chi crea contenuti o lavora con testi, immagini e video.
+2026-12-23 10:04:22  Scartata #701 'Lelu': Lelu è pensato per chi sviluppa software con agenti di programmazione come Claude Code e Codex: la descrizione parla di guardrail per agenti di coding, quindi non serve a chi crea contenuti.
+2026-12-23 10:04:28  Bozza inviata #702 'Speechless'
