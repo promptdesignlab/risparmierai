@@ -1411,3 +1411,12 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-23 17:07:37  Bozza inviata #737 'TP-Link Archer NX200 Router 5G con Sim WiFi 6 AX1800 Dual Band Gigabit | Per Casa e Ufficio,…'
 2026-12-23 17:07:41  Bozza inviata #738 'Klighten 2 Pezzi Lampada LED Dimmerabile da tavolo senza fili Interni/Esterni, Ricaricabile Lampada…'
 2026-12-23 17:07:44  Scartata #739 'Samsung Galaxy A57 5G, 128GB, Awesome Gray [Versione Italiana] | 3 anni di Garanzia, Smartphone…': Lo smartphone generico non rientra nelle categorie hardware consentite (computer, tablet, monitor, audio, fotocamere, archiviazione, ufficio e simili) e la scheda non dice nulla di specifico per chi crea contenuti.
+2026-12-23 17:27:19  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-23 17:29:11  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 17:33:35  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 17:38:05  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 17:40:59  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 17:45:25  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 17:46:25  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 17:49:10  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 17:50:11  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
