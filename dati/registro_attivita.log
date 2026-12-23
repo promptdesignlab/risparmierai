@@ -1314,3 +1314,17 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-23 08:25:37  Pulsante pub su #683
 2026-12-23 08:25:41  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-23 08:25:41  Pulsante pub su #684
+2026-12-23 08:48:39  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-23 09:00:26  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-23 09:03:20  Raccolta finita: 31 novità in coda
+2026-12-23 09:03:27  Claude non ha risposto per #688: Risposta di Claude non leggibile: 
+2026-12-23 09:03:35  Bozza inviata #676 'Amazon Alexa Tablet 8 torna al super prezzo di 114€: sempre un BestBuy da divano'
+2026-12-23 09:03:39  Bozza inviata #685 'Sum Transcribe'
+2026-12-23 09:03:44  Bozza inviata #686 'Voice-Remover.com'
+2026-12-23 09:03:47  Bozza inviata #687 'PresentationsAI'
+2026-12-23 09:03:52  Bozza inviata #689 'Cherrypick'
+2026-12-23 09:04:00  Bozza inviata #690 'Osaurus for iPhone and iPad'
+2026-12-23 09:04:02  Scartata #691 'Mistral 5': La descrizione parla di modelli per carichi di lavoro agentici e di programmazione, quindi è pensata per sviluppatori e non per chi crea contenuti; inoltre il titolo "Mistral 5" non corrisponde al link, che rimanda a "mistral-7b".
+2026-12-23 09:04:04  Scartata #692 'Bob': La descrizione è di una riga e non chiarisce a cosa serva davvero a chi crea: un motore 3D open-source pensato per essere guidato da agenti IA sembra rivolto soprattutto agli sviluppatori.
+2026-12-23 09:04:13  Bozza inviata #693 'Things MCP'
+2026-12-23 09:15:17  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
