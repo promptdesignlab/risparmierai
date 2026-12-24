@@ -1592,3 +1592,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-24 20:18:13  Raccolta finita: 0 novità in coda
 2026-12-24 20:21:51  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-24 20:31:07  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-24 20:50:53  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-24 21:18:40  Raccolta finita: 1 novità in coda
+2026-12-24 21:18:47  Bozza inviata #784 'ImgSlim AI (100% discount)'
