@@ -1543,3 +1543,9 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-24 12:40:17  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-24 12:41:09  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-24 12:53:12  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-24 13:09:03  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-24 13:15:07  Raccolta finita: 2 novità in coda
+2026-12-24 13:15:12  Bozza inviata #781 'Le cuffie Over Ear Beats 360 a 250€ su Amazon: sconto di 100€ a tre mesi dal lancio'
+2026-12-24 13:15:14  Scartata #782 'ECOVACS X11S OmniCyclone scende a 699€ su Amazon, sconto del 30%': È un robot aspirapolvere per la casa, che non rientra tra gli acquisti utili a chi crea o lavora (computer, audio, luci, archiviazione, ufficio e simili).
+2026-12-24 13:35:12  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-24 13:35:12  Pulsante pub su #781
