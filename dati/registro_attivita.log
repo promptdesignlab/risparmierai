@@ -1502,3 +1502,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-24 08:14:47  Bozza inviata #755 'Design'
 2026-12-24 08:14:53  Bozza inviata #756 'AIDesign'
 2026-12-24 08:21:53  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-24 08:50:39  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-24 09:14:28  Raccolta finita: 20 novità in coda
+2026-12-24 09:14:30  Scartata #757 'git.gp': È un gioco che trasforma i commit GitHub in una corsa, quindi interessa soprattutto gli sviluppatori e non offre una novità utile a chi crea contenuti.
+2026-12-24 09:14:33  Bozza inviata #758 'ChatGPT Dot for Meetings'
+2026-12-24 09:14:35  Scartata #759 'Skylight': La descrizione dice solo che è un'isola open source per Windows, Mac e Linux, senza spiegare cosa fa né a cosa serve a chi crea contenuti.
+2026-12-24 09:14:39  Bozza inviata #760 'Clips Collect'
+2026-12-24 09:14:44  Bozza inviata #761 'Roblox Build'
+2026-12-24 09:14:49  Bozza inviata #762 'Stream My Drone'
+2026-12-24 09:14:54  Bozza inviata #763 'Prismfold'
+2026-12-24 09:14:56  Scartata #764 'Flights by The Weather Channel': È un'app di monitoraggio voli per viaggiatori, non uno strumento di IA, creatività o produttività, e la descrizione è troppo generica per capire cosa offre a chi crea contenuti.
+2026-12-24 09:14:58  Scartata #765 'n8n Werk': È uno strumento per sviluppatori (agenti di programmazione e bot in un workspace open source) e dalla descrizione non si capisce un'utilità concreta per chi crea contenuti.
+2026-12-24 09:14:59  Scartata #766 'Railway Express': Lo strumento serve a sviluppatori per clonare l'infrastruttura cloud degli agenti di coding, quindi non riguarda chi crea contenuti e la descrizione non spiega un uso utile per un creativo.
