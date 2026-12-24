@@ -1576,3 +1576,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-24 17:24:08  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-24 17:25:10  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-24 17:28:57  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-24 17:57:52  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-24 18:17:16  Raccolta finita: 1 novità in coda
+2026-12-24 18:17:22  Bozza inviata #783 'Ray-Ban Meta Gen 3 Aviator a 385,64€: bomba Amazon con quasi 150€ di sconto'
