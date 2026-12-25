@@ -1660,3 +1660,19 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-25 09:43:03  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-25 09:43:03  Pulsante pub su #802
 2026-12-25 09:50:55  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-25 10:19:43  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-25 10:23:11  Raccolta finita: 1 novità in coda
+2026-12-25 10:23:17  Bozza inviata #793 'Kajabi'
+2026-12-25 10:23:23  Bozza inviata #795 'Key Weave'
+2026-12-25 10:23:24  Scartata #803 'LangChain raven-1': Lo strumento valuta le traiettorie degli agenti IA, un tema tecnico pensato per chi sviluppa agenti e non per creativi o professionisti dei contenuti.
+2026-12-25 10:23:27  Scartata #804 'Neutrino-2': La descrizione dice solo che è un modello di ragionamento compresso in 4,8 GB, senza spiegare a cosa serve a chi crea; è un'informazione tecnica rivolta più a sviluppatori che a creativi.
+2026-12-25 10:23:28  Scartata #805 'Vercel Drives': È uno strumento di infrastruttura per sviluppatori che costruiscono agenti IA, non un tool utile a chi crea contenuti.
+2026-12-25 10:23:34  Bozza inviata #806 'Sound Generation in ChatGPT and Codex'
+2026-12-25 10:23:39  Bozza inviata #807 'Comilla'
+2026-12-25 10:23:44  Bozza inviata #808 'Pop Site'
+2026-12-25 10:23:47  Scartata #809 'Airgen': La descrizione è troppo generica: non si capisce quale lavoro concreto farebbero questi agenti per chi crea contenuti, e il riferimento al cloud proprio suggerisce un uso da sviluppatori o aziende.
+2026-12-25 10:23:51  Scartata #810 'RealVPN lifetime subscription (83% discount)': Un VPN a vita è tech per la privacy, ma non è chiaro cosa offra davvero, il testo è vago (promette anche 'accesso gratuito a Internet') e il dato sullo sconto non torna: il titolo dice 83%, il link 92%. Meglio non segnalarlo a chi si fida di noi.
+2026-12-25 10:29:28  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-25 10:29:28  Pulsante pub su #793
+2026-12-25 10:29:37  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-25 10:29:37  Pulsante pub su #806
