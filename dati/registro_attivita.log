@@ -1837,3 +1837,7 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-26 18:32:58  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-26 18:33:58  Raccolta finita: 1 novità in coda
 2026-12-26 18:34:04  Bozza inviata #843 'Il monitor ASUS ROG Strix OLED a 688,49€: minimo storico su Amazon al 27%'
+2026-12-26 19:02:04  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-26 19:04:43  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-26 19:06:34  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-26 19:08:25  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
