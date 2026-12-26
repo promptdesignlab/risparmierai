@@ -1738,3 +1738,7 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-26 01:14:29  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-26 01:28:03  Raccolta finita: 0 novità in coda
 2026-12-26 01:43:24  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-26 02:12:13  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-26 02:12:30  Rete non disponibile (HTTP Error 502: Bad Gateway), riprovo tra un minuto
+2026-12-26 02:14:36  Rete non disponibile (The read operation timed out), riprovo tra un minuto
+2026-12-26 02:28:20  Raccolta finita: 0 novità in coda
