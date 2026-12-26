@@ -1775,3 +1775,21 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-26 08:31:35  Scartata #825 'OHarness': La descrizione è una sola riga e usa un linguaggio da sviluppatori (un 'agent harness' indipendente dal modello): non si capisce cosa ottenga concretamente chi crea contenuti.
 2026-12-26 08:31:39  Bozza inviata #826 'OnePress'
 2026-12-26 08:57:11  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-26 09:26:01  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-26 09:31:09  Raccolta finita: 14 novità in coda
+2026-12-26 09:31:12  Scartata #827 'SolidCraft': È un CAD 3D open source pensato soprattutto per chi scrive codice e usa agenti di programmazione, quindi troppo tecnico e lontano dal pubblico creativo del canale.
+2026-12-26 09:31:16  Bozza inviata #828 'Google Flow Agent'
+2026-12-26 09:31:18  Scartata #829 'Google Stitch Skills': Lo strumento è pensato per chi usa agenti di coding, quindi è rivolto soprattutto a sviluppatori, e dalla sola descrizione non si capisce quale vantaggio concreto avrebbe un creativo.
+2026-12-26 09:31:20  Scartata #830 'Vercel Racing Club': È un gioco di corse tra guidatori addestrati da IA, senza un'utilità chiara per chi crea contenuti o lavora con la produttività, e dalla descrizione non si capisce bene cosa offra davvero.
+2026-12-26 09:31:21  Scartata #831 'GPT-6.2 Cyber': È uno strumento di sicurezza informatica per analizzare exploit, patch e binari, quindi rivolto a sviluppatori e security specialist, non a chi crea contenuti. Inoltre la descrizione è troppo vaga per capire cosa faccia davvero.
+2026-12-26 09:31:26  Bozza inviata #832 'Figma for ChatGPT'
+2026-12-26 09:31:27  Scartata #833 'Loglane': È uno strumento di osservabilità OpenTelemetry pensato per sviluppatori: dalla descrizione non si capisce un'utilità concreta per chi crea contenuti.
+2026-12-26 09:31:33  Bozza inviata #834 'Second Brain for AI 4.2'
+2026-12-26 09:31:34  Scartata #835 'ThinkRail': È un IDE agentico, cioè uno strumento per sviluppatori, e la descrizione non dice nulla di utile a chi crea contenuti o lavora con testi, immagini, video o automazioni.
+2026-12-26 09:31:41  Bozza inviata #836 'G Cloud Mobile Backup Unlimited Storage Plan: 3-Yr Subscription (53% discount)'
+2026-12-26 09:50:56  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-26 09:50:56  Pulsante pub su #818
+2026-12-26 09:50:59  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-26 09:50:59  Pulsante pub su #819
+2026-12-26 09:51:15  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-26 09:51:15  Pulsante pub su #828
