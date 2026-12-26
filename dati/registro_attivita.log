@@ -1849,3 +1849,5 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-26 20:27:49  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-26 20:34:36  Raccolta finita: 1 novità in coda
 2026-12-26 20:34:38  Scartata #844 'Nordic Sweater Watch Face (70% discount)': È un quadrante per orologio, senza un'utilità concreta per chi crea contenuti o lavora con IA e produttività, e il testo non dice nulla di preciso sul prodotto.
+2026-12-26 20:56:42  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-26 21:20:22  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
