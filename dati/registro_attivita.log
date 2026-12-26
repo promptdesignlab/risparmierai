@@ -1801,3 +1801,7 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-26 10:31:29  Scartata #839 'The Web Development for Beginners Bundle (62% discount)': Il link punta a un'offerta AARP non correlata al bundle di web development, quindi la segnalazione è incoerente e potenzialmente sospetta; inoltre il contenuto è un corso generico di programmazione, poco legato a IA, creatività o strumenti per creator.
 2026-12-26 10:31:32  Scartata #840 'The A to Z Artificial Intelligence eBook Bundle (93% discount)': La descrizione è generica e non elenca i titoli dei 10 ebook né il prezzo finale. Il taglio 'AI e programmazione' sembra orientato a chi sviluppa, quindi non è chiaro quanto serva a chi crea contenuti.
 2026-12-26 10:31:34  Scartata #841 'HT Parental Controls 26.10.28': È un software di controllo parentale, che non riguarda IA, creatività né produttività per chi crea contenuti.
+2026-12-26 10:52:07  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-26 11:01:13  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-26 11:01:13  Pulsante pub su #838
+2026-12-26 11:13:03  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
