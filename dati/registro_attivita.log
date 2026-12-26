@@ -1774,3 +1774,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-26 08:31:32  Bozza inviata #824 'docAnalyzer'
 2026-12-26 08:31:35  Scartata #825 'OHarness': La descrizione è una sola riga e usa un linguaggio da sviluppatori (un 'agent harness' indipendente dal modello): non si capisce cosa ottenga concretamente chi crea contenuti.
 2026-12-26 08:31:39  Bozza inviata #826 'OnePress'
+2026-12-26 08:57:11  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
