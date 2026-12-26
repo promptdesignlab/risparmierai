@@ -1762,3 +1762,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-26 07:59:45  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-26 08:20:49  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-26 08:23:33  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-26 08:28:11  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-26 08:31:02  TAAFT: 70 trovati, 7 nuovi in coda
+2026-12-26 08:31:02  Raccolta finita: 9 novità in coda
+2026-12-26 08:31:08  Bozza inviata #818 'ASUS ROG Pelta a 79,99€ su Amazon: super minimo storico per le cuffie gaming'
+2026-12-26 08:31:12  Bozza inviata #819 'Lenovo Idea Tab Pro Gen 2 al minimo storico su Amazon: ben 13 pollici per studio e lavoro'
+2026-12-26 08:31:17  Bozza inviata #820 'Character Turnaround AI'
+2026-12-26 08:31:19  Scartata #821 'Flirtune APP': È un generatore di foto per profili di incontri: utile a poche persone e non legato al lavoro creativo o alla produttività, quindi non rientra nel canale.
+2026-12-26 08:31:23  Bozza inviata #822 'BeePOP'
+2026-12-26 08:31:27  Bozza inviata #823 'Viyou AI'
+2026-12-26 08:31:32  Bozza inviata #824 'docAnalyzer'
+2026-12-26 08:31:35  Scartata #825 'OHarness': La descrizione è una sola riga e usa un linguaggio da sviluppatori (un 'agent harness' indipendente dal modello): non si capisce cosa ottenga concretamente chi crea contenuti.
+2026-12-26 08:31:39  Bozza inviata #826 'OnePress'
