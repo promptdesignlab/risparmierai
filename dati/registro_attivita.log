@@ -1915,3 +1915,18 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-27 09:57:50  Pulsante pub su #861
 2026-12-27 09:57:54  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-27 09:57:54  Pulsante pub su #862
+2026-12-27 10:24:17  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-27 10:37:48  Raccolta finita: 1 novità in coda
+2026-12-27 10:37:53  Scartata #863 'Hy4.1-flash': È un modello pensato soprattutto per sviluppatori (si capisce solo che è un'IA da integrare, non uno strumento da usare), e titolo e link non coincidono (Hy4.1-flash nel titolo, hunyuan-a13b nel link), quindi la segnalazione è troppo vaga per fidarsi.
+2026-12-27 10:37:54  Scartata #864 'Product Hunt Wrapped 2026': È un riepilogo personale dell'attività su Product Hunt, non uno strumento utile a chi crea contenuti, e la descrizione non offre nulla di concreto da provare.
+2026-12-27 10:38:01  Claude non ha risposto per #865: Risposta di Claude non leggibile: 
+2026-12-27 10:38:08  Bozza inviata #866 'Password Boss Premium lifetime subscription [5 Devices] (66% discount)'
+2026-12-27 10:38:11  Scartata #867 'RoboKiller Spam Call & Text Blocker Deal (49% discount)': Il blocco delle chiamate spam è un servizio generico per il telefono, non un tool per creator o produttività digitale, e i dati sullo sconto sono contraddittori (49% nel titolo, 24% nell'indirizzo) senza prezzi verificabili.
+2026-12-27 10:38:15  Scartata #868 'Clario All-in-One Privacy & Security App: 1-Yr Subscription (45% discount)': È un pacchetto generico di VPN, antivirus e protezione dei dati, non uno strumento pensato per chi crea contenuti o lavora con IA e produttività, e nel testo non ci sono prezzi.
+2026-12-27 10:38:18  Scartata #869 'An Entire MBA in 1 Course Ft. Chris Haroun [$14.99] (86% discount)': Il corso è di formazione in business e management, non riguarda IA, creatività, produttività digitale o tech per creator, quindi resta fuori dal canale.
+2026-12-27 10:38:21  Scartata #870 'Windscribe Pro VPN 3-Year Subscription Deal (61% discount)': Un abbonamento VPN generico riguarda la privacy e la sicurezza della navigazione, non l'IA, la creatività o la produttività, e la fonte riporta anche due sconti diversi (61% nel titolo, 57% nell'URL).
+2026-12-27 10:38:25  Bozza inviata #871 'Bose, il diffusore con AirPlay e audio tridimensionale è in super offerta'
+2026-12-27 10:41:08  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-27 10:41:08  Pulsante pub su #866
+2026-12-27 10:41:11  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-27 10:41:11  Pulsante pub su #871
