@@ -1968,3 +1968,7 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-27 20:00:17  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-27 20:06:19  Raccolta finita: 1 novità in coda
 2026-12-27 20:06:21  Scartata #873 'Dopo il panettone arriva il momento della verità: la bilancia Rowenta costa 12 euro': La bilancia da bagno Rowenta non riguarda IA, creatività, produttività digitale o tecnologia per creator, quindi non rientra nei contenuti del canale.
+2026-12-27 20:29:15  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-27 20:31:00  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-27 20:43:50  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-27 20:53:21  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
