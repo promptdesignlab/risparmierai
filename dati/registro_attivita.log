@@ -1897,3 +1897,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-27 08:37:39  Scartata #850 'Aident Loadout': La descrizione è troppo vaga e sembra rivolta a sviluppatori che integrano agenti IA: non si capisce cosa faccia concretamente né perché un creativo dovrebbe usarlo.
 2026-12-27 08:37:44  Bozza inviata #851 'Prosed AI'
 2026-12-27 08:37:47  Bozza inviata #852 'Trymusic AI Song Generator'
+2026-12-27 08:57:23  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
