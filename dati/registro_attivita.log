@@ -1898,3 +1898,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-27 08:37:44  Bozza inviata #851 'Prosed AI'
 2026-12-27 08:37:47  Bozza inviata #852 'Trymusic AI Song Generator'
 2026-12-27 08:57:23  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-27 09:26:14  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-27 09:37:18  Raccolta finita: 18 novità in coda
+2026-12-27 09:37:20  Scartata #853 'Reverse API Engineer': Lo strumento genera client API tipizzati a partire dai siti web, quindi è pensato per sviluppatori e non è utile a chi crea contenuti.
+2026-12-27 09:37:23  Scartata #854 'KineForge Walker': È una demo di simulazione robotica nel browser, interessante ma pensata più per curiosi di robotica o sviluppatori di reinforcement learning che per chi crea contenuti, quindi non ha un'utilità concreta per il nostro pubblico.
+2026-12-27 09:37:25  Scartata #855 'Blood Browser': È un browser headless pensato per sviluppatori e automazioni tecniche, senza un'utilità concreta per chi crea contenuti; la descrizione è anche troppo scarna per capire a cosa serva davvero.
+2026-12-27 09:37:31  Bozza inviata #856 'Canva Dream Lab'
+2026-12-27 09:37:35  Scartata #857 'Tower of HN': Si capisce cosa fa (ascoltare i commenti di Hacker News), ma è più una curiosità per frequentatori di HN che uno strumento utile a chi crea contenuti o lavora con IA e produttività.
+2026-12-27 09:37:37  Scartata #858 'whatthefuck.in': La descrizione è troppo vaga: non si capisce cosa faccia lo strumento né se sia utile a chi crea o lavora con IA e produttività.
+2026-12-27 09:37:38  Scartata #859 'T3 Code v0.1.18': È uno strumento per sviluppatori che fa girare agenti di programmazione: non c'entra con creatività, scrittura, video o produttività per creator.
+2026-12-27 09:37:45  Bozza inviata #860 'Learning Loop Lab'
+2026-12-27 09:37:50  Bozza inviata #861 'Traversal: Remote Desktop'
+2026-12-27 09:37:55  Bozza inviata #862 'ElevenLabs Voice Design v4'
