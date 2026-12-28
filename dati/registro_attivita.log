@@ -2110,3 +2110,7 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-28 20:20:52  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-28 20:33:23  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-28 20:46:04  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-28 21:02:32  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-28 21:16:11  Raccolta finita: 2 novità in coda
+2026-12-28 21:16:18  Bozza inviata #916 'ASUS TUF Gaming VG257Q5A a 82,70€: monitor 200Hz al minimo storico su Amazon'
+2026-12-28 21:16:24  Claude non ha risposto per #917: Risposta di Claude non leggibile: 
