@@ -2034,3 +2034,14 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-28 09:21:34  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-28 09:21:34  Pulsante pub su #880
 2026-12-28 09:29:23  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-28 09:58:25  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-28 10:12:04  Raccolta finita: 1 novità in coda
+2026-12-28 10:12:07  Scartata #890 'AI Engineering from Scratch': È un percorso tecnico pensato per sviluppatori e ingegneri ML (reti neurali e IA in produzione), poco utile a chi crea contenuti e lavora con parole, immagini o video.
+2026-12-28 10:12:10  Scartata #891 'World Model for Agentic Commerce': Lo strumento serve a testare il checkout di negozi online con agenti IA, quindi è pensato per team e-commerce e sviluppatori, non per chi crea contenuti; la descrizione è anche troppo scarna per capire a chi possa servire davvero.
+2026-12-28 10:12:14  Scartata #892 'visiongrep': La descrizione è troppo poco chiara per un creativo: sembra uno strumento per sviluppatori che costruiscono agenti IA, più che qualcosa di utile a chi lavora con immagini e contenuti.
+2026-12-28 10:12:17  Scartata #893 'HotSpot Shield VPN Premium: 3-Yr Subscription (80% discount)': È un VPN consumer per navigare e vedere contenuti in streaming: non è uno strumento di produttività o di lavoro per creator, e nel testo manca il prezzo finale.
+2026-12-28 10:12:19  Scartata #894 'RoboKiller Spam Call & Text Blocker Deal (49% discount)': Il bloccatore di chiamate spam non riguarda IA, creatività o produttività per creator, e nel testo mancano prezzi concreti. Inoltre lo sconto indicato nel titolo (49%) non coincide con quello nel link (41%).
+2026-12-28 10:12:22  Scartata #895 'Surfshark One: VPN, Antivirus, Search, & Alert [2-Yr Subscription] (78% discount)': Un bundle VPN e antivirus per la privacy non è uno strumento per creare contenuti o per la produttività creativa, e nel testo non ci sono prezzi certi.
+2026-12-28 10:12:25  Scartata #896 'The Electrical Engineers Power Systems Bootcamp Bundle (75% discount)': Il bundle è rivolto a ingegneri elettrici e ai sistemi di potenza (ETAP, analisi di reti elettriche), quindi non riguarda chi crea contenuti o lavora con IA, creatività e produttività digitale. Inoltre titolo e link riportano sconti diversi (75% e 97%), quindi il dato non è affidabile.
+2026-12-28 10:12:26  Scartata #897 'The Build Your Custom Home Workout & Nutrition Plan Bundle  (83% discount)': È un corso di fitness e alimentazione a casa, non riguarda IA, creatività, produttività digitale o tech per creator.
+2026-12-28 10:12:32  Bozza inviata #898 'iDealshare VideoGo (Win&Mac) 6.8.2'
