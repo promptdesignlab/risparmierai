@@ -2216,3 +2216,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-29 11:22:11  Bozza inviata #953 'Nuko'
 2026-12-29 11:22:12  Scartata #954 'Andromedus': È un database realtime open source pensato per sviluppatori TypeScript: non si capisce un'utilità concreta per chi crea contenuti o lavora con parole, immagini, video o automazioni.
 2026-12-29 11:22:14  Scartata #955 'Latte': Latte mette in coda sessioni di Claude Code, che è uno strumento per sviluppatori, e la descrizione non dice nulla di utile a chi crea contenuti.
+2026-12-29 11:27:29  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
