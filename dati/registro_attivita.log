@@ -2260,3 +2260,5 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-29 20:07:40  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-29 20:24:34  Raccolta finita: 1 novità in coda
 2026-12-29 20:24:36  Scartata #969 'HUAWEI WATCH GT 7 scende al minimo storico in due colorazioni su Amazon': Smartwatch pensato soprattutto per lo sport outdoor: non rientra nelle categorie hardware per chi crea o lavora e non ha legami con l'IA.
+2026-12-29 20:36:37  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-29 20:45:06  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
