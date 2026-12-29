@@ -2168,3 +2168,20 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-29 08:31:54  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-29 08:31:54  Pulsante pub su #925
 2026-12-29 08:34:43  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-29 09:03:36  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-29 09:15:24  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-29 09:20:48  Raccolta finita: 22 novità in coda
+2026-12-29 09:20:51  Scartata #928 'Invofox Field Provenance': La descrizione è una sola riga e parla di estrazione di dati da documenti con tracciamento della provenienza, un uso B2B e tecnico che non si capisce essere utile a chi crea contenuti.
+2026-12-29 09:20:52  Scartata #929 'Poolside Desktop Assistant': È uno strumento per far girare più agenti di programmazione, quindi pensato per sviluppatori e non utile a chi crea contenuti o lavora con testi, immagini e video.
+2026-12-29 09:20:54  Scartata #930 'Vessel': Vessel è un framework React pensato per sviluppatori, quindi non è utile a chi crea contenuti o lavora con parole, immagini, video e automazioni.
+2026-12-29 09:20:59  Bozza inviata #931 'Geulsoe'
+2026-12-29 09:21:00  Scartata #932 'Step Code': È un agente di programmazione per attività lunghe, pensato per sviluppatori, e non è utile a chi crea contenuti.
+2026-12-29 09:21:05  Bozza inviata #933 'Wee Woo'
+2026-12-29 09:21:11  Bozza inviata #934 'Resaved'
+2026-12-29 09:21:17  Bozza inviata #935 'TinyASR by Telegram'
+2026-12-29 09:21:19  Scartata #936 'Jife': Sottotitoli in inglese per la TV giapponese su Google TV: l'uso è da spettatore, non c'entra con creatività, produttività o IA, e la descrizione non dice nulla su come funziona.
+2026-12-29 09:21:20  Scartata #937 'Dinghy Chat': È un chat widget per l'assistenza clienti, un'alternativa open source a Crisp e Intercom pensata per aziende e sviluppatori, e non c'entra con IA, creatività o produttività per creator.
+2026-12-29 09:21:26  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-29 09:21:27  Pulsante pub su #931
+2026-12-29 09:21:48  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-29 09:21:48  Pulsante pub su #935
