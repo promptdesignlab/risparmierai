@@ -2204,3 +2204,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-29 10:28:04  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-29 10:28:04  Pulsante pub su #946
 2026-12-29 10:29:59  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-29 10:58:45  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-29 11:21:34  Raccolta finita: 8 novità in coda
+2026-12-29 11:21:40  Bozza inviata #945 'SplashID Pro lifetime subscription (33% discount)'
+2026-12-29 11:21:46  Bozza inviata #947 'Genie Timeline Pro 10 Backup Software lifetime subscription [5-Devices] (66% discount)'
+2026-12-29 11:21:51  Bozza inviata #948 'TexTalky AI Text-to-Speech Converter lifetime subscription Deal (93% discount)'
+2026-12-29 11:21:53  Scartata #949 'The Complete Introduction to Software Engineering Bundle (88% discount)': È un bundle di corsi di programmazione (Node.js, elettronica) pensato per sviluppatori, non per chi crea contenuti; inoltre la fonte riporta due sconti diversi (88% nel titolo, 95% nel link) e nessun prezzo.
+2026-12-29 11:21:59  Claude non ha risposto per #950: Risposta di Claude non leggibile: 
+2026-12-29 11:22:01  Scartata #951 'Ecovacs Deebot T90 Max Pro Omni: minimo storico a 399€ su Amazon': È un robot aspirapolvere per la casa, un elettrodomestico che non serve a chi crea o lavora e non rientra tra gli oggetti previsti per la categoria hardware.
+2026-12-29 11:22:07  Bozza inviata #952 'Roque'
+2026-12-29 11:22:11  Bozza inviata #953 'Nuko'
+2026-12-29 11:22:12  Scartata #954 'Andromedus': È un database realtime open source pensato per sviluppatori TypeScript: non si capisce un'utilità concreta per chi crea contenuti o lavora con parole, immagini, video o automazioni.
+2026-12-29 11:22:14  Scartata #955 'Latte': Latte mette in coda sessioni di Claude Code, che è uno strumento per sviluppatori, e la descrizione non dice nulla di utile a chi crea contenuti.
