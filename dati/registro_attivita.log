@@ -2275,3 +2275,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-29 23:08:55  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-29 23:14:07  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-29 23:25:16  Raccolta finita: 0 novità in coda
+2026-12-29 23:28:12  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
