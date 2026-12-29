@@ -2186,3 +2186,20 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-29 09:21:48  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-29 09:21:48  Pulsante pub su #935
 2026-12-29 09:32:18  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-29 10:01:03  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-29 10:21:16  Raccolta finita: 2 novità in coda
+2026-12-29 10:21:17  Scartata #938 'Mito Upload Your Existing Labs': È uno strumento per analisi del sangue e piani di controllo della salute, non riguarda IA, creatività o produttività digitale per chi crea contenuti.
+2026-12-29 10:21:19  Scartata #939 'Perplexity Guardian 1 Decider': È un modello di sicurezza che valuta le minacce, uno strumento per team tecnici e sviluppatori, senza un'utilità concreta per chi crea contenuti.
+2026-12-29 10:21:21  Scartata #940 'Neuralis': La descrizione è troppo vaga e punta a infrastrutture self-hosted per team e agenti: non si capisce cosa faccia concretamente e non sembra utile a chi crea contenuti.
+2026-12-29 10:21:22  Scartata #941 'Cloudy': Monitora i Cloudflare Workers, quindi è uno strumento per sviluppatori e non serve a chi crea contenuti.
+2026-12-29 10:21:27  Bozza inviata #942 'NVIDIA Open Computer Agent (NOCA)'
+2026-12-29 10:21:28  Scartata #943 'Stint Browser': È un browser headless in Rust pensato per sviluppatori che scrivono script, crawler e agenti: uno strumento molto tecnico, senza un'utilità diretta per chi crea contenuti.
+2026-12-29 10:21:33  Bozza inviata #944 'Musica senza isolarsi dal mondo, gli auricolari Xiaomi Pro costano il 28% in meno'
+2026-12-29 10:21:39  Claude non ha risposto per #945: Risposta di Claude non leggibile: ```json
+{"pubblicare": true, "motivo": "Licen
+2026-12-29 10:21:45  Bozza inviata #946 'Password Boss Premium lifetime subscription [3 Devices] (55% discount)'
+2026-12-29 10:21:52  Claude non ha risposto per #947: Risposta di Claude non leggibile: 
+2026-12-29 10:28:01  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-29 10:28:01  Pulsante pub su #944
+2026-12-29 10:28:04  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-29 10:28:04  Pulsante pub su #946
