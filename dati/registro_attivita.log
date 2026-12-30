@@ -2413,3 +2413,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-30 19:32:43  Raccolta finita: 0 novità in coda
 2026-12-30 19:40:44  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-30 20:05:14  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-30 20:09:02  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-30 20:33:31  Raccolta finita: 1 novità in coda
+2026-12-30 20:33:33  Scartata #1016 'Haier S85, TV QLED 65 pollici a 449,90€ su Amazon con un anno di DAZN incluso': È un televisore per l'intrattenimento e lo streaming sportivo, non uno strumento per chi crea o lavora, e non rientra tra le categorie hardware previste.
