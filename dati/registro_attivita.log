@@ -2346,3 +2346,8 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-30 10:47:46  Pulsante pub su #994
 2026-12-30 10:47:53  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-30 10:47:53  Pulsante pub su #997
+2026-12-30 11:00:44  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-30 11:04:12  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-30 11:12:02  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-30 11:19:55  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-30 11:20:56  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
