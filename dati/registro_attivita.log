@@ -2351,3 +2351,19 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-30 11:12:02  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-30 11:19:55  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-30 11:20:56  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-30 11:29:45  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-30 11:29:55  Raccolta finita: 1 novità in coda
+2026-12-30 11:30:01  Bozza inviata #998 'Bloodmotion'
+2026-12-30 11:30:03  Scartata #999 'CPM-o Desktop': La descrizione è troppo generica: non si capisce quali compiti svolga l'agente, e il link rimanda a un modello MiniCPM, quindi potrebbe essere rivolto a sviluppatori.
+2026-12-30 11:30:07  Scartata #1000 'freeTunes 5': Il testo non dice per quale sistema operativo è la licenza gratuita, che è un dato obbligatorio per il post, e la funzione principale (registrare musica dai servizi di streaming) è una zona grigia sul piano del diritto d'autore, quindi non la consiglieremmo ai nostri lettori.
+2026-12-30 11:30:13  Bozza inviata #1001 'NordPass Password Manager: 2-Yr Subscription (49% discount)'
+2026-12-30 11:30:16  Scartata #1002 'Degoo Premium: Lifetime 1TB Backup Plan (62% discount)': Titolo e testo parlano di 1 TB con sconto del 62%, mentre il link indica 2 TB con sconto del 95%: i dati sono contraddittori e non c'è un prezzo nel testo per verificare l'offerta.
+2026-12-30 11:30:18  Scartata #1003 'mSpy Phone Tracker & Parental Control App (86% discount)': mSpy è un'app di sorveglianza che intercetta messaggi, chiamate e account social di un'altra persona: non riguarda creatività o produttività, e promuoverla in un canale come questo sarebbe fuori tema e potenzialmente dannoso.
+2026-12-30 11:30:19  Scartata #1004 'SQLPro for MSSQL lifetime subscription [macOS Only] (20% discount)': È un client per database Microsoft SQL Server, uno strumento per sviluppatori e amministratori di database, fuori dall'interesse di chi crea contenuti e lavora con IA, creatività o produttività.
+2026-12-30 11:30:21  Scartata #1005 'The 2027 Healthcare & Emergency Services Training Bundle (83% discount)': Il bundle riguarda corsi di formazione in primo soccorso, ingegneria biomedica e gestione sanitaria, che non c'entrano con IA, creatività o produttività per creator; inoltre il titolo indica il 2027 mentre il link riporta il 2025, quindi i dati non sono affidabili.
+2026-12-30 11:30:22  Scartata #1006 'Garmin Instinct 3, fino a 18 giorni senza ricarica e quasi 100 euro di sconto': Smartwatch sportivo da outdoor, che non rientra tra gli oggetti hardware per chi crea o lavora e non ha alcun legame con l'IA.
+2026-12-30 11:30:27  Bozza inviata #1007 'Cuffiette Motorola Moto Buds 2 Plus scontate a 58€ su Amazon dai 149€ di listino'
+2026-12-30 11:31:39  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-30 11:31:39  Pulsante pub su #1001
+2026-12-30 11:31:42  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-30 11:31:42  Pulsante pub su #1007
