@@ -2298,3 +2298,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-30 06:12:30  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-30 06:27:42  Raccolta finita: 0 novità in coda
 2026-12-30 06:41:21  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-30 07:10:06  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-30 07:27:52  Raccolta finita: 0 novità in coda
+2026-12-30 07:27:54  Scartata #971 'Scrapenstein': È uno strumento di estrazione dati dal web, pensato soprattutto per sviluppatori e analisti, e dalla descrizione non emerge un uso concreto per chi crea contenuti; il rimando a dati di TikTok e Instagram rischia inoltre di sconfinare nel lead generation, che escludiamo.
