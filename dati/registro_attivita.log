@@ -2314,3 +2314,17 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-30 08:36:41  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-30 08:39:49  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-30 08:39:49  Pulsante pub su #977
+2026-12-30 09:05:20  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-30 09:29:02  Raccolta finita: 28 novità in coda
+2026-12-30 09:29:09  Bozza inviata #978 'NordVPN'
+2026-12-30 09:29:11  Scartata #979 'AI USB Hub': La descrizione è di una sola riga e lascia intuire un uso tecnico e per sviluppatori (un agente IA che riavvia dispositivi USB), senza un vantaggio chiaro per chi crea contenuti.
+2026-12-30 09:29:12  Scartata #980 'Outpost': La descrizione è troppo vaga e rivolta agli sviluppatori (sicurezza per le macchine che costruiscono software), quindi non è utile a chi crea contenuti.
+2026-12-30 09:29:14  Scartata #981 'Wislet': È un'app decorativa che mostra il meteo come isola 3D, senza legami con IA, produttività o strumenti utili a chi crea contenuti.
+2026-12-30 09:29:16  Scartata #982 'workflou': La descrizione è troppo vaga: non si capisce bene cosa fa lo strumento e sembra rivolto a chi sviluppa app, non a chi crea contenuti.
+2026-12-30 09:29:17  Scartata #983 'Tesser': È uno strumento per sviluppatori (macchine cloud per agenti di coding e git worktree), fuori dal target di creator e professionisti creativi.
+2026-12-30 09:29:19  Scartata #984 'Left on README': Lo strumento serve a chi sviluppa software con agenti di coding e la descrizione non dice nulla di utile a chi crea contenuti, scrive o lavora con immagini, video e automazioni.
+2026-12-30 09:29:25  Bozza inviata #985 'Ideogram Canvas'
+2026-12-30 09:29:26  Scartata #986 'Remote for Aware Sessions': Lo strumento serve a condividere sessioni di coding agent, quindi è pensato per sviluppatori e non per chi crea contenuti o lavora con parole, immagini, video o automazioni.
+2026-12-30 09:29:27  Scartata #987 'GitHub Copilot Automations for JetBrains': Lo strumento automatizza attività di programmazione dentro gli IDE JetBrains, quindi è pensato per sviluppatori e non per chi crea contenuti.
+2026-12-30 09:29:28  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-30 09:29:28  Pulsante pub su #978
