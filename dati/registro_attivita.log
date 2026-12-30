@@ -2380,3 +2380,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-30 13:30:46  Bozza inviata #1010 'AirPods Pro 3 tornano in sconto su Amazon: 189€ e -24%'
 2026-12-30 13:48:26  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-30 13:48:26  Pulsante pub su #1010
+2026-12-30 13:54:36  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-30 13:57:59  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-30 14:03:14  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
