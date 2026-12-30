@@ -2383,3 +2383,8 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-30 13:54:36  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-30 13:57:59  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2026-12-30 14:03:14  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-30 14:23:09  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-30 14:30:49  Raccolta finita: 1 novità in coda
+2026-12-30 14:30:54  Bozza inviata #1011 'Gli sconti di Natale sulle AirPods non sono ancora finiti'
+2026-12-30 14:35:07  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-30 14:35:07  Pulsante pub su #1011
