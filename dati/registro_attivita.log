@@ -2488,3 +2488,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-31 09:50:21  Pulsante pub su #1030
 2026-12-31 09:50:31  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-31 09:50:31  Pulsante pub su #1036
+2026-12-31 10:06:41  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-31 10:11:33  Rete non disponibile (HTTP Error 401: Unauthorized), riprovo tra un minuto
+2026-12-31 10:12:36  Rete non disponibile (HTTP Error 401: Unauthorized), riprovo tra un minuto
