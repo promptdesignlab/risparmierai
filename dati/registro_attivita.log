@@ -2510,3 +2510,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-31 12:39:18  Raccolta finita: 1 novità in coda
 2026-12-31 12:39:22  Bozza inviata #1042 'CMF by Nothing Buds 2 scendono a 29,95 euro su Amazon, sconto del 40%'
 2026-12-31 12:55:22  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2026-12-31 12:57:25  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-31 13:08:35  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-31 13:08:35  Pulsante pub su #1042
