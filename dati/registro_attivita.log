@@ -2520,3 +2520,5 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-31 14:23:35  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-31 14:40:26  Raccolta finita: 1 novità in coda
 2026-12-31 14:40:29  Bozza inviata #1044 'Le nuove cuffie Beats 360 in forte sconto grazie a un coupon'
+2026-12-31 14:52:43  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-31 15:00:18  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
