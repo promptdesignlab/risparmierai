@@ -2506,3 +2506,7 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-31 11:31:07  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2026-12-31 11:38:47  Raccolta finita: 0 novità in coda
 2026-12-31 12:00:03  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-31 12:29:04  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-31 12:39:18  Raccolta finita: 1 novità in coda
+2026-12-31 12:39:22  Bozza inviata #1042 'CMF by Nothing Buds 2 scendono a 29,95 euro su Amazon, sconto del 40%'
+2026-12-31 12:55:22  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
