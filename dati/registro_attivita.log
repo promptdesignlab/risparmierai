@@ -2472,3 +2472,19 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2026-12-31 08:41:59  Telegram: 1 messaggi o pulsanti da gestire
 2026-12-31 08:41:59  Pulsante pub su #1019
 2026-12-31 09:09:10  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-31 09:37:54  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2026-12-31 09:38:00  Raccolta finita: 12 novità in coda
+2026-12-31 09:38:06  Bozza inviata #1028 'Parsnip'
+2026-12-31 09:38:08  Scartata #1029 'Firecrawl People Search': Lo strumento cerca persone in un database di 250 milioni di profili, quindi serve soprattutto a lead generation e prospezione commerciale, non a chi crea contenuti; la descrizione è troppo scarna per capire un uso utile al creativo.
+2026-12-31 09:38:12  Bozza inviata #1030 'Notion Custom Blocks'
+2026-12-31 09:38:13  Scartata #1031 'blood-dav': È un server WebDAV scritto in un linguaggio di programmazione, quindi uno strumento per sviluppatori, non per chi crea contenuti; la descrizione non dice a un creativo a cosa possa servire.
+2026-12-31 09:38:14  Scartata #1032 '0security': È uno strumento per sviluppatori e team di sicurezza che cerca e corregge falle nel codice, quindi non serve a chi crea contenuti.
+2026-12-31 09:38:16  Scartata #1033 'Murror: Practice Care': La descrizione è troppo vaga: non si capisce cosa fa lo strumento né quale utilità avrebbe per chi crea contenuti o lavora con IA e produttività.
+2026-12-31 09:38:22  Bozza inviata #1034 'ActionMeshV2 by Meta'
+2026-12-31 09:38:26  Bozza inviata #1035 'Unsloth Creative Studio'
+2026-12-31 09:38:30  Bozza inviata #1036 'Auricolari Apple a 79 euro, l’affare di fine anno è su Amazon'
+2026-12-31 09:38:33  Scartata #1037 'iReaShare Data Wipe 2.0.32': È un software di cancellazione sicura dei dati, utile soprattutto per la privacy o per dismettere un disco, ma non ha un legame diretto con la creazione di contenuti, e il testo non indica il sistema operativo.
+2026-12-31 09:50:21  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-31 09:50:21  Pulsante pub su #1030
+2026-12-31 09:50:31  Telegram: 1 messaggi o pulsanti da gestire
+2026-12-31 09:50:31  Pulsante pub su #1036
