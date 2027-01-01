@@ -2647,3 +2647,6 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2027-01-01 10:49:13  Scartata #1071 'Autumn': La descrizione dice che controlla Windows a voce, ma il riferimento a Skydive non è chiaro e non si capisce bene a chi creatori serva davvero. Federico ha lasciato cadere la maggior parte delle novità di Product Hunt con una sola riga di descrizione.
 2027-01-01 10:49:14  Scartata #1070 'StarVessel': È un coding agent che mostra il contenuto delle richieste ai modelli: uno strumento per sviluppatori, fuori dal target di chi crea contenuti.
 2027-01-01 11:01:09  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 11:30:02  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 11:47:42  Raccolta finita: 0 novità in coda
+2027-01-01 11:47:45  Scartata #1069 'Omi TeamUp': La descrizione è troppo generica: dice che sono "compagni di squadra IA" che si occupano di un lavoro e chiedono conferma prima di inviare, ma non chiarisce quali mansioni svolgano né per chi. È simile ad altri agenti generici che Federico ha lasciato cadere.
