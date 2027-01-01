@@ -507,6 +507,66 @@ def raccogli_promo(db, f):
     return nuove
 
 
+FILE_PAGINE_PROMO = Path(__file__).resolve().parent / "pagine_promo.json"
+
+
+def righe_promo_ia(pagina, anche_codice=False):
+    """Le frasi di una pagina che uniscono un servizio IA e una promozione (incluso, gratis, mesi, studenti...)."""
+    if not anche_codice:
+        pagina = re.sub(r"(?is)<(script|style|noscript|svg|head)\b.*?</\1>", " ", pagina)
+    testo = html.unescape(re.sub(r"<[^>]+>|\\n|\\u003c[^\\]*?\\u003e", "\n", pagina))
+    if anche_codice:
+        testo = re.sub(r'[{}\[\]"]', "\n", testo)
+    righe = set()
+    for r in testo.split("\n"):
+        r = " ".join(r.split())
+        if 12 <= len(r) <= 250 and RE_PROMO_TOOL.search(r) and RE_PROMO.search(r):
+            righe.add(r)
+    return sorted(righe)
+
+
+def raccogli_pagine_promo(db, f):
+    """Pagine di operatori, Google e OpenAI: segnala le frasi nuove su promozioni IA, se restano per due controlli."""
+    if not tocca_a(db, f, float(f.get("ogni_ore", 6))) or not FILE_PAGINE_PROMO.exists():
+        return 0
+    nuove = 0
+    for t in json.loads(FILE_PAGINE_PROMO.read_text(encoding="utf-8")):
+        if not t.get("attiva", True):
+            continue
+        try:
+            pagina = http("GET", t["url"], intestazioni={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) "
+                              "Chrome/131.0 Safari/537.36", "Accept-Language": "it-IT,it;q=0.9"},
+                timeout=30).decode("utf-8", "ignore")
+        except Exception as ex:
+            log(f"Pagina promo {t['nome']}: non leggibile ({ex})")
+            continue
+        righe = righe_promo_ia(pagina, t.get("anche_codice", False))
+        firma = str(zlib.crc32("|".join(righe).encode()))
+        chiave = "promo:" + t["nome"]
+        r = db.execute("SELECT * FROM prezzi WHERE tool=?", (chiave,)).fetchone()
+        if not r:
+            db.execute("INSERT INTO prezzi VALUES (?,?,?,?,?,?)",
+                       (chiave, t["url"], json.dumps(righe, ensure_ascii=False), firma, None, adesso()))
+        elif firma == r["firma"]:
+            db.execute("UPDATE prezzi SET in_attesa=NULL, controllato=? WHERE tool=?", (adesso(), chiave))
+        elif firma != r["in_attesa"]:
+            db.execute("UPDATE prezzi SET in_attesa=?, controllato=? WHERE tool=?", (firma, adesso(), chiave))
+        else:
+            aggiunte = [x for x in righe if x not in json.loads(r["righe"])][:15]
+            if aggiunte:
+                testo = (f"FRASI NUOVE SULLA PAGINA UFFICIALE {t['nome']} (controllata da noi il {datetime.now():%d/%m/%Y}), "
+                         f"che parlano di servizi IA inclusi o in promozione:\n" + "\n".join(aggiunte))[:1800]
+                if aggiungi_offerta(db, "Promo abbonamenti IA", f"{t['nome']}: novità su promozioni IA", t["url"], testo,
+                                    chiave=f"paginapromo:{t['nome']}:{firma}"):
+                    nuove += 1
+            db.execute("UPDATE prezzi SET righe=?, firma=?, in_attesa=NULL, controllato=? WHERE tool=?",
+                       (json.dumps(righe, ensure_ascii=False), firma, adesso(), chiave))
+        db.commit()
+    log(f"Pagine promozioni: {nuove} novità in coda")
+    return nuove
+
+
 def raccogli_appsumo(db, f):
     """Fonte AppSumo: legge i dati delle offerte dalla pagina (non c'è un feed RSS)."""
     pagina = leggi_pagina(f["url"])
@@ -825,6 +885,9 @@ def raccogli(db, imp):
             if f.get("tipo") == "promo_abbonamenti":
                 nuove += raccogli_promo(db, f)
                 continue
+            if f.get("tipo") == "pagine_promo":
+                nuove += raccogli_pagine_promo(db, f)
+                continue
             if f.get("tipo") == "appsumo":
                 nuove += raccogli_appsumo(db, f)
                 continue
@@ -923,6 +986,8 @@ Perplexity e simili) tramite operatori telefonici, banche, piani studenti, pacch
 Pubblica solo una promozione concreta, attiva e disponibile in Italia: chi la offre, cosa si ottiene, per quanto tempo,
 a chi è rivolta, fino a quando. Scarta guide, confronti, indiscrezioni, promozioni solo per altri paesi o già scadute.
 Cita la testata da cui viene la notizia ("secondo …") e scrivi di verificare le condizioni sul sito ufficiale.
+Se invece il testo inizia con "FRASI NUOVE SULLA PAGINA UFFICIALE", la fonte è la pagina dell'operatore o del servizio:
+pubblica solo se le frasi descrivono una promozione IA chiara (cosa è incluso, per chi, per quanto), altrimenti scarta.
 Categoria "gratis" o "offerta". Prompt vuoto.
 
 Le offerte Amazon (il link è un prodotto amazon.it) arrivano da siti italiani di offerte.

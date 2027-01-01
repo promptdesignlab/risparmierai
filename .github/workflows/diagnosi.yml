@@ -7,17 +7,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'P'
-          import importlib.util, json, re, html
+          import importlib.util, json
           spec=importlib.util.spec_from_file_location('r','risparmierai.py'); r=importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
           UA={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36","Accept-Language":"it-IT,it;q=0.9"}
           for t in json.load(open('pagine_promo.json')):
-              try:
-                  p=r.http("GET",t["url"],intestazioni=UA,timeout=30).decode("utf-8","ignore")
-                  vis=re.sub(r"(?is)<(script|style|noscript|svg|head)\b.*?</\1>"," ",p)
-                  vis=html.unescape(re.sub(r"<[^>]+>","\n",vis))
-                  righe=sorted({" ".join(x.split()) for x in vis.split("\n") if r.RE_PROMO_TOOL.search(x) and 5<len(" ".join(x.split()))<250})
-                  tutto=len(r.RE_PROMO_TOOL.findall(p))
-                  print(f"### {t['nome']} | {len(p)} car | righe IA visibili {len(righe)} | menzioni nel codice {tutto}")
-                  for x in righe[:6]: print("   ",x[:160])
-              except Exception as ex: print(f"### {t['nome']} | ERRORE {str(ex)[:100]}")
+              for codice in (False, True):
+                  try:
+                      a=r.righe_promo_ia(r.http("GET",t["url"],intestazioni=UA,timeout=30).decode("utf-8","ignore"),codice)
+                      b=r.righe_promo_ia(r.http("GET",t["url"],intestazioni=UA,timeout=30).decode("utf-8","ignore"),codice)
+                      print(f"### {t['nome']} codice={codice} | {len(a)} righe | stabile={a==b}")
+                      for x in a[:5]: print("   ",x[:170])
+                  except Exception as ex: print(f"### {t['nome']} | ERRORE {str(ex)[:80]}"); break
           P
