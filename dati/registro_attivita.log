@@ -2579,3 +2579,10 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2027-01-01 06:45:17  Raccolta finita: 0 novità in coda
 2027-01-01 06:45:20  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2027-01-01 07:12:36  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 07:41:20  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 07:44:44  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2027-01-01 07:45:51  Raccolta finita: 0 novità in coda
+2027-01-01 07:45:53  Scartata #1047 'Preuve AI': Preuve AI è pensato per chi valida un'idea di startup (domanda di mercato, concorrenti, prezzi, piano MVP), cioè un uso di ricerca imprenditoriale e non di creazione di contenuti, scrittura, marketing, video, immagini o automazioni.
+2027-01-01 07:45:54  Scartata #1048 'Kavout': Kavout è un tool di analisi finanziaria per investitori e trader, non uno strumento utile a chi crea contenuti, scrive, fa marketing o lavora con immagini, video e automazioni.
+2027-01-01 07:54:21  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2027-01-01 08:03:53  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
