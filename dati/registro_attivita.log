@@ -2589,3 +2589,20 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2027-01-01 08:10:06  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2027-01-01 08:17:50  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
 2027-01-01 08:29:51  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
+2027-01-01 08:38:36  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 08:46:25  TAAFT: 70 trovati, 11 nuovi in coda
+2027-01-01 08:46:25  Raccolta finita: 11 novità in coda
+2027-01-01 08:46:27  Scartata #1049 'DIAGLO': È un tool di diagnostica auto per meccanici e automobilisti, fuori dal target di creatività, produttività digitale e tech per creator.
+2027-01-01 08:46:32  Bozza inviata #1050 'Music Demixer'
+2027-01-01 08:46:38  Bozza inviata #1051 '2nd Brick'
+2027-01-01 08:46:43  Bozza inviata #1052 'AISongsMaker'
+2027-01-01 08:46:49  Bozza inviata #1053 'Spectry'
+2027-01-01 08:46:54  Bozza inviata #1054 'Claro AI'
+2027-01-01 08:46:58  Bozza inviata #1055 'BlogBuster'
+2027-01-01 08:47:04  Bozza inviata #1056 'MemSoph'
+2027-01-01 08:47:10  Bozza inviata #1057 'TextRemover.video'
+2027-01-01 08:47:15  Bozza inviata #1058 'ComicWave.ai'
+2027-01-01 09:02:18  Telegram: 1 messaggi o pulsanti da gestire
+2027-01-01 09:02:18  Pulsante pub su #1051
+2027-01-01 09:02:25  Telegram: 1 messaggi o pulsanti da gestire
+2027-01-01 09:02:25  Pulsante pub su #1052
