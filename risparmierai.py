@@ -29,7 +29,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 CARTELLA = Path(__file__).resolve().parent
@@ -64,7 +64,7 @@ def carica_impostazioni():
             imp[k] = os.environ[k]
     imp.setdefault("MODELLO", "claude-haiku-5-5")
     imp.setdefault("MINUTI_TRA_RACCOLTE", "60")
-    imp.setdefault("MAX_OFFERTE_PER_GIRO", "10")
+    imp.setdefault("MAX_OFFERTE_PER_GIRO", "20")
     imp.setdefault("TELEGRAM_API", "https://api.telegram.org")
     imp.setdefault("ANTHROPIC_API", "https://api.anthropic.com")
     return imp
@@ -138,6 +138,10 @@ def apri_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             osservato INTEGER, chiave TEXT UNIQUE, titolo TEXT, link TEXT, testo TEXT,
             fonte TEXT, stato TEXT DEFAULT 'da_verificare', motivo TEXT, creata TEXT)""")
+    try:
+        db.execute("ALTER TABLE offerte ADD COLUMN voto INTEGER")
+    except sqlite3.OperationalError:
+        pass  # c'è già
     db.commit()
     return db
 
@@ -356,10 +360,26 @@ def raccogli_amazon(db, f):
             nuove += presi
             log(f"Riepilogo {f['nome']}: {len(buoni)} prodotti, {len(prodotti)} adatti, {presi} in coda")
             continue
-        a, volte = max(buoni.items(), key=lambda x: x[1])
-        if volte < 2 and len(buoni) > 1:
+        # articolo su un prodotto: scelgo il link il cui nome somiglia di più al titolo (modello compreso)
+        nomi = {a_: n_ for a_, n_, _ in prodotti_riepilogo(pagina, buoni)}
+        senza_prezzi = re.sub(r"-?\d+(?:[.,]\d+)?\s?(?:€|euro|%)|€\s?\d+(?:[.,]\d+)?", " ", titolo.lower())
+        parole_t = set(re.findall(r"[a-z0-9]+", senza_prezzi))
+
+        def somiglianza(a_):
+            parole_n = set(re.findall(r"[a-z0-9]+", nomi.get(a_, "").lower()))
+            comuni = parole_t & parole_n
+            return sum(2 if w.isdigit() else 1 for w in comuni if len(w) > 1 or w.isdigit())
+
+        a, volte = max(buoni.items(), key=lambda x: (somiglianza(x[0]), x[1]))
+        if not somiglianza(a) and volte < 2 and len(buoni) > 1:
             continue  # nessun prodotto principale chiaro: probabilmente non è un'offerta Amazon
-        nuove += metti_in_coda(a, titolo, f"{testo} (Segnalato da {f['nome']}: {link})")
+        nome = nomi.get(a, "")
+        numeri_t = {w for w in parole_t if w.isdigit()}
+        if nome and not numeri_t <= set(re.findall(r"\d+", nome)):
+            log(f"Link Amazon diverso dal titolo, salto: {titolo!r} → {nome!r}")
+            continue  # il link porta a un altro modello (es. 30 invece di 65)
+        prefisso = f"PRODOTTO AL LINK: {nome}. " if nome else ""
+        nuove += metti_in_coda(a, titolo, f"{prefisso}{testo} (Segnalato da {f['nome']}: {link})")
     return nuove
 
 
@@ -771,26 +791,37 @@ e senza citarlo. REGOLA AMAZON: non scrivere MAI cifre di prezzo, euro o percent
 né nel testo né nei campi prezzo (lasciali vuoti). Puoi dire "in offerta" o "al prezzo più basso degli ultimi mesi"
 se il testo lo dice.
 Il prompt mettilo solo se il prodotto ha a che fare con l'IA; altrimenti lascia "prompt" vuoto.
+Se nel testo c'è "PRODOTTO AL LINK:", il link porta esattamente a quel prodotto: scrivi SOLO di quello,
+con quel nome e quel modello, anche se l'articolo parla di altri modelli. Se non capisci che prodotto è, scarta.
 
 Se la pubblichi, scrivi tre parti separate (in tutto massimo 600 caratteri, testo semplice, niente markdown, niente emoji):
 - titolo: breve e concreto, nella forma "Nome: cosa fa o quanto si risparmia"
 - testo: due o tre frasi su a cosa serve, dette in modo umano
 - prompt: un prompt pratico e breve da copiare per usarlo subito (vuoto per gli oggetti senza IA)
 Non inserire il link: lo aggiunge il sistema.
+Il prompt deve servire a usare QUESTO strumento o a decidere se comprarlo. Niente esercizi generici
+(riassumi un testo, scrivi tre titoli) che si possono fare con qualsiasi chatbot: se non hai un prompt specifico, lascialo vuoto.
+Scrivi frasi complete: il testo finisce sempre con un punto.
 
 Non inventare prezzi, sconti o scadenze che non sono nel testo. Se un dato manca, non citarlo.
 
+Dai anche un voto da 1 a 10: quanto questa segnalazione merita un posto nel canale, tenendo conto delle scelte
+recenti di Federico che trovi nella richiesta (cosa ha pubblicato e cosa ha lasciato cadere). Il canale pubblica poco:
+10 = la aspetterebbe chiunque ci segua (marchio noto, sconto vero, utilità chiara); 7 = buona; 5 o meno = riempitivo.
+Tool sconosciuti senza un motivo forte per provarli, doppioni e prodotti simili a quelli già usciti prendono voti bassi.
+
 Rispondi SOLO con un oggetto JSON valido:
-{"pubblicare": true/false, "motivo": "una frase", "categoria": "offerta|novità|gratis|hardware", "titolo": "", "testo": "", "prompt": "", "prezzo_prima": "", "prezzo_ora": "", "sconto": ""}
+{"pubblicare": true/false, "voto": 1-10, "motivo": "una frase", "categoria": "offerta|novità|gratis|hardware", "titolo": "", "testo": "", "prompt": "", "prezzo_prima": "", "prezzo_ora": "", "sconto": ""}
 
 I campi prezzo (solo per offerte NON Amazon): prezzo_prima = prezzo pieno, prezzo_ora = prezzo scontato,
 sconto = percentuale (es. "-50%"), scritti come nel testo con la valuta (es. "6,99 €", "6 $ al mese").
 Compilali solo con dati presenti nel testo; se un dato manca lascia "" e non nominarlo nel testo."""
 
 
-def chiedi_a_claude(imp, offerta, forza=False, nota=""):
+def chiedi_a_claude(imp, offerta, forza=False, nota="", esempi=""):
     richiesta = (
-        f"Fonte: {offerta['fonte']}\nTitolo: {offerta['titolo']}\n"
+        (esempi + "\n\n" if esempi else "") +
+        f"SEGNALAZIONE DA VALUTARE\nFonte: {offerta['fonte']}\nTitolo: {offerta['titolo']}\n"
         f"Link: {offerta['link']}\nTesto: {offerta['testo']}\n"
     )
     if forza:
@@ -811,7 +842,7 @@ def chiedi_a_claude(imp, offerta, forza=False, nota=""):
     return leggi_json_claude(testo)
 
 
-CAMPI = ["pubblicare", "motivo", "categoria", "titolo", "testo", "prompt", "prezzo_prima", "prezzo_ora", "sconto"]
+CAMPI = ["pubblicare", "voto", "motivo", "categoria", "titolo", "testo", "prompt", "prezzo_prima", "prezzo_ora", "sconto"]
 
 
 def leggi_json_claude(testo):
@@ -830,6 +861,11 @@ def leggi_json_claude(testo):
         resto = testo[m.end():]
         if campo == "pubblicare":
             esito[campo] = resto.lstrip().lower().startswith("true")
+            continue
+        if campo == "voto":
+            n = re.match(r"\s*\"?(\d+)", resto)
+            if n:
+                esito[campo] = int(n.group(1))
             continue
         if not resto.startswith('"'):
             continue
@@ -900,11 +936,21 @@ class Telegram:
         dati = {"chat_id": chat, "text": testo[:4096], "disable_web_page_preview": False, **altro}
         if tasti:
             dati["reply_markup"] = {"inline_keyboard": tasti}
-        if html_ok:
+        if not html_ok:
+            return self.chiama("sendMessage", **dati)
+        for tentativo in range(3):
             try:
                 return self.chiama("sendMessage", parse_mode="HTML", **dati)
-            except Exception:
-                pass  # se l'HTML non è valido, manda il testo così com'è
+            except RuntimeError as ex:
+                if "parse entities" in str(ex).lower():
+                    break  # HTML non valido: lo tolgo, non mando mai i tag a vista
+                if tentativo == 2:
+                    raise
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                if tentativo == 2:
+                    raise
+            time.sleep(5)
+        dati["text"] = html.unescape(re.sub(r"</?(b|i|a|code)(\s[^>]*)?>", "", dati["text"]))
         return self.chiama("sendMessage", **dati)
 
 
@@ -918,6 +964,8 @@ def tasti_bozza(id_):
 
 def invia_bozza(tg, imp, db, offerta, post, con_affiliazione):
     intest = f"BOZZA #{offerta['id']} · {offerta['fonte']}"
+    if "voto" in offerta.keys() and offerta["voto"]:
+        intest += f" · voto {offerta['voto']}/10"
     if "amazon." in (offerta["link"] or "") and re.search(r"\d\s?(€|euro|%)|€\s?\d", post, re.I):
         intest = "⚠️ CONTIENE PREZZI AMAZON, premi Riscrivi · " + intest
     if not con_affiliazione:
@@ -926,9 +974,38 @@ def invia_bozza(tg, imp, db, offerta, post, con_affiliazione):
     aggiorna(db, offerta["id"], stato="bozza", post=post, msg_bozza=msg["message_id"])
 
 
-def lavora_offerta(tg, imp, db, registro, offerta, forza=False, nota=""):
+def testo_sano(esito):
+    """Scarta le risposte tagliate o malformate prima che arrivino a Federico."""
+    campi = [esito.get(k) or "" for k in ("titolo", "testo", "prompt")]
+    if any("<" in c or ">" in c for c in campi):
+        return False
+    testo = (esito.get("testo") or "").strip()
+    return len(testo) >= 60 and testo[-1] in ".!?…»)\""
+
+
+def esempi_scelte(db):
+    """Le scelte recenti di Federico, da mostrare a Claude: cosa pubblica e cosa lascia cadere."""
+    sì = db.execute("SELECT fonte, titolo FROM offerte WHERE stato='pubblicata' AND fonte!='Offerta fissa' "
+                    "ORDER BY aggiornata DESC LIMIT 25").fetchall()
+    no = db.execute("SELECT fonte, titolo FROM offerte WHERE stato IN ('rifiutata','ignorata') "
+                    "ORDER BY aggiornata DESC LIMIT 25").fetchall()
+    if not sì:
+        return ""
+    righe = ["SCELTE RECENTI DI FEDERICO", "Ha pubblicato:"]
+    righe += [f"- [{r['fonte']}] {r['titolo'][:90]}" for r in sì]
+    righe += ["Ha lasciato cadere:"] + [f"- [{r['fonte']}] {r['titolo'][:90]}" for r in no]
+    return "\n".join(righe)
+
+
+def lavora_offerta(tg, imp, db, registro, offerta, forza=False, nota="", esempi=""):
     try:
-        esito = chiedi_a_claude(imp, offerta, forza=forza, nota=nota)
+        esito = chiedi_a_claude(imp, offerta, forza=forza, nota=nota, esempi=esempi)
+        if esito.get("pubblicare") and esito.get("titolo") and not testo_sano(esito):
+            log(f"Testo tagliato o malformato per #{offerta['id']}, lo faccio riscrivere")
+            esito = chiedi_a_claude(imp, offerta, forza=forza, esempi=esempi,
+                                    nota="La risposta precedente era tagliata: scrivi frasi complete, senza simboli < >.")
+            if esito.get("pubblicare") and esito.get("titolo") and not testo_sano(esito):
+                raise ValueError("testo tagliato due volte")
     except Exception as ex:
         tentativi = int(leggi_stato(db, f"errori:{offerta['id']}", 0)) + 1
         scrivi_stato(db, f"errori:{offerta['id']}", tentativi)
@@ -943,9 +1020,56 @@ def lavora_offerta(tg, imp, db, registro, offerta, forza=False, nota=""):
         log(f"Scartata #{offerta['id']} {offerta['titolo']!r}: {esito.get('motivo')}")
         return False
     post, con_aff = componi_post(esito, offerta, registro)
-    invia_bozza(tg, imp, db, offerta, post, con_aff)
-    log(f"Bozza inviata #{offerta['id']} {offerta['titolo']!r}")
+    voto = esito.get("voto") if isinstance(esito.get("voto"), int) else None
+    if forza:  # offerte fisse, Riscrivi, link mandati da Federico: subito
+        aggiorna(db, offerta["id"], voto=voto)
+        invia_bozza(tg, imp, db, db.execute("SELECT * FROM offerte WHERE id=?", (offerta["id"],)).fetchone(),
+                    post, con_aff)
+        log(f"Bozza inviata #{offerta['id']} {offerta['titolo']!r}")
+        return True
+    minimo = int(imp.get("VOTO_MINIMO", 7))
+    if voto is not None and voto < minimo:
+        aggiorna(db, offerta["id"], stato="scartata", voto=voto, motivo=f"voto {voto}: {esito.get('motivo', '')}")
+        log(f"Scartata #{offerta['id']} {offerta['titolo']!r}: voto {voto}")
+        return False
+    aggiorna(db, offerta["id"], stato="valutata", voto=voto or minimo, post=post,
+             motivo=("affiliato" if con_aff else ""))
+    log(f"Valutata #{offerta['id']} {offerta['titolo']!r}: voto {voto}")
     return True
+
+
+def invia_migliori(tg, imp, db):
+    """Tre volte al giorno arrivano solo le bozze migliori, al massimo due per fonte."""
+    ora = datetime.now()
+    ore = [int(x) for x in imp.get("ORE_INVIO", "9,13,18").split(",") if x.strip()]
+    passate = [o for o in ore if ora.hour >= o]
+    if not passate:
+        return
+    chiave = f"invio:{ora:%Y-%m-%d}:{passate[-1]}"
+    if leggi_stato(db, chiave):
+        return
+    scrivi_stato(db, chiave, adesso())
+    limite = (ora - timedelta(hours=36)).isoformat(timespec="seconds")
+    # bozze ignorate da più di due giorni: contano come un no (e il bot impara anche da quelle)
+    vecchie = (ora - timedelta(hours=48)).isoformat(timespec="seconds")
+    db.execute("UPDATE offerte SET stato='ignorata', aggiornata=? WHERE stato='bozza' AND aggiornata<?",
+               (adesso(), vecchie))
+    db.execute("UPDATE offerte SET stato='scartata', motivo='non è entrata tra le migliori', aggiornata=? "
+               "WHERE stato='valutata' AND creata<?", (adesso(), limite))
+    db.execute("UPDATE offerte SET stato='scartata', motivo='troppo vecchia', aggiornata=? "
+               "WHERE stato='nuova' AND fonte!='Offerta fissa' AND creata<?", (adesso(), limite))
+    db.commit()
+    candidate = db.execute("SELECT * FROM offerte WHERE stato='valutata' ORDER BY voto DESC, id DESC").fetchall()
+    per_invio, per_fonte, mandate = int(imp.get("BOZZE_PER_INVIO", 4)), {}, 0
+    for o in candidate:
+        if mandate >= per_invio:
+            break
+        if per_fonte.get(o["fonte"], 0) >= 2:
+            continue
+        per_fonte[o["fonte"]] = per_fonte.get(o["fonte"], 0) + 1
+        invia_bozza(tg, imp, db, o, o["post"], o["motivo"] == "affiliato")
+        mandate += 1
+    log(f"Invio delle {passate[-1]}: {mandate} bozze su {len(candidate)} valutate")
 
 
 def lavora_coda(tg, imp, db):
@@ -953,10 +1077,11 @@ def lavora_coda(tg, imp, db):
     if not (int(imp.get("ORA_INIZIO", 7)) <= ora < int(imp.get("ORA_FINE", 22))):
         return  # di notte le bozze aspettano: arrivano tutte al mattino
     registro = carica_registro()
-    coda = db.execute("SELECT * FROM offerte WHERE stato='nuova' ORDER BY (fonte='Offerta fissa') DESC, id LIMIT ?",
+    coda = db.execute("SELECT * FROM offerte WHERE stato='nuova' ORDER BY (fonte='Offerta fissa') DESC, id DESC LIMIT ?",
                       (int(imp["MAX_OFFERTE_PER_GIRO"]),)).fetchall()
+    esempi = esempi_scelte(db)
     for o in coda:
-        lavora_offerta(tg, imp, db, registro, o, forza=(o["fonte"] == "Offerta fissa"))
+        lavora_offerta(tg, imp, db, registro, o, forza=(o["fonte"] == "Offerta fissa"), esempi=esempi)
 
 
 def pubblica(tg, imp, db, id_):
@@ -1135,6 +1260,8 @@ def principale(una_volta=False, minuti=0):
                 raccogli(db, imp)
                 lavora_coda(tg, imp, db)
                 lavora_segnalazioni(tg, imp, db)
+            if imp.get("TELEGRAM_ADMIN_CHAT_ID"):
+                invia_migliori(tg, imp, db)
             ascolta(tg, imp, db, attesa=2 if una_volta else 50)
         except (urllib.error.URLError, TimeoutError, ConnectionError) as ex:
             log(f"Rete non disponibile ({ex}), riprovo tra un minuto")

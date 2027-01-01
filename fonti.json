@@ -3,7 +3,7 @@
     "nome": "Product Hunt",
     "url": "https://www.producthunt.com/feed",
     "attiva": true,
-    "max_voci": 30,
+    "max_voci": 15,
     "nota": "Lanci di nuovi tool: Claude tiene solo quelli utili ai creativi"
   },
   {
@@ -31,8 +31,9 @@
     "nome": "Offerte TecnoAndroid",
     "url": "https://www.tecnoandroid.it/category/offerte/feed",
     "tipo": "offerte_amazon",
-    "attiva": true,
-    "max_voci": 10
+    "attiva": false,
+    "max_voci": 10,
+    "nota": "spenta il 1/1/2027: 0-1 post pubblicati nel primo mese"
   },
   {
     "nome": "AppSumo",
@@ -45,9 +46,9 @@
   {
     "nome": "Giveaway of the Day",
     "url": "https://www.giveawayoftheday.com/feed/",
-    "attiva": true,
+    "attiva": false,
     "max_voci": 3,
-    "nota": "Software a pagamento regalato per 24 ore"
+    "nota": "Software a pagamento regalato per 24 ore · spenta il 1/1/2027: 0-1 post pubblicati nel primo mese"
   },
   {
     "nome": "SharewareOnSale",
@@ -59,9 +60,9 @@
   {
     "nome": "9to5Toys App",
     "url": "https://9to5toys.com/guides/apps/feed/",
-    "attiva": true,
+    "attiva": false,
     "max_voci": 10,
-    "nota": "App iPhone, Android e Mac in offerta o gratis (in inglese)"
+    "nota": "App iPhone, Android e Mac in offerta o gratis (in inglese) · spenta il 1/1/2027: 0-1 post pubblicati nel primo mese"
   },
   {
     "nome": "Offerte TuttoAndroid",
@@ -89,7 +90,7 @@
       "podcast"
     ],
     "nota": "There's An AI For That via MCP: offerte con codice (search_deals) e tool nuovi, una volta al giorno",
-    "max_offerte": 8,
-    "max_novita": 7
+    "max_offerte": 5,
+    "max_novita": 3
   }
 ]
