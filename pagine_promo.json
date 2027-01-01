@@ -10,9 +10,7 @@
  },
  {
   "nome": "TIM offerte fibra",
-  "url": "https://www.tim.it/offerte/fibra",
-  "attiva": false,
-  "nota": "indirizzo non trovato (404): da correggere"
+  "url": "https://www.tim.it/fisso-e-mobile/fibra-e-adsl"
  },
  {
   "nome": "WindTre offerte mobile",
@@ -26,25 +24,19 @@
  },
  {
   "nome": "Vodafone offerte mobile",
-  "url": "https://www.vodafone.it/privati/offerte-mobile.html",
-  "attiva": false,
-  "nota": "indirizzo non trovato (404): da correggere"
+  "url": "https://privati.vodafone.it/mobile/telefonia-mobile"
  },
  {
   "nome": "Vodafone offerte fibra",
-  "url": "https://www.vodafone.it/privati/offerte-fibra.html",
-  "attiva": false,
-  "nota": "indirizzo non trovato (404): da correggere"
+  "url": "https://privati.vodafone.it/casa/fibra"
  },
  {
   "nome": "Iliad mobile",
   "url": "https://www.iliad.it/offerte-iliad-mobile.html"
  },
  {
-  "nome": "Iliad fibra",
-  "url": "https://www.iliad.it/offerte-iliad-box.html",
-  "attiva": false,
-  "nota": "indirizzo non trovato (404): da correggere"
+  "nome": "Iliad home",
+  "url": "https://www.iliad.it/"
  },
  {
   "nome": "Fastweb",
@@ -96,7 +88,7 @@
   "nome": "N26 partner",
   "url": "https://n26.com/it-it/partner",
   "attiva": false,
-  "nota": "indirizzo non trovato (404): da correggere"
+  "nota": "pagina vantaggi non trovata: le banche mettono le promo nell'app"
  },
  {
   "nome": "Hype",
