@@ -2651,3 +2651,5 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2027-01-01 11:47:42  Raccolta finita: 0 novità in coda
 2027-01-01 11:47:45  Scartata #1069 'Omi TeamUp': La descrizione è troppo generica: dice che sono "compagni di squadra IA" che si occupano di un lavoro e chiedono conferma prima di inviare, ma non chiarisce quali mansioni svolgano né per chi. È simile ad altri agenti generici che Federico ha lasciato cadere.
 2027-01-01 11:58:50  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 12:27:29  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 12:48:33  Raccolta finita: 0 novità in coda
