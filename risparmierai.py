@@ -474,7 +474,7 @@ def raccogli_prezzi(db, f):
 RE_PROMO_TOOL = re.compile(r"chatgpt|openai|claude|gemini|google ai|google one|perplexity|copilot|grok|mistral|le chat|"
                            r"notebooklm|midjourney|elevenlabs|canva|notion", re.I)
 RE_PROMO = re.compile(r"gratis|gratuit|mesi|\bmese\b|scont|offert|promo|student|prova|regal|incluso|inclus|-\d+\s?%|a \d", re.I)
-RE_PROMO_NO = re.compile(r"\bcome\b|guida|confronto|\bvs\b|migliori|alternativ|cos'è|tutorial|trucchi|prompt", re.I)
+RE_PROMO_NO = re.compile(r"\bcome\b|guida|confronto|\bvs\b|migliori|alternativ|cos.è|tutorial|trucchi|prompt|\bapi\b|modello|laptop|notebook|smartphone", re.I)
 
 
 def raccogli_promo(db, f):
