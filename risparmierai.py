@@ -383,6 +383,24 @@ def raccogli_amazon(db, f):
     return nuove
 
 
+RE_RIGA_PREZZO = re.compile(r"(?:[$€£]\s?\d|\d(?:[.,]\d+)?\s?(?:[$€£]|usd|eur)\b|/\s?(?:mo|month|mese|yr|year|anno)\b|"
+                            r"per (?:month|user|seat)|al mese|free|gratis|credits?|crediti|minutes|minuti)", re.I)
+
+
+def estrai_prezzi(pagina):
+    """Dal codice di una pagina prezzi tiene solo le righe visibili che parlano di prezzi, piani e limiti."""
+    pagina = re.sub(r"(?is)<(script|style|noscript|svg|head)\b.*?</\1>", " ", pagina)
+    pagina = re.sub(r"(?i)<(br|/p|/div|/li|/h\d|/td|/tr|/span|/button)\b[^>]*>", "\n", pagina)
+    testo = html.unescape(re.sub(r"<[^>]+>", " ", pagina))
+    righe, viste = [], set()
+    for r in testo.split("\n"):
+        r = " ".join(r.split())
+        if 3 <= len(r) <= 160 and RE_RIGA_PREZZO.search(r) and re.search(r"\d", r) and r not in viste:
+            viste.add(r)
+            righe.append(r)
+    return righe
+
+
 def raccogli_appsumo(db, f):
     """Fonte AppSumo: legge i dati delle offerte dalla pagina (non c'è un feed RSS)."""
     pagina = leggi_pagina(f["url"])
