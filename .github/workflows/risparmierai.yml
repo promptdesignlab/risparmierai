@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "RisparmierAI bot"
           git config user.email "bot@users.noreply.github.com"
-          git add dati/risparmierai.db dati/registro_attivita.log
+          git add dati/risparmierai.db dati/registro_attivita.log dati/numeri.json
           git diff --cached --quiet || git commit -m "Giro del $(date '+%d/%m %H:%M')"
           git pull --rebase -X theirs || true
           git push

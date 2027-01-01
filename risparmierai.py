@@ -606,6 +606,30 @@ def raccogli_taaft(db, f):
     return nuove
 
 
+def scrivi_numeri(db):
+    """dati/numeri.json: i numeri del progetto per la pagina risparmierai.promptdesign.it (letti dal vivo)."""
+    conta = {r[0]: r[1] for r in db.execute("SELECT stato, COUNT(*) FROM offerte GROUP BY stato")}
+    fonti = json.loads(FILE_FONTI.read_text(encoding="utf-8")) if FILE_FONTI.exists() else []
+    conti = {}
+    file_conti = CARTELLA / "dati" / "conti.json"
+    if file_conti.exists():
+        try:
+            conti = json.loads(file_conti.read_text(encoding="utf-8"))
+        except ValueError:
+            pass
+    numeri = {
+        "aggiornato": datetime.now().isoformat(timespec="minutes"),
+        "giorni": (datetime.now().date() - datetime(2026, 12, 3).date()).days,
+        "offerte_analizzate": sum(conta.values()),
+        "post_pubblicati": conta.get("pubblicata", 0),
+        "scartate_dall_ia": conta.get("scartata", 0),
+        "fonti_attive": sum(1 for f in fonti if f.get("attiva", True)),
+        "incassato_euro": conti.get("incassato_euro"),
+        "spesa_mese_euro": conti.get("spesa_mese_euro"),
+    }
+    (CARTELLA / "dati" / "numeri.json").write_text(json.dumps(numeri, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
 TAGLI = [
     "parti da un problema concreto di chi crea contenuti",
@@ -664,6 +688,10 @@ def raccogli(db, imp):
                 nuove += 1
     nuove += nuove_fisse
     log(f"Raccolta finita: {nuove} novità in coda")
+    try:
+        scrivi_numeri(db)
+    except Exception as ex:
+        log(f"Numeri per il sito non aggiornati ({ex})")
     return nuove
 
 
