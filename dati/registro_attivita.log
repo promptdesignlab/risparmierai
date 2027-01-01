@@ -2666,3 +2666,9 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2027-01-01 15:48:37  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2027-01-01 15:49:32  Raccolta finita: 0 novità in coda
 2027-01-01 16:17:26  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 16:46:11  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 16:50:07  Pagine promozioni: 0 novità in coda
+2027-01-01 16:50:16  Prezzi dei tool: 23 pagine lette, 0 cambi in coda
+2027-01-01 16:50:21  Link Amazon diverso dal titolo, salto: 'Google Pixel Buds 2a a 99€ su Amazon: prima super offerta del 2027' → 'Acquista Google Pixel Buds 2a su Amazon a 99€ invece di 149€'
+2027-01-01 16:50:21  Raccolta finita: 0 novità in coda
+2027-01-01 17:10:41  Rete non disponibile (<urlopen error [Errno 104] Connection reset by peer>), riprovo tra un minuto
