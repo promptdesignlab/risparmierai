@@ -7,13 +7,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'P'
-          import importlib.util, json, pathlib, time
+          import importlib.util, json
           spec=importlib.util.spec_from_file_location('r','risparmierai.py'); r=importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
-          r.FILE_DB=pathlib.Path('/tmp/x.db'); db=r.apri_db()
-          r.aggiungi_offerta=lambda db,fonte,t,l,x,chiave=None: print("OFFERTA |",t,"|",x[:200]) or True
-          f=[x for x in json.load(open('fonti.json')) if x['nome']=='Promo abbonamenti IA'][0]; f['ogni_ore']=0; f['max_voci']=20
-          print("PROMO", r.raccogli_promo(db,f))
-          f=[x for x in json.load(open('fonti.json')) if x['nome']=='Prezzi dei tool'][0]; f['ogni_ore']=0
-          r.raccogli_prezzi(db,f); time.sleep(60); r.raccogli_prezzi(db,f)
-          for row in db.execute("select tool, in_attesa is not null as cambiato, length(firma) from prezzi"): print("FIRMA", tuple(row))
+          UA={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36","Accept-Language":"it-IT,it;q=0.9"}
+          for t in json.load(open('.github/cand.json')):
+              try:
+                  p=r.http("GET",t["url"],intestazioni=UA,timeout=30).decode("utf-8","ignore")
+                  a=r.righe_promo_ia(p); b=r.righe_promo_ia(r.http("GET",t["url"],intestazioni=UA,timeout=30).decode("utf-8","ignore"))
+                  print(f"### {t['nome']} | {len(p)} car | menzioni IA nel codice {len(r.RE_PROMO_TOOL.findall(p))} | {len(a)} righe | stabile={a==b}")
+                  for x in a[:5]: print("   ",x[:170])
+              except Exception as ex: print(f"### {t['nome']} | ERRORE {str(ex)[:80]}")
           P
