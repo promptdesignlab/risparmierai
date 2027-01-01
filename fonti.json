@@ -1,5 +1,29 @@
 [
   {
+    "nome": "Promo abbonamenti IA",
+    "tipo": "promo_abbonamenti",
+    "url": "https://news.google.com/",
+    "attiva": true,
+    "ogni_ore": 12,
+    "max_voci": 5,
+    "ricerche": [
+      "ChatGPT gratis mesi",
+      "Gemini Google AI Pro gratis",
+      "Perplexity Pro gratis",
+      "Claude Pro offerta",
+      "abbonamento intelligenza artificiale incluso operatore"
+    ],
+    "nota": "Promozioni su abbonamenti IA tramite operatori, banche, studenti, pacchetti (Google News Italia, ultimi 7 giorni)"
+  },
+  {
+    "nome": "Prezzi dei tool",
+    "tipo": "prezzi_tool",
+    "url": "prezzi_tool.json",
+    "attiva": true,
+    "ogni_ore": 6,
+    "nota": "Controlla le pagine prezzi ufficiali in prezzi_tool.json; un cambio va in bozza solo se confermato due volte di fila"
+  },
+  {
     "nome": "Product Hunt",
     "url": "https://www.producthunt.com/feed",
     "attiva": true,

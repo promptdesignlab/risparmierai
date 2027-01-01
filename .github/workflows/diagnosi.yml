@@ -7,20 +7,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'P'
-          import importlib.util, json, pathlib, urllib.parse
+          import importlib.util, json, pathlib, time
           spec=importlib.util.spec_from_file_location('r','risparmierai.py'); r=importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
-          for t in json.load(open('prezzi_tool.json')):
-              try:
-                  pag=r.http("GET", t["url"], intestazioni={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36","Accept-Language":"it-IT,it;q=0.9,en;q=0.8"}, timeout=30).decode("utf-8","ignore")
-                  righe=r.estrai_prezzi(pag)
-                  print(f"### {t['tool']} | {len(pag)} car | {len(righe)} righe")
-                  for x in righe[:8]: print("   ", x)
-              except Exception as ex:
-                  print(f"### {t['tool']} | ERRORE {str(ex)[:120]}")
-          for q in ["ChatGPT Plus gratis","Perplexity Pro gratis","Gemini gratis studenti","Google AI Pro offerta","Claude Pro offerta","ChatGPT Go","abbonamento IA gratis operatore"]:
-              u="https://news.google.com/rss/search?q="+urllib.parse.quote(q+" when:14d")+"&hl=it&gl=IT&ceid=IT:it"
-              try:
-                  v=r.leggi_feed(u); print(f"=== NEWS {q}: {len(v)}")
-                  for x in v[:5]: print("   ", x[0][:110], "|", x[1][:60])
-              except Exception as ex: print("=== NEWS",q,"ERRORE",ex)
+          r.FILE_DB=pathlib.Path('/tmp/x.db'); db=r.apri_db()
+          r.aggiungi_offerta=lambda db,fonte,t,l,x,chiave=None: print("OFFERTA |",t,"|",x[:200]) or True
+          f=[x for x in json.load(open('fonti.json')) if x['nome']=='Promo abbonamenti IA'][0]; f['ogni_ore']=0; f['max_voci']=20
+          print("PROMO", r.raccogli_promo(db,f))
+          f=[x for x in json.load(open('fonti.json')) if x['nome']=='Prezzi dei tool'][0]; f['ogni_ore']=0
+          r.raccogli_prezzi(db,f); time.sleep(60); r.raccogli_prezzi(db,f)
+          for row in db.execute("select tool, in_attesa is not null as cambiato, length(firma) from prezzi"): print("FIRMA", tuple(row))
           P

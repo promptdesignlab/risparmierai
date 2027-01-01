@@ -1,34 +1,148 @@
 [
-  {"tool": "ChatGPT", "url": "https://chatgpt.com/pricing"},
-  {"tool": "Claude", "url": "https://claude.com/pricing"},
-  {"tool": "Gemini (Google AI)", "url": "https://one.google.com/about/google-ai-plans/"},
-  {"tool": "Perplexity", "url": "https://www.perplexity.ai/pro"},
-  {"tool": "Midjourney", "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"},
-  {"tool": "ElevenLabs", "url": "https://elevenlabs.io/pricing"},
-  {"tool": "Runway", "url": "https://runwayml.com/pricing"},
-  {"tool": "Kling", "url": "https://klingai.com/global/dev/pricing"},
-  {"tool": "HeyGen", "url": "https://www.heygen.com/pricing"},
-  {"tool": "Synthesia", "url": "https://www.synthesia.io/pricing"},
-  {"tool": "Descript", "url": "https://www.descript.com/pricing"},
-  {"tool": "CapCut", "url": "https://www.capcut.com/pricing"},
-  {"tool": "Canva", "url": "https://www.canva.com/pricing/"},
-  {"tool": "Notion", "url": "https://www.notion.com/pricing"},
-  {"tool": "Gamma", "url": "https://gamma.app/pricing"},
-  {"tool": "Suno", "url": "https://suno.com/pricing"},
-  {"tool": "Ideogram", "url": "https://ideogram.ai/pricing"},
-  {"tool": "Leonardo", "url": "https://leonardo.ai/pricing/"},
-  {"tool": "Adobe Firefly", "url": "https://www.adobe.com/it/products/firefly/plans.html"},
-  {"tool": "Grammarly", "url": "https://www.grammarly.com/plans"},
-  {"tool": "DeepL", "url": "https://www.deepl.com/it/pro"},
-  {"tool": "Otter", "url": "https://otter.ai/pricing"},
-  {"tool": "Fireflies", "url": "https://fireflies.ai/pricing"},
-  {"tool": "Zapier", "url": "https://zapier.com/pricing"},
-  {"tool": "Make", "url": "https://www.make.com/en/pricing"},
-  {"tool": "n8n", "url": "https://n8n.io/pricing/"},
-  {"tool": "Cursor", "url": "https://cursor.com/pricing"},
-  {"tool": "Lovable", "url": "https://lovable.dev/pricing"},
-  {"tool": "Krea", "url": "https://www.krea.ai/pricing"},
-  {"tool": "Luma", "url": "https://lumalabs.ai/pricing"},
-  {"tool": "Higgsfield", "url": "https://higgsfield.ai/pricing"},
-  {"tool": "Pika", "url": "https://pika.art/pricing"}
+ {
+  "tool": "ChatGPT",
+  "url": "https://chatgpt.com/pricing"
+ },
+ {
+  "tool": "Claude",
+  "url": "https://claude.com/pricing"
+ },
+ {
+  "tool": "Gemini (Google AI)",
+  "url": "https://one.google.com/about/google-ai-plans/"
+ },
+ {
+  "tool": "Perplexity",
+  "url": "https://www.perplexity.ai/pro",
+  "attiva": false,
+  "nota": "la pagina blocca i programmi (403), da controllare a mano"
+ },
+ {
+  "tool": "Midjourney",
+  "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+  "attiva": false,
+  "nota": "la pagina blocca i programmi (403), da controllare a mano"
+ },
+ {
+  "tool": "ElevenLabs",
+  "url": "https://elevenlabs.io/pricing"
+ },
+ {
+  "tool": "Runway",
+  "url": "https://runwayml.com/pricing"
+ },
+ {
+  "tool": "Kling",
+  "url": "https://klingai.com/global/dev/pricing",
+  "attiva": false,
+  "nota": "pagina costruita in JavaScript: i prezzi non si leggono"
+ },
+ {
+  "tool": "HeyGen",
+  "url": "https://www.heygen.com/pricing"
+ },
+ {
+  "tool": "Synthesia",
+  "url": "https://www.synthesia.io/pricing"
+ },
+ {
+  "tool": "Descript",
+  "url": "https://www.descript.com/pricing"
+ },
+ {
+  "tool": "CapCut",
+  "url": "https://www.capcut.com/pricing"
+ },
+ {
+  "tool": "Canva",
+  "url": "https://www.canva.com/pricing/",
+  "attiva": false,
+  "nota": "la pagina blocca i programmi (403), da controllare a mano"
+ },
+ {
+  "tool": "Notion",
+  "url": "https://www.notion.com/pricing"
+ },
+ {
+  "tool": "Gamma",
+  "url": "https://gamma.app/pricing",
+  "attiva": false,
+  "nota": "la pagina blocca i programmi (403), da controllare a mano"
+ },
+ {
+  "tool": "Suno",
+  "url": "https://suno.com/pricing"
+ },
+ {
+  "tool": "Ideogram",
+  "url": "https://ideogram.ai/pricing"
+ },
+ {
+  "tool": "Leonardo",
+  "url": "https://leonardo.ai/pricing/",
+  "attiva": false,
+  "nota": "la pagina blocca i programmi (403), da controllare a mano"
+ },
+ {
+  "tool": "Adobe Firefly",
+  "url": "https://www.adobe.com/it/products/firefly/plans.html",
+  "attiva": false,
+  "nota": "la pagina blocca i programmi (403), da controllare a mano"
+ },
+ {
+  "tool": "Grammarly",
+  "url": "https://www.grammarly.com/plans"
+ },
+ {
+  "tool": "DeepL",
+  "url": "https://www.deepl.com/it/pro"
+ },
+ {
+  "tool": "Otter",
+  "url": "https://otter.ai/pricing"
+ },
+ {
+  "tool": "Fireflies",
+  "url": "https://fireflies.ai/pricing"
+ },
+ {
+  "tool": "Zapier",
+  "url": "https://zapier.com/pricing"
+ },
+ {
+  "tool": "Make",
+  "url": "https://www.make.com/en/pricing",
+  "attiva": false,
+  "nota": "la pagina blocca i programmi (403), da controllare a mano"
+ },
+ {
+  "tool": "n8n",
+  "url": "https://n8n.io/pricing/"
+ },
+ {
+  "tool": "Cursor",
+  "url": "https://cursor.com/pricing"
+ },
+ {
+  "tool": "Lovable",
+  "url": "https://lovable.dev/pricing"
+ },
+ {
+  "tool": "Krea",
+  "url": "https://www.krea.ai/pricing"
+ },
+ {
+  "tool": "Luma",
+  "url": "https://lumalabs.ai/pricing"
+ },
+ {
+  "tool": "Higgsfield",
+  "url": "https://higgsfield.ai/pricing",
+  "attiva": false,
+  "nota": "pagina costruita in JavaScript: i prezzi non si leggono"
+ },
+ {
+  "tool": "Pika",
+  "url": "https://pika.art/pricing"
+ }
 ]

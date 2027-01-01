@@ -29,6 +29,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zlib
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -138,6 +139,9 @@ def apri_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             osservato INTEGER, chiave TEXT UNIQUE, titolo TEXT, link TEXT, testo TEXT,
             fonte TEXT, stato TEXT DEFAULT 'da_verificare', motivo TEXT, creata TEXT)""")
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS prezzi (
+            tool TEXT PRIMARY KEY, url TEXT, righe TEXT, firma TEXT, in_attesa TEXT, controllato TEXT)""")
     try:
         db.execute("ALTER TABLE offerte ADD COLUMN voto INTEGER")
     except sqlite3.OperationalError:
@@ -399,6 +403,108 @@ def estrai_prezzi(pagina):
             viste.add(r)
             righe.append(r)
     return righe
+
+
+FILE_PREZZI = Path(__file__).resolve().parent / "prezzi_tool.json"
+RE_CIFRA = re.compile(r"[$€£]\s?\d[\d.,]*|\d[\d.,]*\s?(?:[$€£]|usd|eur\b|credits?|crediti|units|minutes|minuti|hours|ore\b|"
+                      r"song credits|caratteri|characters|/\s?mo\b|/\s?month)", re.I)
+
+
+def firma_prezzi(righe):
+    """Le cifre con unità (prezzi, crediti, minuti): cambiano solo quando cambiano davvero piani e limiti."""
+    return "|".join(sorted({re.sub(r"\s", "", c.lower()).rstrip(".,") for r in righe for c in RE_CIFRA.findall(r)}))
+
+
+def tocca_a(db, f, ore):
+    """True se sono passate almeno `ore` ore dall'ultimo controllo di questa fonte."""
+    ultimo = float(leggi_stato(db, f"ultimo:{f['nome']}", 0))
+    if time.time() - ultimo < ore * 3600:
+        return False
+    scrivi_stato(db, f"ultimo:{f['nome']}", time.time())
+    return True
+
+
+def raccogli_prezzi(db, f):
+    """Controlla le pagine prezzi dei tool più usati. Un cambio va in coda solo se si vede due volte di fila."""
+    if not tocca_a(db, f, float(f.get("ogni_ore", 6))) or not FILE_PREZZI.exists():
+        return 0
+    nuove, letti = 0, 0
+    for t in json.loads(FILE_PREZZI.read_text(encoding="utf-8")):
+        if not t.get("attiva", True):
+            continue
+        try:
+            pagina = http("GET", t["url"], intestazioni={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) "
+                              "Chrome/131.0 Safari/537.36", "Accept-Language": "it-IT,it;q=0.9,en;q=0.8"},
+                timeout=30).decode("utf-8", "ignore")
+        except Exception as ex:
+            log(f"Prezzi {t['tool']}: pagina non leggibile ({ex})")
+            continue
+        righe = estrai_prezzi(pagina)
+        firma = firma_prezzi(righe)
+        if len(righe) < 3 or not firma:
+            log(f"Prezzi {t['tool']}: nessun prezzo trovato nella pagina")
+            continue
+        letti += 1
+        r = db.execute("SELECT * FROM prezzi WHERE tool=?", (t["tool"],)).fetchone()
+        if not r:
+            db.execute("INSERT INTO prezzi VALUES (?,?,?,?,?,?)",
+                       (t["tool"], t["url"], json.dumps(righe, ensure_ascii=False), firma, None, adesso()))
+        elif firma == r["firma"]:
+            db.execute("UPDATE prezzi SET in_attesa=NULL, controllato=? WHERE tool=?", (adesso(), t["tool"]))
+        elif firma != r["in_attesa"]:
+            db.execute("UPDATE prezzi SET in_attesa=?, controllato=? WHERE tool=?", (firma, adesso(), t["tool"]))
+        else:  # cambio confermato
+            prima = json.loads(r["righe"])
+            tolte = [x for x in prima if x not in righe][:20]
+            aggiunte = [x for x in righe if x not in prima][:20]
+            testo = (f"CAMBIO NELLA PAGINA PREZZI UFFICIALE di {t['tool']} (controllata da noi il {datetime.now():%d/%m/%Y}; "
+                     f"prezzi come li mostra la pagina, spesso in dollari).\nRIGHE CHE NON CI SONO PIÙ: "
+                     + " · ".join(tolte) + "\nRIGHE NUOVE: " + " · ".join(aggiunte))[:1800]
+            if aggiungi_offerta(db, "Prezzi dei tool", f"{t['tool']}: cambiano piani o prezzi", t["url"], testo,
+                                chiave=f"prezzi:{t['tool']}:{zlib.crc32(firma.encode())}"):
+                nuove += 1
+            db.execute("UPDATE prezzi SET righe=?, firma=?, in_attesa=NULL, controllato=? WHERE tool=?",
+                       (json.dumps(righe, ensure_ascii=False), firma, adesso(), t["tool"]))
+        db.commit()
+    log(f"Prezzi dei tool: {letti} pagine lette, {nuove} cambi in coda")
+    return nuove
+
+
+RE_PROMO_TOOL = re.compile(r"chatgpt|openai|claude|gemini|google ai|google one|perplexity|copilot|grok|mistral|le chat|"
+                           r"notebooklm|midjourney|elevenlabs|canva|notion", re.I)
+RE_PROMO = re.compile(r"gratis|gratuit|mesi|\bmese\b|scont|offert|promo|student|prova|regal|incluso|inclus|-\d+\s?%|a \d", re.I)
+RE_PROMO_NO = re.compile(r"\bcome\b|guida|confronto|\bvs\b|migliori|alternativ|cos'è|tutorial|trucchi|prompt", re.I)
+
+
+def raccogli_promo(db, f):
+    """Promozioni sugli abbonamenti IA (operatori, banche, studenti, pacchetti) da Google News Italia."""
+    if not tocca_a(db, f, float(f.get("ogni_ore", 12))):
+        return 0
+    nuove, viste = 0, set()
+    for q in f.get("ricerche", []):
+        url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote(f"{q} when:7d")
+               + "&hl=it&gl=IT&ceid=IT:it")
+        try:
+            voci = leggi_feed(url)
+        except Exception as ex:
+            log(f"Promo abbonamenti: ricerca '{q}' non riuscita ({ex})")
+            time.sleep(10)
+            continue
+        for titolo, link, testo, _ in voci:
+            chiave = " ".join(re.findall(r"[a-zà-ù0-9]+", titolo.lower().rsplit(" - ", 1)[0]))[:90]
+            if chiave in viste or not RE_PROMO_TOOL.search(titolo) or not RE_PROMO.search(titolo) \
+                    or RE_PROMO_NO.search(titolo):
+                continue
+            viste.add(chiave)
+            testata = titolo.rsplit(" - ", 1)[-1] if " - " in titolo else ""
+            nota = (f"Articolo di {testata} trovato su Google News. " if testata else "") + (testo or "")
+            if nuove < int(f.get("max_voci", 5)) and aggiungi_offerta(db, f["nome"], titolo, link, nota,
+                                                                    chiave=f"promo:{chiave}"):
+                nuove += 1
+        time.sleep(5)  # Google News limita le ricerche troppo ravvicinate
+    log(f"Promo abbonamenti: {nuove} in coda")
+    return nuove
 
 
 def raccogli_appsumo(db, f):
@@ -713,6 +819,12 @@ def raccogli(db, imp):
             if f.get("tipo") == "taaft":
                 nuove += raccogli_taaft(db, f)
                 continue
+            if f.get("tipo") == "prezzi_tool":
+                nuove += raccogli_prezzi(db, f)
+                continue
+            if f.get("tipo") == "promo_abbonamenti":
+                nuove += raccogli_promo(db, f)
+                continue
             if f.get("tipo") == "appsumo":
                 nuove += raccogli_appsumo(db, f)
                 continue
@@ -798,6 +910,21 @@ TAAFT (There's An AI For That) porta due cose: offerte dei suoi partner con codi
 (categoria "offerta" o "gratis": riporta il codice nel testo così com'è, e la scadenza se c'è) e tool IA appena
 aggiunti al catalogo (categoria "novità", stesse regole di Product Hunt). Scrivi sempre in italiano.
 
+PREZZI DEI TOOL: è un cambio che abbiamo visto noi sulla pagina prezzi ufficiale (righe tolte e righe nuove).
+Pubblica solo se cambia qualcosa che conta per chi paga: prezzo di un piano, crediti o limiti del piano gratuito o
+a pagamento, un piano nuovo o tolto, una promozione. Scarta i cambi di testo o di impaginazione. Categoria "prezzi".
+Titolo tipo "ElevenLabs: il piano Starter passa da 5 a 6 $ al mese" o "Suno: più crediti nel piano gratuito".
+Nel testo di' cosa cambia, prima e dopo, se conviene di più o di meno, e che lo abbiamo visto sulla pagina ufficiale
+il giorno indicato. Riporta le cifre come sono (anche in dollari) e non inventare niente che non sia nelle righe.
+Se il cambio non è chiaro dalle righe, scarta. Prompt vuoto.
+
+PROMO ABBONAMENTI: articoli di giornali italiani su promozioni per abbonamenti IA (ChatGPT, Claude, Gemini,
+Perplexity e simili) tramite operatori telefonici, banche, piani studenti, pacchetti o prove gratuite.
+Pubblica solo una promozione concreta, attiva e disponibile in Italia: chi la offre, cosa si ottiene, per quanto tempo,
+a chi è rivolta, fino a quando. Scarta guide, confronti, indiscrezioni, promozioni solo per altri paesi o già scadute.
+Cita la testata da cui viene la notizia ("secondo …") e scrivi di verificare le condizioni sul sito ufficiale.
+Categoria "gratis" o "offerta". Prompt vuoto.
+
 Le offerte Amazon (il link è un prodotto amazon.it) arrivano da siti italiani di offerte.
 Pubblicale solo se il prodotto serve a chi crea o lavora: computer, tablet, monitor, accessori,
 audio, microfoni, fotocamere, luci, archiviazione, ufficio, libri (anche Kindle ed ebook),
@@ -829,7 +956,7 @@ recenti di Federico che trovi nella richiesta (cosa ha pubblicato e cosa ha lasc
 Tool sconosciuti senza un motivo forte per provarli, doppioni e prodotti simili a quelli già usciti prendono voti bassi.
 
 Rispondi SOLO con un oggetto JSON valido:
-{"pubblicare": true/false, "voto": 1-10, "motivo": "una frase", "categoria": "offerta|novità|gratis|hardware", "titolo": "", "testo": "", "prompt": "", "prezzo_prima": "", "prezzo_ora": "", "sconto": ""}
+{"pubblicare": true/false, "voto": 1-10, "motivo": "una frase", "categoria": "offerta|novità|gratis|hardware|prezzi", "titolo": "", "testo": "", "prompt": "", "prezzo_prima": "", "prezzo_ora": "", "sconto": ""}
 
 I campi prezzo (solo per offerte NON Amazon): prezzo_prima = prezzo pieno, prezzo_ora = prezzo scontato,
 sconto = percentuale (es. "-50%"), scritti come nel testo con la valuta (es. "6,99 €", "6 $ al mese").
