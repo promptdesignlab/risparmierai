@@ -2607,3 +2607,15 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2027-01-01 09:02:25  Telegram: 1 messaggi o pulsanti da gestire
 2027-01-01 09:02:25  Pulsante pub su #1052
 2027-01-01 09:06:48  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 09:35:30  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 09:46:29  Raccolta finita: 27 novità in coda
+2027-01-01 09:46:35  Claude non ha risposto per #1060: Risposta di Claude non leggibile: 
+2027-01-01 09:46:40  Bozza inviata #1059 'FAIVE'
+2027-01-01 09:46:42  Scartata #1061 'ZipTwig': Il prodotto è un accorciatore di link self-hosted, quindi richiede competenze tecniche per installarlo e gestirlo, e la descrizione non mostra un uso pratico per un creativo senza queste competenze.
+2027-01-01 09:46:47  Bozza inviata #1062 'DoTell'
+2027-01-01 09:46:48  Scartata #1063 'VM Bridge': È uno strumento per sviluppatori (esegue l'IDE di coding Google Antigravity su macchine virtuali cloud), quindi non è utile a chi crea contenuti.
+2027-01-01 09:46:50  Scartata #1064 'Xiaomi-Robotics-2': È un modello IA per la robotica industriale e di ricerca, senza un'utilità concreta per chi crea contenuti o lavora con parole, immagini, video e automazioni.
+2027-01-01 09:46:52  Scartata #1065 'Spotyum': È un'app per riconoscere cibi nei video e ordinarli o cucinarli: utile al consumatore, ma non serve davvero a chi crea contenuti o lavora con IA e produttività.
+2027-01-01 09:46:57  Bozza inviata #1066 'mindmirror'
+2027-01-01 09:47:03  Bozza inviata #1067 'Grumbo'
+2027-01-01 09:47:04  Scartata #1068 'Lucebox': Lucebox è descritto come un box per far girare agenti di programmazione, quindi è pensato per sviluppatori e non è chiaro cosa porti a chi crea contenuti.
