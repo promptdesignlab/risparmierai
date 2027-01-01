@@ -16,6 +16,14 @@
     "nota": "Promozioni su abbonamenti IA tramite operatori, banche, studenti, pacchetti (Google News Italia, ultimi 7 giorni)"
   },
   {
+    "nome": "Pagine promozioni",
+    "tipo": "pagine_promo",
+    "url": "pagine_promo.json",
+    "attiva": true,
+    "ogni_ore": 6,
+    "nota": "Pagine di operatori, Google e OpenAI: frasi nuove su servizi IA inclusi o in promozione, confermate due volte"
+  },
+  {
     "nome": "Prezzi dei tool",
     "tipo": "prezzi_tool",
     "url": "prezzi_tool.json",
