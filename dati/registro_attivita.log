@@ -2621,3 +2621,28 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2027-01-01 09:47:04  Scartata #1068 'Lucebox': Lucebox è descritto come un box per far girare agenti di programmazione, quindi è pensato per sviluppatori e non è chiaro cosa porti a chi crea contenuti.
 2027-01-01 10:04:11  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
 2027-01-01 10:04:11  Invio delle 9: 0 bozze su 0 valutate
+2027-01-01 10:32:51  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-01 10:47:34  Promo abbonamenti: 2 in coda
+2027-01-01 10:48:04  Pagine promozioni: 0 novità in coda
+2027-01-01 10:48:15  Prezzi dei tool: 23 pagine lette, 0 cambi in coda
+2027-01-01 10:48:19  Raccolta finita: 2 novità in coda
+2027-01-01 10:48:25  Bozza inviata #1060 'Kajabi'
+2027-01-01 10:48:27  Scartata #1088 'Gemini gratis o a pagamento: piani, prezzi e offerta studenti - Techzilla.it': È una guida che confronta piani e prezzi di Gemini, non una promozione concreta: dal testo non emergono offerta, durata, destinatari né scadenza, e l'unico riferimento allo sconto studenti è nel titolo.
+2027-01-01 10:48:30  Scartata #1087 'ChatGPT Plus gratis per ricercatori universitari, requisiti e domanda - Pasquale Pillitteri': Abbiamo solo il titolo: non si capisce chi offre la promozione, per quanto dura, se è disponibile in Italia né come funziona, e la fonte è un articolo trovato su Google News senza una testata chiara.
+2027-01-01 10:48:32  Scartata #1086 'The Ultimate UI & UX Designer Bundle (81% discount)': È un pacchetto di corsi online per diventare web designer, non uno strumento per creator, e il testo non dice né cosa include né il prezzo.
+2027-01-01 10:48:36  Scartata #1085 'Macrorit Disk Scanner Pro Edition (100% discount)': Utility di diagnostica per dischi utile ma poco legata al lavoro creativo, e la scheda non dice per quale sistema operativo è la licenza né fino a quando è gratuita, due informazioni che servono a chi legge.
+2027-01-01 10:48:40  Scartata #1084 'HT Work Focus 26.10.31': Software di produttività generico e orientato al monitoraggio dei team, con un'offerta di un solo giorno e senza indicazione del sistema operativo, quindi non posso dire con precisione per chi è gratis; simili strumenti di blocco delle distrazioni sono già nel catalogo.
+2027-01-01 10:48:41  Scartata #1083 'DevRevenue': È uno strumento per sviluppatori di estensioni Chrome che vogliono monetizzarle, quindi non interessa a chi crea contenuti e lavora con IA, immagini, video o automazioni.
+2027-01-01 10:48:45  Scartata #1082 'Blober.io': Strumento utile per spostare file tra cloud, ma la descrizione è di una riga e il caso d'uso è occasionale e poco legato a IA o creatività, e Federico ha lasciato cadere utility generiche simili.
+2027-01-01 10:48:47  Scartata #1081 'Kelvin': Kelvin serve a progettare circuiti stampati, uno strumento di elettronica per ingegneri e maker molto tecnici, lontano da chi crea contenuti e lavora con parole, immagini, video e automazioni.
+2027-01-01 10:48:52  Scartata #1080 'Audial Audio to MIDI': voto 6
+2027-01-01 10:48:55  Scartata #1079 'Convoza': Raccoglie le chat in un'unica finestra Mac con un aiuto per le risposte, ma è un'utilità generica di messaggistica e non si vede un legame concreto con il lavoro creativo; in più è simile ad altri Product Hunt che abbiamo lasciato cadere.
+2027-01-01 10:48:59  Scartata #1078 'Claude Live Translation': La descrizione è chiara (traduttore vocale bidirezionale da un solo telefono), ma l'utilità per chi crea contenuti è debole e il link generico a producthunt.com/products/claude non permette di capire chi c'è dietro. Federico ha già lasciato cadere i prodotti legati a Claude, come Claude Explore.
+2027-01-01 10:49:00  Scartata #1077 'Hum': La descrizione è una sola frase generica (“far parlare tra loro gli agenti”) e non si capisce a cosa serva a un creativo; sembra uno strumento per sviluppatori di agenti IA.
+2027-01-01 10:49:02  Scartata #1076 'Sturdy': La descrizione è di una riga e parla di affidabilità in produzione come alternativa a n8n: il pubblico sembra quello degli sviluppatori, non di chi crea contenuti, e non si capisce a chi serva davvero.
+2027-01-01 10:49:04  Scartata #1075 'Metal': Sono agenti di programmazione da far girare in parallelo su Mac: uno strumento per sviluppatori, che non interessa a chi crea contenuti, e in linea con i tool tecnici che Federico ha già lasciato cadere.
+2027-01-01 10:49:05  Scartata #1074 'Graphify': Graphify è una mappa open source del codice per agenti di programmazione: è uno strumento pensato per sviluppatori, fuori dal target creativo del canale.
+2027-01-01 10:49:07  Scartata #1073 'Skope': La descrizione è troppo vaga: non si capisce bene cosa faccia lo strumento per chi crea, e sembra rivolto a chi sviluppa agenti IA, una categoria che il canale di solito lascia cadere.
+2027-01-01 10:49:10  Scartata #1072 'meadow': La descrizione è troppo vaga: "un computer in un link" non spiega che cosa si costruisce né per chi, e lo strumento non ha prezzi o prove concrete. Federico ha lasciato cadere molte novità Product Hunt con descrizioni simili.
+2027-01-01 10:49:13  Scartata #1071 'Autumn': La descrizione dice che controlla Windows a voce, ma il riferimento a Skydive non è chiaro e non si capisce bene a chi creatori serva davvero. Federico ha lasciato cadere la maggior parte delle novità di Product Hunt con una sola riga di descrizione.
+2027-01-01 10:49:14  Scartata #1070 'StarVessel': È un coding agent che mostra il contenuto delle richieste ai modelli: uno strumento per sviluppatori, fuori dal target di chi crea contenuti.
