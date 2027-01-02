@@ -2738,4 +2738,18 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2027-01-02 08:54:40  Scartata #1090 'Skyelight': voto 6
 2027-01-02 08:54:45  Scartata #1089 'L’altoparlante Top Marshall Stanmore III Cream è in offerta su Amazon a 269€': È un altoparlante Bluetooth da salotto per l'ascolto domestico: non è uno strumento di lavoro per chi crea contenuti, e nelle scelte recenti di Federico gli audio pubblicati erano cuffie e auricolari pensati anche per il lavoro o il viaggio.
 2027-01-02 09:00:39  Invio delle 9: 0 bozze su 0 valutate
-2027-01-02 09:04:10  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-02 09:32:49  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
+2027-01-02 09:54:40  Raccolta finita: 12 novità in coda
+2027-01-02 09:54:42  Scartata #1104 'The Complete Big Data eBook & Video Course Bundle (95% discount)': Corso su Big Data, Apache Spark e Hadoop: è un contenuto tecnico per data engineer e sviluppatori, non per chi crea contenuti o lavora con parole, immagini, video e automazioni.
+2027-01-02 09:54:48  Testo tagliato o malformato per #1103, lo faccio riscrivere
+2027-01-02 09:54:55  Claude non ha risposto per #1103: Risposta di Claude non leggibile: 
+2027-01-02 09:54:57  Scartata #1102 'Repertoire': È uno strumento per chi usa assistenti di programmazione come Claude Code, Codex e Cursor: utile soprattutto a sviluppatori, non a creator, e le scelte recenti di Federico lasciano cadere i Product Hunt rivolti al mondo dev.
+2027-01-02 09:54:59  Scartata #1101 'iClare Mail': Client email open-source con agente IA: la descrizione è troppo generica per capire cosa cambia per chi crea, e Federico ha già lasciato cadere un'email IA simile (Dotmail by OpenAI).
+2027-01-02 09:55:03  Scartata #1100 'Pastry': La descrizione è di una riga e il punto centrale, condividere l'app con Claude, Codex e Cursor, la rende più adatta a chi sviluppa con agenti di codice che a chi crea contenuti; Federico ha lasciato cadere molte novità di Product Hunt simili.
+2027-01-02 09:55:05  Scartata #1099 'Memo': La descrizione "One memory for every agent you use" non spiega cosa fa per chi crea contenuti: sembra un livello di memoria condiviso per agenti IA, quindi uno strumento per sviluppatori, e non si capisce a cosa serva a un creativo.
+2027-01-02 09:55:07  Scartata #1098 'Agent Doctor': La descrizione è troppo vaga: si capisce solo che esperti di dominio correggono gli errori degli agenti IA, senza dire a chi creative serva né come funzioni, e sembra rivolto a chi sviluppa o gestisce agenti.
+2027-01-02 09:55:10  Scartata #1097 'Spotter': È una piccola utility per Mac che mostra le finestre aperte e dove si trovano, con una descrizione di una sola riga e nessun legame con IA o creatività. Somiglia a utility Mac già lasciate cadere (Pane, Programmable Tooltip, OpenNetMeter), quindi non vale un posto nel canale.
+2027-01-02 09:55:13  Scartata #1096 'TypeKite': È tastiera con riscrittura IA del testo, simile a Texthyper e ad altri assistenti di scrittura che Federico ha già lasciato cadere, e la descrizione non mostra un vantaggio abbastanza forte per chi crea contenuti.
+2027-01-02 09:55:19  Scartata #1095 'Timbrel': La descrizione è di una riga e parla soprattutto di esercitarsi a suonare sopra la propria parte, un uso per strumentisti più che per chi crea contenuti. Non dice se c'è IA dietro la separazione e non ha né prezzo né prova gratuita.
+2027-01-02 09:55:22  Scartata #1094 'Lusor': Strumento di nicchia per far operare agenti IA su app mobili, utile più a chi sviluppa automazioni che a chi crea contenuti, con una descrizione troppo breve per capirne l'utilità reale.
+2027-01-02 09:55:23  Scartata #1093 'Fluid': Fluid è un'infrastruttura GPU per sviluppatori che eseguono agenti IA, quindi non serve a chi crea contenuti, e la descrizione non dice nulla di utile a un creativo.
