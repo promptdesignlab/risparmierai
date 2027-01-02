@@ -2753,3 +2753,4 @@ urllib.error.HTTPError: HTTP Error 400: Bad Request
 2027-01-02 09:55:19  Scartata #1095 'Timbrel': La descrizione è di una riga e parla soprattutto di esercitarsi a suonare sopra la propria parte, un uso per strumentisti più che per chi crea contenuti. Non dice se c'è IA dietro la separazione e non ha né prezzo né prova gratuita.
 2027-01-02 09:55:22  Scartata #1094 'Lusor': Strumento di nicchia per far operare agenti IA su app mobili, utile più a chi sviluppa automazioni che a chi crea contenuti, con una descrizione troppo breve per capirne l'utilità reale.
 2027-01-02 09:55:23  Scartata #1093 'Fluid': Fluid è un'infrastruttura GPU per sviluppatori che eseguono agenti IA, quindi non serve a chi crea contenuti, e la descrizione non dice nulla di utile a un creativo.
+2027-01-02 10:01:24  RisparmierAI acceso · modello claude-haiku-5-5 · canale collegato
